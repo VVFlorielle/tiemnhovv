@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.*
+*.tsbuildinfo
+*.log
+scratch/
+screenshot.png
+*.docx
+PROJECT_HANDOVER*
+.DS_Store
+Thumbs.db

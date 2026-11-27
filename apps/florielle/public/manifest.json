@@ -1,0 +1,25 @@
+{
+  "name": "V&V Florielle - Tiệm Hoa Tươi Nghệ Thuật",
+  "short_name": "V&V Florielle",
+  "description": "Tiệm Hoa Tươi Nghệ Thuật V&V Florielle - 105 Doãn Kế Thiện, Cầu Giấy, Hà Nội",
+  "start_url": "/hoa/",
+  "scope": "/hoa/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#065f46",
+  "icons": [
+    {
+      "src": "/hoa/logo-vvflorielle-square.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/hoa/logo-vvflorielle-square.webp",
+      "sizes": "192x192 512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

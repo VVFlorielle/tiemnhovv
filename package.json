@@ -1,0 +1,13 @@
+{
+  "name": "vv-unified-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-unified.mjs",
+    "preview": "node scripts/preview-unified.mjs",
+    "dev:gateway": "pnpm --filter vv-brand-gateway dev",
+    "dev:hoa": "pnpm --filter vvflorielle dev",
+    "dev:anvat": "pnpm --filter quan-an-vat-vv dev"
+  }
+}
