@@ -4,6 +4,17 @@ interface Env {
   };
 }
 
+async function serveAppHtml(env: Env, origin: string, appPrefix: '/tiem-hoa/' | '/tiem-an-vat/'): Promise<Response> {
+  const res = await env.ASSETS.fetch(new URL(appPrefix, origin));
+  if (res.status >= 300 && res.status < 400) {
+    const loc = res.headers.get('location');
+    if (loc) {
+      return env.ASSETS.fetch(new URL(loc, origin));
+    }
+  }
+  return res;
+}
+
 export const onRequest = async (context: {
   request: Request;
   env: Env;
@@ -33,23 +44,16 @@ export const onRequest = async (context: {
     return Response.redirect(`${origin}/tiem-an-vat${rest || '/'}${search}`, 301);
   }
 
-  const assetRes = await env.ASSETS.fetch(request);
-  if (assetRes.status !== 404) {
-    return assetRes;
+  // Handle sub-path SPA routes BEFORE env.ASSETS.fetch (Cloudflare SPA mode intercepts unknown routes with root /index.html)
+  const isStaticAsset = /\.[a-z0-9]{1,8}$/i.test(pathname);
+  if (!isStaticAsset) {
+    if (pathname.startsWith('/tiem-hoa/')) {
+      return serveAppHtml(env, origin, '/tiem-hoa/');
+    }
+    if (pathname.startsWith('/tiem-an-vat/')) {
+      return serveAppHtml(env, origin, '/tiem-an-vat/');
+    }
   }
 
-  // Keep true 404 for missing static assets with file extensions
-  if (/\.[a-z0-9]{1,8}$/i.test(pathname)) {
-    return assetRes;
-  }
-
-  // Sub-path SPA fallback so deep links (/tiem-hoa/admin, /tiem-an-vat/admin) work cleanly on refresh
-  if (pathname.startsWith('/tiem-hoa/')) {
-    return env.ASSETS.fetch(new URL('/tiem-hoa/index.html', origin));
-  }
-  if (pathname.startsWith('/tiem-an-vat/')) {
-    return env.ASSETS.fetch(new URL('/tiem-an-vat/index.html', origin));
-  }
-
-  return env.ASSETS.fetch(new URL('/index.html', origin));
+  return env.ASSETS.fetch(request);
 };
