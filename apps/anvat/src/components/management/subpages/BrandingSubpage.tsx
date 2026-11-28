@@ -49,25 +49,25 @@ const PRESET_FLORAL_CORNERS = [
   {
     id: 'mascot-2',
     name: '🌟 Bé Bếp Rạng Rỡ (Góc Trái - Hướng Phải)',
-    url: '/an-vat/images/mascot/mascot-2.webp',
+    url: '/tiem-an-vat/images/mascot/mascot-2.webp',
     desc: 'Linh vật bé bếp rạng rỡ, hướng mặt tự nhiên sang phải nhìn vào tiêu đề'
   },
   {
     id: 'mascot-3-flipped',
     name: '⚡ Bé Bếp Năng Động (Góc Phải - Lật Trái)',
-    url: '/an-vat/images/mascot/mascot-3-flipped.webp',
+    url: '/tiem-an-vat/images/mascot/mascot-3-flipped.webp',
     desc: 'Linh vật lật mặt sang trái trên file ảnh để cùng nhìn hướng vào tiêu đề'
   },
   {
     id: 'mascot-3',
     name: '⚡ Bé Bếp Năng Động (Gốc - Hướng Phải)',
-    url: '/an-vat/images/mascot/mascot-3.webp',
+    url: '/tiem-an-vat/images/mascot/mascot-3.webp',
     desc: 'Linh vật bé bếp năng động nguyên bản hướng phải'
   },
   {
     id: 'mascot-1',
     name: '🥖 Bé Bếp Bánh Mì (Linh vật nổi)',
-    url: '/an-vat/images/mascot/mascot-1.webp',
+    url: '/tiem-an-vat/images/mascot/mascot-1.webp',
     desc: 'Linh vật chuẩn Quán Ăn Vặt VV (bé cầm bánh mì giơ ngón cái)'
   },
   {
@@ -182,9 +182,9 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
         return {
           brandName: parsed.brandName || settings?.name || 'Quán Ăn Vặt VV',
           tagline: parsed.tagline || settings?.tagline || settings?.slogan || 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
-          logoHorizontalUrl: parsed.logoHorizontalUrl || parsed.logoUrl || settings?.logoHorizontalUrl || '/an-vat/logo.png',
-          logoVerticalUrl: parsed.logoVerticalUrl || settings?.logoVerticalUrl || '/an-vat/logo.png',
-          faviconUrl: parsed.faviconUrl || parsed.miniLogoUrl || settings?.faviconUrl || '/an-vat/logo.png',
+          logoHorizontalUrl: parsed.logoHorizontalUrl || parsed.logoUrl || settings?.logoHorizontalUrl || '/tiem-an-vat/logo.png',
+          logoVerticalUrl: parsed.logoVerticalUrl || settings?.logoVerticalUrl || '/tiem-an-vat/logo.png',
+          faviconUrl: parsed.faviconUrl || parsed.miniLogoUrl || settings?.faviconUrl || '/tiem-an-vat/logo.png',
           floralCornerTopImage: parsed.floralCornerTopImage || settings?.floralCornerTopImage || '',
           floralCornerTopLeftImage: parsed.floralCornerTopLeftImage || settings?.floralCornerTopLeftImage || '',
           floralCornerTopRightImage: parsed.floralCornerTopRightImage || settings?.floralCornerTopRightImage || '',
@@ -202,9 +202,9 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
     return {
       brandName: settings?.name || 'Quán Ăn Vặt VV',
       tagline: settings?.tagline || settings?.slogan || 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
-      logoHorizontalUrl: settings?.logoHorizontalUrl || '/an-vat/logo.png',
-      logoVerticalUrl: settings?.logoVerticalUrl || '/an-vat/logo.png',
-      faviconUrl: settings?.faviconUrl || '/an-vat/logo.png',
+      logoHorizontalUrl: settings?.logoHorizontalUrl || '/tiem-an-vat/logo.png',
+      logoVerticalUrl: settings?.logoVerticalUrl || '/tiem-an-vat/logo.png',
+      faviconUrl: settings?.faviconUrl || '/tiem-an-vat/logo.png',
       floralCornerTopImage: settings?.floralCornerTopImage || '',
       floralCornerTopLeftImage: settings?.floralCornerTopLeftImage || '',
       floralCornerTopRightImage: settings?.floralCornerTopRightImage || '',
@@ -431,9 +431,9 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
     const def: BrandingData = {
       brandName: 'Quán Ăn Vặt VV',
       tagline: 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
-      logoHorizontalUrl: '/an-vat/logo.png',
-      logoVerticalUrl: '/an-vat/logo.png',
-      faviconUrl: '/an-vat/logo.png',
+      logoHorizontalUrl: '/tiem-an-vat/logo.png',
+      logoVerticalUrl: '/tiem-an-vat/logo.png',
+      faviconUrl: '/tiem-an-vat/logo.png',
       floralCornerTopImage: '',
       floralCornerTopLeftImage: '',
       floralCornerTopRightImage: '',

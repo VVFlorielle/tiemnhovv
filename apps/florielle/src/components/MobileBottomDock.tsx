@@ -276,7 +276,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   }}
                   title="Mẫu hoa tươi"
                 >
-                  <img src="/hoa/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-4 h-4 object-contain shrink-0" />
+                  <img src="/tiem-hoa/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-4 h-4 object-contain shrink-0" />
                   <span className="text-[10.5px] font-bold">Mẫu Hoa</span>
                 </button>
 
@@ -289,7 +289,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   }}
                   title="Cẩm nang dưỡng hoa"
                 >
-                  <img src="/hoa/icons/icon-care-3d.png" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0" />
+                  <img src="/tiem-hoa/icons/icon-care-3d.png" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0" />
                   <span className="text-[10.5px] font-bold">Cẩm Nang</span>
                 </button>
 
@@ -302,7 +302,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   }}
                   title="Giới thiệu tiệm hoa"
                 >
-                  <img src="/hoa/icons/icon-services-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain shrink-0" />
+                  <img src="/tiem-hoa/icons/icon-services-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain shrink-0" />
                   <span className="text-[10.5px] font-bold">Giới Thiệu</span>
                 </button>
 
@@ -315,7 +315,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   }}
                   title="Liên hệ & Chỉ đường"
                 >
-                  <img src="/hoa/icons/icon-contact-3d.png" alt="Liên hệ" className="w-4 h-4 object-contain shrink-0" />
+                  <img src="/tiem-hoa/icons/icon-contact-3d.png" alt="Liên hệ" className="w-4 h-4 object-contain shrink-0" />
                   <span className="text-[10.5px] font-bold">Liên Hệ</span>
                 </button>
 
@@ -328,7 +328,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   }}
                   title="Voucher & Tích điểm"
                 >
-                  <img src="/hoa/icons/icon-gift-3d.png" alt="Ưu đãi" className="w-4 h-4 object-contain shrink-0" />
+                  <img src="/tiem-hoa/icons/icon-gift-3d.png" alt="Ưu đãi" className="w-4 h-4 object-contain shrink-0" />
                   <span className="text-[10.5px] font-bold">Ưu Đãi</span>
                 </button>
               </nav>
@@ -352,7 +352,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
             {/* Header popup */}
             <div className="relative flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <img src="/hoa/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-5 h-5 object-contain" />
+                <img src="/tiem-hoa/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-5 h-5 object-contain" />
                 <span className="font-extrabold text-xs text-slate-900 uppercase tracking-wider">Mẫu Hoa &amp; Dịch Vụ</span>
               </div>
               <button
@@ -375,7 +375,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
             >
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                  <img src="/hoa/icons/icon-catalog-3d.png" alt="Tất cả hoa" className="w-5 h-5 object-contain" />
+                  <img src="/tiem-hoa/icons/icon-catalog-3d.png" alt="Tất cả hoa" className="w-5 h-5 object-contain" />
                 </div>
                 <div>
                   <div className="font-black text-xs flex items-center gap-1.5">
@@ -483,7 +483,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
             {/* Header popup */}
             <div className="relative flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <img src="/hoa/icons/icon-services-3d.png" alt="Tiện ích" className="w-5 h-5 object-contain" />
+                <img src="/tiem-hoa/icons/icon-services-3d.png" alt="Tiện ích" className="w-5 h-5 object-contain" />
                 <span className="font-extrabold text-xs text-slate-900 uppercase tracking-wider">Tiện Ích &amp; Thông Tin Tiệm</span>
               </div>
               <button
@@ -623,7 +623,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               className="min-w-0 flex-1 flex flex-col items-center justify-center h-[48px] py-0.5 px-0.5 rounded-2xl text-slate-600 hover:text-emerald-800 transition-all active:scale-95 cursor-pointer"
               title="Quay lại"
             >
-              <img src="/hoa/icons/icon-back-3d.png" alt="Quay lại" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <img src="/tiem-hoa/icons/icon-back-3d.png" alt="Quay lại" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Quay Lại</span>
             </button>
 
@@ -638,7 +638,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               }`}
               title="Khám phá mẫu hoa tươi"
             >
-              <img src="/hoa/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <img src="/tiem-hoa/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Mẫu Hoa</span>
             </button>
 
@@ -690,7 +690,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               }`}
               title="Quản lý & Theo dõi đơn hàng"
             >
-              <img src="/hoa/icons/icon-orders-3d.png" alt="Đơn hàng" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <img src="/tiem-hoa/icons/icon-orders-3d.png" alt="Đơn hàng" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Đơn Hàng</span>
             </button>
 
@@ -704,23 +704,23 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               {isAdmin ? (
                 (currentView === 'admin' || currentView === 'owner') ? (
                   <>
-                    <img src="/hoa/icons/icon-store-3d.png" alt="Xem Web" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                    <img src="/tiem-hoa/icons/icon-store-3d.png" alt="Xem Web" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                     <span className="text-[10px] sm:text-[10.5px] font-bold text-purple-900 leading-snug tracking-tight truncate max-w-full text-center">Xem Web</span>
                   </>
                 ) : (
                   <>
-                    <img src="/hoa/icons/icon-shield-3d.png" alt="Quản trị" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                    <img src="/tiem-hoa/icons/icon-shield-3d.png" alt="Quản trị" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                     <span className="text-[10px] sm:text-[10.5px] font-bold text-purple-900 leading-snug tracking-tight truncate max-w-full text-center">Quản Trị</span>
                   </>
                 )
               ) : currentView === 'customer' ? (
                 <>
-                  <img src="/hoa/icons/icon-store-3d.png" alt="Cửa hàng" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/tiem-hoa/icons/icon-store-3d.png" alt="Cửa hàng" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[10px] sm:text-[10.5px] font-bold text-emerald-900 leading-snug tracking-tight truncate max-w-full text-center">Cửa Hàng</span>
                 </>
               ) : (
                 <>
-                  <img src="/hoa/icons/icon-user-3d.png" alt="Tài khoản" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/tiem-hoa/icons/icon-user-3d.png" alt="Tài khoản" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[10px] sm:text-[10.5px] font-bold text-emerald-900 leading-snug tracking-tight truncate max-w-full text-center">
                     {customer ? customer.fullName.split(' ').slice(-1)[0] : 'Tài Khoản'}
                   </span>
@@ -748,7 +748,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               }`}
               title="Trang chủ tiệm hoa"
             >
-              <img src="/hoa/icons/icon-home-3d.png" alt="Trang chủ" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <img src="/tiem-hoa/icons/icon-home-3d.png" alt="Trang chủ" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Trang Chủ</span>
             </button>
 
@@ -767,7 +767,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               }`}
               title="Mẫu hoa & Dịch vụ"
             >
-              <img src="/hoa/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <img src="/tiem-hoa/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Mẫu Hoa</span>
             </button>
 
@@ -807,7 +807,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               }`}
               title="Tiện ích & Tra cứu"
             >
-              <img src="/hoa/icons/icon-services-3d.png" alt="Tiện ích" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <img src="/tiem-hoa/icons/icon-services-3d.png" alt="Tiện ích" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Tiện Ích</span>
             </button>
 
@@ -828,7 +828,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               }`}
               title="Đăng nhập tài khoản"
             >
-              <img src="/hoa/icons/icon-user-3d.png" alt="Đăng nhập" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <img src="/tiem-hoa/icons/icon-user-3d.png" alt="Đăng nhập" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Đăng Nhập</span>
             </button>
           </>

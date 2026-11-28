@@ -964,12 +964,12 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               <label className="block text-xs font-bold text-slate-700 mb-1">Cụm 2 Vòng Hoa Góc Tiêu Đề Đầu Trang</label>
               <div className="space-y-1.5">
                 <select
-                  value={settings.floralCornerTopImage || '/hoa/images/floral/floral-corner-rose-peony.webp'}
+                  value={settings.floralCornerTopImage || '/tiem-hoa/images/floral/floral-corner-rose-peony.webp'}
                   onChange={(e) => updateSettings({ floralCornerTopImage: e.target.value })}
                   className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-emerald-600 bg-white font-medium"
                 >
-                  <option value="/hoa/images/floral/floral-corner-rose-peony.webp">🌹 Mẫu Hoa Hồng &amp; Mẫu Đơn Pastel (Mặc định)</option>
-                  <option value="/hoa/images/floral/floral-corner-peach-lisianthus.webp">🌸 Mẫu Cát Tường &amp; Đào Mơ Dịu Dàng</option>
+                  <option value="/tiem-hoa/images/floral/floral-corner-rose-peony.webp">🌹 Mẫu Hoa Hồng &amp; Mẫu Đơn Pastel (Mặc định)</option>
+                  <option value="/tiem-hoa/images/floral/floral-corner-peach-lisianthus.webp">🌸 Mẫu Cát Tường &amp; Đào Mơ Dịu Dàng</option>
                   <option value="">🚫 Không hiển thị vòng hoa (Phong cách tối giản)</option>
                 </select>
                 <div className="flex items-center gap-2">

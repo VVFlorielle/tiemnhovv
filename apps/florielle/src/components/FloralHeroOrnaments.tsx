@@ -10,7 +10,7 @@ export const FloralCornerTopLeft: React.FC<{ className?: string; src?: string }>
   const { settings } = useStore();
   const leftImage = settings.floralCornerTopLeftImage ?? settings.floralCornerTopImage;
   if (leftImage === 'none' || leftImage === '') return null;
-  const imgSrc = src || leftImage || '/hoa/images/floral/floral-corner-rose-peony.webp';
+  const imgSrc = src || leftImage || '/tiem-hoa/images/floral/floral-corner-rose-peony.webp';
   return (
     <div className={`pointer-events-none select-none overflow-hidden ${className}`}>
       <img
@@ -27,7 +27,7 @@ export const FloralCornerTopRight: React.FC<{ className?: string; src?: string }
   const rightImage = settings.floralCornerTopRightImage ?? settings.floralCornerTopImage;
   if (rightImage === 'none' || rightImage === '') return null;
   const shouldFlip = settings.floralCornerTopRightFlip !== false;
-  const imgSrc = src || rightImage || '/hoa/images/floral/floral-corner-rose-peony.webp';
+  const imgSrc = src || rightImage || '/tiem-hoa/images/floral/floral-corner-rose-peony.webp';
   return (
     <div className={`pointer-events-none select-none overflow-hidden ${className}`}>
       <img
@@ -41,7 +41,7 @@ export const FloralCornerTopRight: React.FC<{ className?: string; src?: string }
 
 export const FloralCornerBottomLeft: React.FC<{ className?: string; src?: string }> = ({ className = '', src }) => {
   const { settings } = useStore();
-  const imgSrc = src || settings.floralCornerBottomImage || '/hoa/images/floral/floral-corner-peach-lisianthus.webp';
+  const imgSrc = src || settings.floralCornerBottomImage || '/tiem-hoa/images/floral/floral-corner-peach-lisianthus.webp';
   return (
     <div className={`pointer-events-none select-none overflow-hidden ${className}`}>
       <img
@@ -55,7 +55,7 @@ export const FloralCornerBottomLeft: React.FC<{ className?: string; src?: string
 
 export const FloralCornerBottomRight: React.FC<{ className?: string; src?: string }> = ({ className = '', src }) => {
   const { settings } = useStore();
-  const imgSrc = src || settings.floralCornerBottomImage || '/hoa/images/floral/floral-corner-peach-lisianthus.webp';
+  const imgSrc = src || settings.floralCornerBottomImage || '/tiem-hoa/images/floral/floral-corner-peach-lisianthus.webp';
   return (
     <div className={`pointer-events-none select-none overflow-hidden ${className}`}>
       <img

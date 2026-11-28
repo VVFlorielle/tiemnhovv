@@ -312,7 +312,7 @@ export async function fetchNeonProducts(): Promise<FlowerProduct[]> {
       price: Number(item.price || item.basePrice || 0),
       originalPrice: item.originalPrice ? Number(item.originalPrice) : undefined,
       tag: item.tag || item.badge,
-      imageUrl: resolveAppAssetUrl(item.imageUrl || (Array.isArray(item.images) && item.images[0]) || '/hoa/products/fl-01.webp'),
+      imageUrl: resolveAppAssetUrl(item.imageUrl || (Array.isArray(item.images) && item.images[0]) || '/tiem-hoa/products/fl-01.webp'),
       flowerTypes: Array.isArray(item.flowerTypes) ? item.flowerTypes : [item.components?.mainFlowers || 'Hoa tươi chọn lọc'].filter(Boolean),
       description: item.description || '',
       meaning: item.meaning || item.description || '',

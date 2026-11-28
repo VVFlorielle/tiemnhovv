@@ -11,7 +11,7 @@ export const FloralCornerTopLeft: React.FC<{ className?: string; src?: string }>
   const { settings } = useStore();
   let leftImage = src || settings.floralCornerTopLeftImage || settings.floralCornerTopImage;
   if (!leftImage || leftImage === 'none' || leftImage.includes('/floral/')) {
-    leftImage = '/an-vat/images/mascot/mascot-2.webp';
+    leftImage = '/tiem-an-vat/images/mascot/mascot-2.webp';
   }
   return (
     <div className={`pointer-events-none select-none overflow-hidden ${className}`}>
@@ -28,7 +28,7 @@ export const FloralCornerTopRight: React.FC<{ className?: string; src?: string }
   const { settings } = useStore();
   let rightImage = src || settings.floralCornerTopRightImage || settings.floralCornerTopImage;
   if (!rightImage || rightImage === 'none' || rightImage.includes('/floral/')) {
-    rightImage = '/an-vat/images/mascot/mascot-3-flipped.webp';
+    rightImage = '/tiem-an-vat/images/mascot/mascot-3-flipped.webp';
   }
   return (
     <div className={`pointer-events-none select-none overflow-hidden ${className}`}>
@@ -43,7 +43,7 @@ export const FloralCornerTopRight: React.FC<{ className?: string; src?: string }
 
 export const FloralCornerBottomLeft: React.FC<{ className?: string; src?: string }> = ({ className = '', src }) => {
   const { settings } = useStore();
-  const imgSrc = src || settings.floralCornerBottomImage || '/an-vat/images/snack/snack-corner-noodles-spicy.svg';
+  const imgSrc = src || settings.floralCornerBottomImage || '/tiem-an-vat/images/snack/snack-corner-noodles-spicy.svg';
   return (
     <div className={`pointer-events-none select-none overflow-hidden ${className}`}>
       <img
@@ -57,7 +57,7 @@ export const FloralCornerBottomLeft: React.FC<{ className?: string; src?: string
 
 export const FloralCornerBottomRight: React.FC<{ className?: string; src?: string }> = ({ className = '', src }) => {
   const { settings } = useStore();
-  const imgSrc = src || settings.floralCornerBottomImage || '/an-vat/images/snack/snack-corner-tea-crispy.svg';
+  const imgSrc = src || settings.floralCornerBottomImage || '/tiem-an-vat/images/snack/snack-corner-tea-crispy.svg';
   return (
     <div className={`pointer-events-none select-none overflow-hidden ${className}`}>
       <img

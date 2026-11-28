@@ -379,9 +379,9 @@ export const INITIAL_SHOP_SETTINGS: ShopSettings = {
   address: '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội',
   email: 'vvanvat@gmail.com',
   openingHours: '09:00 - 23:00',
-  logoHorizontalUrl: '/an-vat/logo-vvflorielle-horizontal.webp',
-  logoVerticalUrl: '/an-vat/logo.png',
-  faviconUrl: '/an-vat/logo.png',
+  logoHorizontalUrl: '/tiem-an-vat/logo-vvflorielle-horizontal.webp',
+  logoVerticalUrl: '/tiem-an-vat/logo.png',
+  faviconUrl: '/tiem-an-vat/logo.png',
   bankName: 'Vietcombank',
   bankId: 'VCB',
   bankAccount: '1029384756',
@@ -395,12 +395,12 @@ export const INITIAL_SHOP_SETTINGS: ShopSettings = {
   warnDeliveryRadiusKm: 15,
   maxDeliveryRadiusKm: 30,
   deliveryTimeEstimate: 'Giao hỏa tốc 20 - 35 phút (Hộp giữ nhiệt nóng hổi)',
-  mascotImageUrl: '/an-vat/images/mascot/mascot-1.webp',
-  floralCornerTopImage: '/an-vat/images/mascot/mascot-2.webp',
-  floralCornerTopLeftImage: '/an-vat/images/mascot/mascot-2.webp',
-  floralCornerTopRightImage: '/an-vat/images/mascot/mascot-3-flipped.webp',
+  mascotImageUrl: '/tiem-an-vat/images/mascot/mascot-1.webp',
+  floralCornerTopImage: '/tiem-an-vat/images/mascot/mascot-2.webp',
+  floralCornerTopLeftImage: '/tiem-an-vat/images/mascot/mascot-2.webp',
+  floralCornerTopRightImage: '/tiem-an-vat/images/mascot/mascot-3-flipped.webp',
   floralCornerTopRightFlip: false,
-  floralCornerBottomImage: '/an-vat/images/mascot/mascot-2.webp',
+  floralCornerBottomImage: '/tiem-an-vat/images/mascot/mascot-2.webp',
   primaryColor: '#ea580c',
   secondaryColor: '#f59e0b',
   fontFamily: 'Montserrat',
@@ -430,17 +430,17 @@ export const INITIAL_SHOP_SETTINGS: ShopSettings = {
 };
 
 export const AVAILABLE_MASCOTS = [
-  { id: 'mascot-1', name: 'Bé Bếp VV Vui Vẻ', url: '/an-vat/images/mascot/mascot-1.webp' },
-  { id: 'mascot-2', name: 'Bé Bếp VV Rạng Rỡ', url: '/an-vat/images/mascot/mascot-2.webp' },
-  { id: 'mascot-3', name: 'Bé Bếp VV Năng Động', url: '/an-vat/images/mascot/mascot-3.webp' },
-  { id: 'mascot-4', name: 'Bé Bếp VV Dịu Dàng', url: '/an-vat/images/mascot/mascot-4.webp' },
-  { id: 'mascot-5', name: 'Bé Bếp VV Tinh Nghịch', url: '/an-vat/images/mascot/mascot-5.webp' },
-  { id: 'mascot-6', name: 'Bé Bếp VV Yêu Thương', url: '/an-vat/images/mascot/mascot-6.webp' },
+  { id: 'mascot-1', name: 'Bé Bếp VV Vui Vẻ', url: '/tiem-an-vat/images/mascot/mascot-1.webp' },
+  { id: 'mascot-2', name: 'Bé Bếp VV Rạng Rỡ', url: '/tiem-an-vat/images/mascot/mascot-2.webp' },
+  { id: 'mascot-3', name: 'Bé Bếp VV Năng Động', url: '/tiem-an-vat/images/mascot/mascot-3.webp' },
+  { id: 'mascot-4', name: 'Bé Bếp VV Dịu Dàng', url: '/tiem-an-vat/images/mascot/mascot-4.webp' },
+  { id: 'mascot-5', name: 'Bé Bếp VV Tinh Nghịch', url: '/tiem-an-vat/images/mascot/mascot-5.webp' },
+  { id: 'mascot-6', name: 'Bé Bếp VV Yêu Thương', url: '/tiem-an-vat/images/mascot/mascot-6.webp' },
 ];
 
 export const AVAILABLE_FLORAL_CORNERS = [
-  { id: 'floral-rose-peony', name: 'Họa Tiết Mỳ Cay Nóng', webpUrl: '/an-vat/images/snack/snack-corner-noodles-spicy.svg', pngUrl: '/an-vat/images/snack/snack-corner-noodles-spicy.svg' },
-  { id: 'floral-peach-lisianthus', name: 'Họa Tiết Trà & Đồ Chiên', webpUrl: '/an-vat/images/snack/snack-corner-tea-crispy.svg', pngUrl: '/an-vat/images/snack/snack-corner-tea-crispy.svg' },
+  { id: 'floral-rose-peony', name: 'Họa Tiết Mỳ Cay Nóng', webpUrl: '/tiem-an-vat/images/snack/snack-corner-noodles-spicy.svg', pngUrl: '/tiem-an-vat/images/snack/snack-corner-noodles-spicy.svg' },
+  { id: 'floral-peach-lisianthus', name: 'Họa Tiết Trà & Đồ Chiên', webpUrl: '/tiem-an-vat/images/snack/snack-corner-tea-crispy.svg', pngUrl: '/tiem-an-vat/images/snack/snack-corner-tea-crispy.svg' },
 ];
 
 export interface BankInfo {

@@ -28,8 +28,15 @@ export function withAppBase(routePath: string): string {
 export function resolveAppAssetUrl(url: string | undefined | null): string {
   if (!url) return '';
   if (!url.startsWith('/') || url.startsWith('//') || !APP_BASE_PATH) return url;
-  const lower = url.toLowerCase();
   const lowerBase = APP_BASE_PATH.toLowerCase();
-  if (lower === lowerBase || lower.startsWith(`${lowerBase}/`)) return url;
-  return `${APP_BASE_PATH}${url}`;
+  let normalized = url;
+  for (const legacyPrefix of ['/tiem-hoa', '/tiem-an-vat', '/hoa', '/an-vat']) {
+    if (normalized.toLowerCase().startsWith(`${legacyPrefix}/`) && legacyPrefix !== lowerBase) {
+      normalized = normalized.slice(legacyPrefix.length);
+      break;
+    }
+  }
+  const lower = normalized.toLowerCase();
+  if (lower === lowerBase || lower.startsWith(`${lowerBase}/`)) return normalized;
+  return `${APP_BASE_PATH}${normalized}`;
 }

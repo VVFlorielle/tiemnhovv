@@ -403,7 +403,7 @@ export const MascotAssistant: React.FC = () => {
   const chatLeft = Math.max(16, Math.min(dimensions.width - 400, isRightSide ? pos.x - 390 : pos.x + 80));
   const chatTop = Math.max(70, Math.min(dimensions.height - 540, pos.y - 180));
 
-  const mascotSrc = (settings.mascotImageUrl || '/hoa/images/mascot/mascot-1.webp').replace(/\.png$/i, '.webp');
+  const mascotSrc = (settings.mascotImageUrl || '/tiem-hoa/images/mascot/mascot-1.webp').replace(/\.png$/i, '.webp');
 
   return (
     <>
@@ -468,7 +468,7 @@ export const MascotAssistant: React.FC = () => {
             <img
               src={mascotSrc}
               onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = '/hoa/images/mascot/mascot-1.webp';
+                (e.currentTarget as HTMLImageElement).src = '/tiem-hoa/images/mascot/mascot-1.webp';
               }}
               alt="Linh vật AI V&V Florielle"
               className={`w-full h-full object-contain pointer-events-none filter drop-shadow-[0_6px_16px_rgba(5,150,105,0.28)] transition-all duration-300 ${
@@ -523,7 +523,7 @@ export const MascotAssistant: React.FC = () => {
                   <img
                     src={mascotSrc}
                     onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = '/hoa/images/mascot/mascot-1.webp';
+                      (e.currentTarget as HTMLImageElement).src = '/tiem-hoa/images/mascot/mascot-1.webp';
                     }}
                     alt="Flori"
                     className="w-7 h-7 object-contain"
@@ -590,7 +590,7 @@ export const MascotAssistant: React.FC = () => {
                 >
                   {msg.sender === 'mascot' && (
                     <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 shadow-xs border border-emerald-200 overflow-hidden">
-                      <img src={settings.mascotImageUrl || '/hoa/images/mascot/mascot-1.webp'} alt="Flori" className="w-5 h-5 object-contain" />
+                      <img src={settings.mascotImageUrl || '/tiem-hoa/images/mascot/mascot-1.webp'} alt="Flori" className="w-5 h-5 object-contain" />
                     </div>
                   )}
 
@@ -625,7 +625,7 @@ export const MascotAssistant: React.FC = () => {
               {isAiThinking && (
                 <div className="flex gap-2 items-start justify-start animate-in fade-in duration-200">
                   <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 shadow-xs border border-emerald-200 overflow-hidden">
-                    <img src={settings.mascotImageUrl || '/hoa/images/mascot/mascot-1.webp'} alt="Flori" className="w-5 h-5 object-contain" />
+                    <img src={settings.mascotImageUrl || '/tiem-hoa/images/mascot/mascot-1.webp'} alt="Flori" className="w-5 h-5 object-contain" />
                   </div>
                   <div className="p-2.5 px-3.5 rounded-2xl bg-white/95 text-emerald-950 rounded-tl-none border border-emerald-200 shadow-2xs flex items-center gap-2 text-xs">
                     <Sparkles className="w-3.5 h-3.5 text-emerald-600 animate-spin" />

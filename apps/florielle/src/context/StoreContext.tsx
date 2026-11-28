@@ -1255,10 +1255,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           freeShipRadiusKm: parsed.freeShipRadiusKm || 3,
           pointValueVnd: parsed.pointValueVnd && parsed.pointValueVnd > 0 ? parsed.pointValueVnd : (INITIAL_SHOP_SETTINGS.pointValueVnd || 1000),
           deliveryTimeEstimate: parsed.deliveryTimeEstimate || INITIAL_SHOP_SETTINGS.deliveryTimeEstimate,
-          logoHorizontalUrl: parsed.logoHorizontalUrl || INITIAL_SHOP_SETTINGS.logoHorizontalUrl || '/hoa/logo-vvflorielle-horizontal.webp',
-          logoVerticalUrl: parsed.logoVerticalUrl || INITIAL_SHOP_SETTINGS.logoVerticalUrl || '/hoa/logo.png',
-          faviconUrl: parsed.faviconUrl || INITIAL_SHOP_SETTINGS.faviconUrl || '/hoa/logo-vvflorielle-square.webp',
-          mascotImageUrl: (parsed.mascotImageUrl || INITIAL_SHOP_SETTINGS.mascotImageUrl || '/hoa/images/mascot/mascot-1.webp').replace(/\.png$/i, '.webp'),
+          logoHorizontalUrl: parsed.logoHorizontalUrl || INITIAL_SHOP_SETTINGS.logoHorizontalUrl || '/tiem-hoa/logo-vvflorielle-horizontal.webp',
+          logoVerticalUrl: parsed.logoVerticalUrl || INITIAL_SHOP_SETTINGS.logoVerticalUrl || '/tiem-hoa/logo.png',
+          faviconUrl: parsed.faviconUrl || INITIAL_SHOP_SETTINGS.faviconUrl || '/tiem-hoa/logo-vvflorielle-square.webp',
+          mascotImageUrl: (parsed.mascotImageUrl || INITIAL_SHOP_SETTINGS.mascotImageUrl || '/tiem-hoa/images/mascot/mascot-1.webp').replace(/\.png$/i, '.webp'),
           floralCornerTopImage: parsed.floralCornerTopImage || INITIAL_SHOP_SETTINGS.floralCornerTopImage,
           floralCornerTopLeftImage: parsed.floralCornerTopLeftImage ?? parsed.floralCornerTopImage ?? INITIAL_SHOP_SETTINGS.floralCornerTopLeftImage,
           floralCornerTopRightImage: parsed.floralCornerTopRightImage ?? parsed.floralCornerTopImage ?? INITIAL_SHOP_SETTINGS.floralCornerTopRightImage,
@@ -1290,7 +1290,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Automatically sync browser tab icon (Favicon) when settings.faviconUrl changes
   useEffect(() => {
-    const iconUrl = settings?.faviconUrl || '/hoa/logo-vvflorielle-square.webp';
+    const iconUrl = settings?.faviconUrl || '/tiem-hoa/logo-vvflorielle-square.webp';
     if (typeof document !== 'undefined') {
       let link = document.querySelector("link[rel*='icon']") as HTMLLinkElement;
       if (!link) {
@@ -1348,7 +1348,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       surcharge: 0,
       label: 'Nắng ráo / Thời tiết đẹp',
       note: 'Thời tiết chuẩn, giao hoa nhanh chóng và an toàn.',
-      mascotIcon: '/hoa/images/mascot/mascot-4.webp',
+      mascotIcon: '/tiem-hoa/images/mascot/mascot-4.webp',
       lastUpdated: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
       lastPromptTime: Date.now()
     };
@@ -3468,7 +3468,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (target.includes('@') && settings.googleDriveWebhookUrl && settings.googleDriveWebhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://vvflorielle.pages.dev'}${settings.logoVerticalUrl || '/hoa/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://vvflorielle.pages.dev'}${settings.logoVerticalUrl || '/tiem-hoa/logo-vvflorielle-square.png'}`;
 
       fetch(settings.googleDriveWebhookUrl.trim(), {
         method: 'POST',
@@ -3644,7 +3644,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (cleanValue.includes('@') && settings.googleDriveWebhookUrl && settings.googleDriveWebhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://vvflorielle.pages.dev'}${settings.logoVerticalUrl || '/hoa/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://vvflorielle.pages.dev'}${settings.logoVerticalUrl || '/tiem-hoa/logo-vvflorielle-square.png'}`;
 
       fetch(settings.googleDriveWebhookUrl.trim(), {
         method: 'POST',
@@ -4696,7 +4696,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (webhookUrl && webhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://vvflorielle.pages.dev'}${settings.logoVerticalUrl || '/hoa/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://vvflorielle.pages.dev'}${settings.logoVerticalUrl || '/tiem-hoa/logo-vvflorielle-square.png'}`;
 
       fetch(webhookUrl.trim(), {
         method: 'POST',
@@ -4763,7 +4763,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (webhookUrl && webhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://vvflorielle.pages.dev'}${settings.logoVerticalUrl || '/hoa/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://vvflorielle.pages.dev'}${settings.logoVerticalUrl || '/tiem-hoa/logo-vvflorielle-square.png'}`;
 
       fetch(webhookUrl.trim(), {
         method: 'POST',

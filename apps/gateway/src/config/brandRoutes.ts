@@ -24,14 +24,14 @@ function resolveStoreTargetUrls(): { floralUrl: string; snackUrl: string } {
 
   if (typeof window === 'undefined') {
     return {
-      floralUrl: envFloral || '/hoa/',
-      snackUrl: envSnack || '/an-vat/',
+      floralUrl: envFloral || '/tiem-hoa/',
+      snackUrl: envSnack || '/tiem-an-vat/',
     };
   }
 
   return {
-    floralUrl: envFloral || `${window.location.origin}/hoa/`,
-    snackUrl: envSnack || `${window.location.origin}/an-vat/`,
+    floralUrl: envFloral || `${window.location.origin}/tiem-hoa/`,
+    snackUrl: envSnack || `${window.location.origin}/tiem-an-vat/`,
   };
 }
 
@@ -40,7 +40,7 @@ export function getStoreGatewayConfigs(): StoreGatewayConfig[] {
   const displayHost =
     typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
       ? window.location.host
-      : 'vvflorielle.vn';
+      : 'tiemnhovv.pages.dev';
 
   return [
     {
@@ -49,7 +49,7 @@ export function getStoreGatewayConfigs(): StoreGatewayConfig[] {
       subtitle: 'Hoa Tươi • Hoa Sáp • Hoa Lụa',
       badge: 'HOA NGHỆ THUẬT',
       ctaLabel: 'Vào Tiệm Hoa',
-      displayUrl: `${displayHost}/hoa`,
+      displayUrl: `${displayHost}/tiem-hoa`,
       targetUrl: floralUrl,
       accent: 'emerald',
       hours: '07:00 – 22:30',
@@ -82,7 +82,7 @@ export function getStoreGatewayConfigs(): StoreGatewayConfig[] {
       subtitle: 'Mỳ Cay • Mỳ Trộn • Lẩu Mini',
       badge: 'ĂN VẶT & SHIP NÓNG',
       ctaLabel: 'Đặt Ăn Vặt',
-      displayUrl: `${displayHost}/an-vat`,
+      displayUrl: `${displayHost}/tiem-an-vat`,
       targetUrl: snackUrl,
       accent: 'orange',
       hours: '09:00 – 23:00',

@@ -1581,7 +1581,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
               <div className="text-center border-b border-dashed border-slate-300 pb-3 space-y-2">
                 <div className="flex items-center justify-center gap-3">
                   <img
-                    src={settings.logoVerticalUrl || settings.faviconUrl || '/hoa/logo.png'}
+                    src={settings.logoVerticalUrl || settings.faviconUrl || '/tiem-hoa/logo.png'}
                     alt={settings.name || 'V&V Florielle'}
                     className="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl border border-slate-200/80 p-1 bg-white print:border-none shadow-xs shrink-0"
                   />

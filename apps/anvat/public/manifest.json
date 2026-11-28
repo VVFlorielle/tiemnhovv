@@ -2,21 +2,21 @@
   "name": "Quán Ăn Vặt VV - Món Ngon Nóng Hổi",
   "short_name": "Ăn Vặt VV",
   "description": "Quán Ăn Vặt VV - Mỳ Cay 7 Cấp Độ, Lẩu Mini, Đồ Chiên & Trà Sữa Hà Nội",
-  "start_url": "/an-vat/",
-  "scope": "/an-vat/",
+  "start_url": "/tiem-an-vat/",
+  "scope": "/tiem-an-vat/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#ea580c",
   "icons": [
     {
-      "src": "/an-vat/logo-vvflorielle-square.png",
+      "src": "/tiem-an-vat/logo-vvflorielle-square.png",
       "sizes": "192x192 512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/an-vat/logo-vvflorielle-square.webp",
+      "src": "/tiem-an-vat/logo-vvflorielle-square.webp",
       "sizes": "192x192 512x512",
       "type": "image/webp",
       "purpose": "any"

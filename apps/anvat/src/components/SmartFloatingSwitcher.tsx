@@ -7,13 +7,13 @@ function resolvePeerUrls(): { floralUrl: string; gatewayUrl: string } {
 
   if (typeof window === 'undefined') {
     return {
-      floralUrl: envFloral || '/hoa/',
+      floralUrl: envFloral || '/tiem-hoa/',
       gatewayUrl: envGateway || '/',
     };
   }
 
   return {
-    floralUrl: envFloral || `${window.location.origin}/hoa/`,
+    floralUrl: envFloral || `${window.location.origin}/tiem-hoa/`,
     gatewayUrl: envGateway || `${window.location.origin}/`,
   };
 }

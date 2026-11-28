@@ -457,7 +457,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
 
           <div className="space-y-2 pt-1">
             <a
-              href="/hoa/VVFlorielle.apk"
+              href="/tiem-hoa/VVFlorielle.apk"
               download="VVFlorielle.apk"
               className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-700/25 transition-all cursor-pointer active:scale-95"
             >

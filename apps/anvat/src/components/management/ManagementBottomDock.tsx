@@ -208,7 +208,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Về Trang Chủ"
                 >
-                  <img src="/an-vat/icons/icon-home-3d.png" alt="Trang chủ" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/tiem-an-vat/icons/icon-home-3d.png" alt="Trang chủ" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Trang chủ</span>
                 </button>
 
@@ -223,7 +223,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Xem Bảng Giá"
                 >
-                  <img src="/an-vat/icons/icon-pricing-3d.png" alt="Bảng giá" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/tiem-an-vat/icons/icon-pricing-3d.png" alt="Bảng giá" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Bảng giá</span>
                 </button>
 
@@ -238,7 +238,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Khám phá thực đơn món ngon"
                 >
-                  <img src="/an-vat/icons/icon-catalog-3d.png" alt="Món ăn" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/tiem-an-vat/icons/icon-catalog-3d.png" alt="Món ăn" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Món ăn</span>
                 </button>
 
@@ -253,7 +253,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Giới thiệu câu chuyện thương hiệu"
                 >
-                  <img src="/an-vat/icons/icon-services-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/tiem-an-vat/icons/icon-services-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Giới thiệu</span>
                 </button>
 
@@ -268,7 +268,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Cẩm nang ăn ngon"
                 >
-                  <img src="/an-vat/icons/icon-care-3d.png" alt="Chăm sóc" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/tiem-an-vat/icons/icon-care-3d.png" alt="Chăm sóc" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Chăm sóc</span>
                 </button>
 
@@ -283,7 +283,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Liên hệ hotline & showroom"
                 >
-                  <img src="/an-vat/icons/icon-contact-3d.png" alt="Liên hệ" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <img src="/tiem-an-vat/icons/icon-contact-3d.png" alt="Liên hệ" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Liên hệ</span>
                 </button>
               </nav>
@@ -323,7 +323,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
             className="flex-1 md:flex-initial md:w-[84px] h-[48px] md:h-[54px] py-1 px-1 md:px-2 rounded-2xl hover:bg-white/40 active:scale-95 transition-all cursor-pointer flex flex-col items-center justify-center shrink-0"
             title="Quay lại trang trước"
           >
-            <img src="/an-vat/icons/icon-back-3d.png" alt="Quay lại" className="w-6 h-6 object-contain drop-shadow-xs" />
+            <img src="/tiem-an-vat/icons/icon-back-3d.png" alt="Quay lại" className="w-6 h-6 object-contain drop-shadow-xs" />
             <span className="text-[10px] md:text-[10.5px] font-bold text-slate-700 mt-0.5 leading-snug whitespace-nowrap">
               Quay lại
             </span>
@@ -342,7 +342,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
           >
             <div className="relative">
               <img
-                src={isOwner ? '/an-vat/icons/icon-pricing-3d.png' : '/an-vat/icons/icon-user-3d.png'}
+                src={isOwner ? '/tiem-an-vat/icons/icon-pricing-3d.png' : '/tiem-an-vat/icons/icon-user-3d.png'}
                 alt={isOwner ? 'Bảng giá' : 'Thành viên'}
                 className="w-6 h-6 object-contain drop-shadow-xs"
               />
@@ -378,7 +378,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
             title={isStorefront ? 'Chuyển vào trung tâm quản trị' : 'Xem trang web thực đơn công khai'}
           >
             <img
-              src={isStorefront ? '/an-vat/icons/icon-grid-3d.png' : '/an-vat/icons/icon-store-3d.png'}
+              src={isStorefront ? '/tiem-an-vat/icons/icon-grid-3d.png' : '/tiem-an-vat/icons/icon-store-3d.png'}
               alt={isStorefront ? 'Quản trị' : 'Trang web'}
               className="w-6 h-6 object-contain drop-shadow-xs"
             />
@@ -400,7 +400,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
           >
             <div className="relative">
               <img
-                src={isOwner ? '/an-vat/icons/icon-orders-3d.png' : '/an-vat/icons/icon-cms-3d.png'}
+                src={isOwner ? '/tiem-an-vat/icons/icon-orders-3d.png' : '/tiem-an-vat/icons/icon-cms-3d.png'}
                 alt={isOwner ? 'Đơn hàng' : 'Giao diện'}
                 className="w-6 h-6 object-contain drop-shadow-xs"
               />

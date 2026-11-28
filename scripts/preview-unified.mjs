@@ -37,8 +37,20 @@ const server = http.createServer((req, res) => {
   const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const reqPath = decodeURIComponent(urlObj.pathname);
 
-  // Redirect /hoa -> /hoa/ and /an-vat -> /an-vat/
-  if (reqPath === '/hoa' || reqPath === '/an-vat') {
+  // Redirect legacy & bare subpaths cleanly
+  if (reqPath === '/hoa' || reqPath.startsWith('/hoa/')) {
+    const rest = reqPath.replace(/^\/hoa/, '');
+    res.writeHead(301, { Location: `/tiem-hoa${rest || '/'}${urlObj.search}` });
+    res.end();
+    return;
+  }
+  if (reqPath === '/an-vat' || reqPath.startsWith('/an-vat/')) {
+    const rest = reqPath.replace(/^\/an-vat/, '');
+    res.writeHead(301, { Location: `/tiem-an-vat${rest || '/'}${urlObj.search}` });
+    res.end();
+    return;
+  }
+  if (reqPath === '/tiem-hoa' || reqPath === '/tiem-an-vat') {
     res.writeHead(301, { Location: `${reqPath}/${urlObj.search}` });
     res.end();
     return;
@@ -58,12 +70,12 @@ const server = http.createServer((req, res) => {
   }
 
   // SPA fallback matching Cloudflare Pages _redirects rules
-  if (reqPath.startsWith('/hoa/')) {
-    sendFile(res, path.join(distDir, 'hoa', 'index.html'));
+  if (reqPath.startsWith('/tiem-hoa/')) {
+    sendFile(res, path.join(distDir, 'tiem-hoa', 'index.html'));
     return;
   }
-  if (reqPath.startsWith('/an-vat/')) {
-    sendFile(res, path.join(distDir, 'an-vat', 'index.html'));
+  if (reqPath.startsWith('/tiem-an-vat/')) {
+    sendFile(res, path.join(distDir, 'tiem-an-vat', 'index.html'));
     return;
   }
 
@@ -72,6 +84,6 @@ const server = http.createServer((req, res) => {
 
 server.listen(port, '0.0.0.0', () => {
   console.log(`  ➜  Unified Gateway:     http://localhost:${port}/`);
-  console.log(`  ➜  V&V Florielle:       http://localhost:${port}/hoa/`);
-  console.log(`  ➜  Quán Ăn Vặt VV:      http://localhost:${port}/an-vat/`);
+  console.log(`  ➜  V&V Florielle:       http://localhost:${port}/tiem-hoa/`);
+  console.log(`  ➜  Quán Ăn Vặt VV:      http://localhost:${port}/tiem-an-vat/`);
 });

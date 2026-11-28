@@ -233,13 +233,13 @@ export const AdminPortal: React.FC = () => {
     {
       groupId: 'operations',
       groupTitle: 'Vận Hành & Doanh Thu',
-      groupIcon: <img src="/an-vat/icons/icon-orders-3d.png" alt="Vận hành" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
+      groupIcon: <img src="/tiem-an-vat/icons/icon-orders-3d.png" alt="Vận hành" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
       items: [
         {
           id: 'action-pricing-modal',
           title: 'Điều chỉnh giá & Giảm giá',
           description: 'Cập nhật nhanh mức giảm giá theo % hoặc khôi phục giá niêm yết thực đơn.',
-          icon: <img src="/an-vat/icons/icon-pricing-3d.png" alt="Bảng giá" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/tiem-an-vat/icons/icon-pricing-3d.png" alt="Bảng giá" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'modal',
           actionLabel: 'Mở popup',
           onClick: () => setIsBulkDiscountOpen(true)
@@ -248,7 +248,7 @@ export const AdminPortal: React.FC = () => {
           id: 'action-orders',
           title: 'Quản lý đơn hàng',
           description: 'Xem toàn bộ đơn, duyệt trạng thái và phân công giao hàng hỏa tốc.',
-          icon: <img src="/an-vat/icons/icon-orders-3d.png" alt="Đơn hàng" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/tiem-an-vat/icons/icon-orders-3d.png" alt="Đơn hàng" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('orders')
@@ -257,7 +257,7 @@ export const AdminPortal: React.FC = () => {
           id: 'action-vouchers',
           title: 'Quản lý Voucher',
           description: 'Quản lý loại voucher, điểm đổi, giá trị và thời hạn áp dụng.',
-          icon: <img src="/an-vat/icons/icon-gift-3d.png" alt="Voucher" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/tiem-an-vat/icons/icon-gift-3d.png" alt="Voucher" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('vouchers')
@@ -284,7 +284,7 @@ export const AdminPortal: React.FC = () => {
           id: 'action-shipping-modal',
           title: 'Cấu hình cước phí 4 bậc',
           description: 'Thiết lập cước phí theo km (0-50km), ngưỡng freeship và cam kết hỏa tốc.',
-          icon: <img src="/an-vat/icons/icon-truck-3d.png" alt="Vận chuyển" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/tiem-an-vat/icons/icon-truck-3d.png" alt="Vận chuyển" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'modal',
           actionLabel: 'Mở popup',
           onClick: () => setShowShippingModal(true)
@@ -294,13 +294,13 @@ export const AdminPortal: React.FC = () => {
     {
       groupId: 'customers',
       groupTitle: 'Khách Hàng & Nhân Sự',
-      groupIcon: <img src="/an-vat/icons/icon-contact-3d.png" alt="Khách hàng" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
+      groupIcon: <img src="/tiem-an-vat/icons/icon-contact-3d.png" alt="Khách hàng" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
       items: [
         {
           id: 'action-customers',
           title: 'Khách hàng',
           description: 'Xem và hỗ trợ tài khoản khách, lịch sử đặt món và điểm tích lũy.',
-          icon: <img src="/an-vat/icons/icon-user-3d.png" alt="Khách hàng" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/tiem-an-vat/icons/icon-user-3d.png" alt="Khách hàng" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('customers')
@@ -309,7 +309,7 @@ export const AdminPortal: React.FC = () => {
           id: 'action-staff',
           title: 'Bảo mật & PIN quản trị',
           description: 'Đổi mật khẩu tài khoản quản trị, mã PIN 6 số và Gmail khôi phục OTP.',
-          icon: <img src="/an-vat/icons/icon-user-3d.png" alt="Nhân viên" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/tiem-an-vat/icons/icon-user-3d.png" alt="Nhân viên" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('security')
@@ -339,7 +339,7 @@ export const AdminPortal: React.FC = () => {
     {
       groupId: 'website',
       groupTitle: 'Giao Diện & Website',
-      groupIcon: <img src="/an-vat/icons/icon-cms-3d.png" alt="Giao diện" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
+      groupIcon: <img src="/tiem-an-vat/icons/icon-cms-3d.png" alt="Giao diện" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
       items: [
         {
           id: 'action-cms-liveview',
@@ -400,7 +400,7 @@ export const AdminPortal: React.FC = () => {
     {
       groupId: 'security',
       groupTitle: 'Bảo Mật Hệ Thống',
-      groupIcon: <img src="/an-vat/icons/icon-settings-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
+      groupIcon: <img src="/tiem-an-vat/icons/icon-settings-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
       items: [
         {
           id: 'action-security-modal',
@@ -415,7 +415,7 @@ export const AdminPortal: React.FC = () => {
           id: 'action-security-subpage',
           title: 'Bảo Mật Hệ Thống & STK Ngân Hàng',
           description: 'Cấu hình bảo vệ tài khoản nhận tiền VietQR, đổi mật khẩu và mã PIN 6 số.',
-          icon: <img src="/an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/tiem-an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('security')
@@ -439,7 +439,7 @@ export const AdminPortal: React.FC = () => {
       {(activeTab === 'dashboard' || activeTab === 'pricing') && (
         <ManagementOverviewHero
           tag="Thông Tin Quản Trị"
-          tagIcon={<img src="/an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-3.5 h-3.5 object-contain" />}
+          tagIcon={<img src="/tiem-an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-3.5 h-3.5 object-contain" />}
           statusBadge="Hệ thống vận hành ổn định"
           stats={[
             {
@@ -456,7 +456,7 @@ export const AdminPortal: React.FC = () => {
               title: 'Đơn Đang Xử Lý',
               value: arrangingCount,
               subtext: 'Đang nấu & chờ duyệt',
-              icon: <img src="/an-vat/icons/icon-catalog-3d.png" alt="Nấu món" className="w-3.5 h-3.5 object-contain" />,
+              icon: <img src="/tiem-an-vat/icons/icon-catalog-3d.png" alt="Nấu món" className="w-3.5 h-3.5 object-contain" />,
               color: 'emerald',
               onClick: () => navigateToTab('orders')
             },

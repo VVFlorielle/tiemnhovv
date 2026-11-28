@@ -570,7 +570,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
                 <div className="space-y-1.5">
                   {searchedOrder.items.map((item, idx) => {
                     const prod = products.find((p) => p.id === item.productId);
-                    const itemImage = prod?.imageUrl || '/hoa/products/fl-01.webp';
+                    const itemImage = prod?.imageUrl || '/tiem-hoa/products/fl-01.webp';
                     return (
                       <div
                         key={idx}

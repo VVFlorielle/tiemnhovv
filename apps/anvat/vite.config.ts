@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: '/an-vat/',
+  base: '/tiem-an-vat/',
   plugins: [react()],
   resolve: {
     dedupe: ['react', 'react-dom'],

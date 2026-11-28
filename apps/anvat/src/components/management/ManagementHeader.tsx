@@ -232,7 +232,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                 }`}
                 title="Trung tâm thông báo quản trị"
               >
-                <img src="/an-vat/icons/icon-bell-3d.png" alt="Thông báo" className="w-4 h-4 object-contain shrink-0" />
+                <img src="/tiem-an-vat/icons/icon-bell-3d.png" alt="Thông báo" className="w-4 h-4 object-contain shrink-0" />
                 {(pendingDepositOrders > 0 || unreadNotificationCount > 0) && (
                   <span className="absolute -top-0.5 -right-0.5 min-w-[14px] h-3.5 px-0.5 rounded-full bg-rose-600 text-white text-[8px] font-bold flex items-center justify-center shadow-md animate-pulse border border-white">
                     {pendingDepositOrders + unreadNotificationCount}
@@ -271,7 +271,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                 }`}
                 title="Trung tâm thông báo quản trị"
               >
-                <img src="/an-vat/icons/icon-bell-3d.png" alt="Thông báo" className="w-4 h-4 object-contain shrink-0" />
+                <img src="/tiem-an-vat/icons/icon-bell-3d.png" alt="Thông báo" className="w-4 h-4 object-contain shrink-0" />
                 {(pendingDepositOrders > 0 || unreadNotificationCount > 0) && (
                   <span className="absolute -top-0.5 -right-0.5 min-w-[15px] h-3.5 px-1 rounded-full bg-rose-600 text-white text-[8px] font-bold flex items-center justify-center shadow-md animate-pulse border border-white">
                     {pendingDepositOrders + unreadNotificationCount}
@@ -609,7 +609,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                             >
                               <div className="flex items-center gap-2 min-w-0">
                                 <img
-                                  src={p.imageUrl || '/an-vat/logo-vvflorielle-horizontal.webp'}
+                                  src={p.imageUrl || '/tiem-an-vat/logo-vvflorielle-horizontal.webp'}
                                   alt={p.name}
                                   className="w-7 h-7 rounded-lg object-cover border border-slate-200 shrink-0"
                                 />
@@ -661,7 +661,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
             title="Quán Ăn Vặt VV - Bấm để quay về trang đầu Quản trị"
           >
             <img
-              src={settings?.logoHorizontalUrl || '/an-vat/logo.png'}
+              src={settings?.logoHorizontalUrl || '/tiem-an-vat/logo.png'}
               alt={settings?.name || "Quán Ăn Vặt VV"}
               className="h-10 min-[375px]:h-11 sm:h-14 md:h-16 w-auto max-w-[170px] sm:max-w-[240px] md:max-w-[280px] object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.12)] transition-transform duration-300"
             />
@@ -686,7 +686,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                 } ${isAccountPopoverOpen ? 'shadow-sm scale-105' : 'hover:bg-white/80'}`}
                 title={isOwner ? 'Chủ Tiệm - Bảo mật & Tài khoản' : 'Super Admin - Bảo mật & Tài khoản'}
               >
-                <img src="/an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
+                <img src="/tiem-an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               </button>
 
               {/* Nút Đăng Xuất */}
@@ -713,7 +713,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
               className="flex items-center gap-1.5 cursor-pointer hover:opacity-85 transition-opacity"
               title="Thông tin phiên làm việc quản trị"
             >
-              <img src="/an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
+              <img src="/tiem-an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               <span className="font-bold">{isOwner ? 'Chủ Tiệm' : 'Super Admin'}</span>
             </button>
             <span className="w-px h-3.5 bg-slate-300/80 shrink-0" />
@@ -740,7 +740,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                   <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-xs border ${
                     isOwner ? 'bg-emerald-50 border-emerald-200/80' : 'bg-purple-50 border-purple-200/80'
                   }`}>
-                    <img src="/an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-5 h-5 object-contain" />
+                    <img src="/tiem-an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-5 h-5 object-contain" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
@@ -775,7 +775,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                     }}
                     className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
                   >
-                    <img src="/an-vat/icons/icon-store-3d.png" alt="Trang web" className="w-3.5 h-3.5 object-contain brightness-200" />
+                    <img src="/tiem-an-vat/icons/icon-store-3d.png" alt="Trang web" className="w-3.5 h-3.5 object-contain brightness-200" />
                     <span>Xem Giao Diện Cửa Hàng</span>
                   </button>
                   <button
@@ -786,7 +786,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                     }}
                     className="w-full py-1.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
-                    <img src="/an-vat/icons/icon-settings-3d.png" alt="Bảo mật" className="w-3.5 h-3.5 object-contain" />
+                    <img src="/tiem-an-vat/icons/icon-settings-3d.png" alt="Bảo mật" className="w-3.5 h-3.5 object-contain" />
                     <span>Bảo Mật &amp; Đổi PIN Cấp 2</span>
                   </button>
                 </div>

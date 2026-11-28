@@ -421,7 +421,7 @@ export async function sendAdmin2FaOtpWebhook(params: {
   const storeLogoUrl =
     params.logoVerticalUrl && params.logoVerticalUrl.startsWith('http')
       ? params.logoVerticalUrl
-      : `${domainBase}${params.logoVerticalUrl || '/an-vat/logo.png'}`;
+      : `${domainBase}${params.logoVerticalUrl || '/tiem-an-vat/logo.png'}`;
 
   const body = JSON.stringify({
     action: 'SEND_EMAIL_OTP',

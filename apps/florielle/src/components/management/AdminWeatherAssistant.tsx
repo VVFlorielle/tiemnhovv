@@ -226,12 +226,12 @@ export const AdminWeatherAssistant: React.FC = () => {
 
   // Mascot choices from /images/mascot/mascot-1.webp .. mascot-6.webp
   const mascotChoices = [
-    { id: '1', url: '/hoa/images/mascot/mascot-1.webp', label: 'Tươi tắn' },
-    { id: '2', url: '/hoa/images/mascot/mascot-2.webp', label: 'Yêu thương' },
-    { id: '3', url: '/hoa/images/mascot/mascot-3.webp', label: 'Chu đáo' },
-    { id: '4', url: '/hoa/images/mascot/mascot-4.webp', label: 'Che mưa' },
-    { id: '5', url: '/hoa/images/mascot/mascot-5.webp', label: 'Tinh nghịch' },
-    { id: '6', url: '/hoa/images/mascot/mascot-6.webp', label: 'Vẫy chào' },
+    { id: '1', url: '/tiem-hoa/images/mascot/mascot-1.webp', label: 'Tươi tắn' },
+    { id: '2', url: '/tiem-hoa/images/mascot/mascot-2.webp', label: 'Yêu thương' },
+    { id: '3', url: '/tiem-hoa/images/mascot/mascot-3.webp', label: 'Chu đáo' },
+    { id: '4', url: '/tiem-hoa/images/mascot/mascot-4.webp', label: 'Che mưa' },
+    { id: '5', url: '/tiem-hoa/images/mascot/mascot-5.webp', label: 'Tinh nghịch' },
+    { id: '6', url: '/tiem-hoa/images/mascot/mascot-6.webp', label: 'Vẫy chào' },
   ];
 
   // Real-time operating hours check based on dynamic shift hours
@@ -273,7 +273,7 @@ export const AdminWeatherAssistant: React.FC = () => {
         {/* Transparent Buoyant Floating Mascot (1:1 identical to public storefront Flori, no white circle container) */}
         <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center select-none animate-mascot-float">
           <img
-            src={weatherState.mascotIcon || '/hoa/images/mascot/mascot-4.webp'}
+            src={weatherState.mascotIcon || '/tiem-hoa/images/mascot/mascot-4.webp'}
             alt="Trợ lý thời tiết"
             className="w-full h-full object-contain pointer-events-none filter drop-shadow-[0_6px_16px_rgba(5,150,105,0.28)] transition-transform duration-200 group-hover:scale-108 active:scale-95"
           />
@@ -347,7 +347,7 @@ export const AdminWeatherAssistant: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 flex items-center justify-center shrink-0 drop-shadow-md">
                   <img
-                    src={weatherState.mascotIcon || '/hoa/images/mascot/mascot-4.webp'}
+                    src={weatherState.mascotIcon || '/tiem-hoa/images/mascot/mascot-4.webp'}
                     alt="Mascot"
                     className="w-full h-full object-contain filter drop-shadow hover:scale-105 transition-transform"
                   />
