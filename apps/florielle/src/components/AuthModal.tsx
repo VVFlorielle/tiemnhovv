@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { useBodyScrollLock } from '../utils/scrollLock';
 import { isValidVietnamesePhone, maskEmail } from '../utils/formatters';
-import { isDeviceTrusted, trustCurrentDevice, sendAdmin2FaOtpWebhook } from '../utils/security';
+import { isDeviceTrusted, isDevice2FaEnabled, ensureCurrentDeviceTrusted, trustCurrentDevice, sendAdmin2FaOtpWebhook } from '../utils/security';
 
 export const AuthModal: React.FC = () => {
   const {
@@ -100,7 +100,7 @@ export const AuthModal: React.FC = () => {
       storeName: settings?.name || 'V&V Florielle',
       storeHotline: settings?.hotline || '0906.721.442',
       storeAddress: settings?.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
-      defaultDomain: 'https://vvflorielle.pages.dev',
+      defaultDomain: typeof window !== 'undefined' ? window.location.origin : 'https://tiemnhovv.pages.dev',
       logoVerticalUrl: settings?.logoVerticalUrl,
       customDomain: settings?.customDomain,
       subjectPrefix: '✿'
@@ -268,7 +268,7 @@ export const AuthModal: React.FC = () => {
     const isValidSuper = cleanUser === 'admin' && (cleanPass === '17092000' || cleanPass === '19092003') && isPinValid;
     const isValidOwner = (cleanUser === 'vvflorielle' || cleanUser === 'chuquan') && (cleanPass === '19092003' || cleanPass === '17092000') && isPinValid;
 
-    if ((isValidSuper || isValidOwner) && !isDeviceTrusted()) {
+    if ((isValidSuper || isValidOwner) && isDevice2FaEnabled() && !isDeviceTrusted()) {
       const code = Math.floor(100000 + Math.random() * 900000).toString();
       setDevice2FaOtp({ code, expiresAt: Date.now() + 5 * 60 * 1000, password: cleanPass });
       setDevice2FaInput('');
@@ -287,6 +287,7 @@ export const AuthModal: React.FC = () => {
     );
 
     if (success) {
+      ensureCurrentDeviceTrusted(cleanUser === 'admin' ? 'Máy Admin' : 'Máy Chủ Quán');
       setIsAuthModalOpen(false);
       setAdminStep('pin');
       setAdminPinInput('');

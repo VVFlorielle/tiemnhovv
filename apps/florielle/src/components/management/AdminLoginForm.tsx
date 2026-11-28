@@ -17,6 +17,8 @@ import {
   recordFailedLoginAttempt,
   resetBruteForceAttempts,
   isDeviceTrusted,
+  isDevice2FaEnabled,
+  ensureCurrentDeviceTrusted,
   trustCurrentDevice,
   sendAdmin2FaOtpWebhook
 } from '../../utils/security';
@@ -68,7 +70,7 @@ export const AdminLoginForm: React.FC = () => {
       storeName: settings?.name || 'V&V Florielle',
       storeHotline: settings?.hotline || '0906.721.442',
       storeAddress: settings?.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
-      defaultDomain: 'https://vvflorielle.pages.dev',
+      defaultDomain: typeof window !== 'undefined' ? window.location.origin : 'https://tiemnhovv.pages.dev',
       logoVerticalUrl: settings?.logoVerticalUrl,
       customDomain: settings?.customDomain,
       subjectPrefix: '✿'
@@ -140,10 +142,10 @@ export const AdminLoginForm: React.FC = () => {
       return;
     }
 
-    // Credentials are valid! Check if current device is trusted
-    const isTrusted = isDeviceTrusted();
+    // Credentials are valid! Check if Device 2FA is enabled and current device is trusted
+    const requires2Fa = isDevice2FaEnabled() && !isDeviceTrusted();
 
-    if (!isTrusted) {
+    if (requires2Fa) {
       // Unrecognized device detected! Trigger 2FA & send via Google Apps Script Webhook (NEVER expose OTP on toast)
       const code = Math.floor(100000 + Math.random() * 900000).toString();
       setDevice2FaOtp({ code, expiresAt: Date.now() + 5 * 60 * 1000 });
@@ -158,10 +160,11 @@ export const AdminLoginForm: React.FC = () => {
       return;
     }
 
-    // Device is trusted: login directly!
+    // Device is trusted or 2FA is currently OFF: ensure device is saved cleanly & login directly!
     resetBruteForceAttempts();
     const success = loginAdmin(loginUsername, loginPassword, loginPin);
     if (success) {
+      ensureCurrentDeviceTrusted(u === 'admin' ? 'Máy Admin' : 'Máy Chủ Quán');
       setLoginPassword('');
       setLoginPin('');
     }

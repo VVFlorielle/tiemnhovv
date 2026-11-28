@@ -38,10 +38,13 @@ import { useBodyScrollLock } from '../../../utils/scrollLock';
 import { maskEmail } from '../../../utils/formatters';
 import {
   clearAllTrustedDevices,
+  ensureCurrentDeviceTrusted,
   getDeviceDefaultLabel,
   getDeviceFingerprint,
+  isDevice2FaEnabled,
   listTrustedDevices,
   removeTrustedDevice,
+  setDevice2FaEnabled,
   trustCurrentDevice,
   TrustedDeviceDuration,
   TrustedDeviceView,
@@ -281,6 +284,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
     showToast('Đã xuất file nhật ký an ninh CSV thành công!', 'success');
   };
 
+  const [device2FaEnabled, setDevice2FaEnabledState] = useState<boolean>(() => isDevice2FaEnabled());
   const [trustedDevices, setTrustedDevices] = useState<TrustedDeviceView[]>(() => listTrustedDevices());
   const [currentDeviceNameInput, setCurrentDeviceNameInput] = useState('');
   const currentFingerprint = getDeviceFingerprint();
@@ -288,13 +292,32 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
 
   const refreshTrustedDevices = () => {
     setTrustedDevices(listTrustedDevices());
+    setDevice2FaEnabledState(isDevice2FaEnabled());
   };
 
   useEffect(() => {
     if (isSecurityUnlocked) {
+      ensureCurrentDeviceTrusted(getDeviceDefaultLabel('Máy Quản Trị'));
       refreshTrustedDevices();
     }
   }, [isSecurityUnlocked]);
+
+  const handleToggleDevice2Fa = () => {
+    const next = !device2FaEnabled;
+    setDevice2FaEnabled(next);
+    refreshTrustedDevices();
+    if (next) {
+      showToast(
+        'Đã BẬT xác thực OTP 2FA cho thiết bị lạ và tự động lưu tin cậy 90 ngày cho thiết bị này!',
+        'success'
+      );
+    } else {
+      showToast(
+        'Đã TẮT yêu cầu OTP 2FA thiết bị mới (đăng nhập trực tiếp bằng Tài khoản + Mật khẩu + PIN).',
+        'info'
+      );
+    }
+  };
 
   const handleTrustCurrentDeviceAs = (duration: TrustedDeviceDuration) => {
     const label =
@@ -1343,6 +1366,65 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
               <span>Thu Hồi Tất Cả</span>
             </button>
           )}
+        </div>
+
+        {/* Công tắc Bật / Tắt Xác thực OTP 2FA Thiết bị mới */}
+        <div
+          className={`rounded-2xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+            device2FaEnabled
+              ? 'bg-emerald-50/75 border-emerald-200'
+              : 'bg-amber-50/70 border-amber-200'
+          }`}
+        >
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 flex-wrap">
+              <ShieldCheck
+                className={`w-4 h-4 ${device2FaEnabled ? 'text-emerald-700' : 'text-amber-700'}`}
+              />
+              <span className="font-bold text-xs sm:text-sm text-slate-900">
+                Yêu Cầu OTP 2FA Khi Đăng Nhập Từ Thiết Bị Mới / Lạ
+              </span>
+              <span
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                  device2FaEnabled
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                    : 'bg-amber-100 text-amber-800 border-amber-300'
+                }`}
+              >
+                {device2FaEnabled ? 'ĐANG BẬT (Bảo vệ 2 lớp)' : 'ĐANG TẮT (Mặc định)'}
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-600 leading-relaxed">
+              {device2FaEnabled
+                ? 'Thiết bị lạ bắt buộc nhập OTP qua Gmail. Thiết bị hiện tại đang mở Bảo mật cấp 2 đã tự động được tin cậy (không hỏi lại).'
+                : 'Đang tạm tắt yêu cầu OTP khi đăng nhập thiết bị mới để vào Quản trị nhanh hơn. Khi bật lại, máy hiện tại tự động được tính là thiết bị tin cậy.'}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={device2FaEnabled}
+            onClick={handleToggleDevice2Fa}
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer shrink-0 shadow-2xs ${
+              device2FaEnabled
+                ? 'bg-emerald-600 text-white border-emerald-700 hover:bg-emerald-700'
+                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+            }`}
+          >
+            <span
+              className={`w-8 h-4 rounded-full relative transition-colors inline-block ${
+                device2FaEnabled ? 'bg-emerald-300/70' : 'bg-slate-300'
+              }`}
+            >
+              <span
+                className={`w-3.5 h-3.5 rounded-full bg-white shadow-xs absolute top-0.5 transition-transform ${
+                  device2FaEnabled ? 'translate-x-4' : 'translate-x-0.5'
+                }`}
+              />
+            </span>
+            <span>{device2FaEnabled ? 'Đang Bật 2FA' : 'Đang Tắt 2FA'}</span>
+          </button>
         </div>
 
         {/* Thiết lập nhanh cho thiết bị hiện tại */}

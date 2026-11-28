@@ -93,6 +93,10 @@ const STORE_TRUST_KEY = 'vv_anvat_trusted_admin_devices';
 const PEER_STORE_TRUST_KEY = 'vvf_trusted_admin_devices';
 const ALL_TRUST_KEYS = [SHARED_TRUST_KEY, STORE_TRUST_KEY, PEER_STORE_TRUST_KEY];
 const LEGACY_TRUST_KEYS = ['vv_anvat_trusted_device', 'vvf_trusted_device'];
+const SHARED_2FA_ENABLED_KEY = 'vv_shared_device_2fa_enabled';
+const STORE_2FA_ENABLED_KEY = 'vv_anvat_device_2fa_enabled';
+const PEER_2FA_ENABLED_KEY = 'vvf_device_2fa_enabled';
+const ALL_2FA_ENABLED_KEYS = [SHARED_2FA_ENABLED_KEY, STORE_2FA_ENABLED_KEY, PEER_2FA_ENABLED_KEY];
 const PERMANENT_EXPIRES_AT = 4102444800000; // 2100-01-01T00:00:00.000Z
 
 export interface TrustedAdminDevice {
@@ -293,6 +297,41 @@ export function clearAllTrustedDevices(): void {
   }
 }
 
+export function isDevice2FaEnabled(): boolean {
+  if (typeof window === 'undefined') return false;
+  for (const key of ALL_2FA_ENABLED_KEYS) {
+    try {
+      const val = localStorage.getItem(key);
+      if (val === 'true') return true;
+      if (val === 'false') return false;
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  return false;
+}
+
+export function ensureCurrentDeviceTrusted(deviceName?: string): boolean {
+  if (typeof window === 'undefined') return false;
+  if (isDeviceTrusted()) return false;
+  trustCurrentDevice(DEFAULT_TRUSTED_DAYS, deviceName || getDeviceDefaultLabel('Máy Quản Trị'));
+  return true;
+}
+
+export function setDevice2FaEnabled(enabled: boolean): void {
+  if (typeof window === 'undefined') return;
+  for (const key of ALL_2FA_ENABLED_KEYS) {
+    try {
+      localStorage.setItem(key, enabled ? 'true' : 'false');
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  if (enabled) {
+    ensureCurrentDeviceTrusted(getDeviceDefaultLabel('Máy Quản Trị'));
+  }
+}
+
 // -------------------------------------------------------------
 // 2. BRUTE-FORCE GUARD (Khóa 15 phút khi gõ sai quá 5 lần)
 // -------------------------------------------------------------
@@ -444,14 +483,32 @@ export async function sendAdmin2FaOtpWebhook(params: {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body
     });
-    const data = await res.json().catch(() => null);
+    const rawText = await res.text().catch(() => '');
+    let data: any = null;
+    try {
+      data = rawText ? JSON.parse(rawText) : null;
+    } catch {
+      data = null;
+    }
     if (!res.ok) {
       return { ok: false, message: `Webhook trả về mã HTTP ${res.status}.` };
     }
-    if (data && data.success === false) {
+    if (!data || typeof data !== 'object') {
+      return {
+        ok: false,
+        message: 'Apps Script không trả về JSON hợp lệ (khả năng link Deploy chưa cấp quyền "Bất kỳ ai" hoặc chưa cho phép GmailApp). Hãy mở link Apps Script hoặc dán lại mã Script mới.'
+      };
+    }
+    if (data.success === false) {
       return {
         ok: false,
         message: `Apps Script báo lỗi: ${data.error || 'Chưa hỗ trợ SEND_EMAIL_OTP'}. Hãy kiểm tra lại bản Deploy trên Google Apps Script.`
+      };
+    }
+    if (data.success !== true) {
+      return {
+        ok: false,
+        message: `Apps Script phản hồi bất thường (${rawText.slice(0, 80)}). Chưa xác nhận gửi được mail OTP.`
       };
     }
     return {
