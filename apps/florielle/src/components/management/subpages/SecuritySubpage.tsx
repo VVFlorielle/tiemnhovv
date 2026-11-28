@@ -1406,22 +1406,18 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
             role="switch"
             aria-checked={device2FaEnabled}
             onClick={handleToggleDevice2Fa}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer shrink-0 shadow-2xs ${
+            className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer shrink-0 shadow-2xs ${
               device2FaEnabled
                 ? 'bg-emerald-600 text-white border-emerald-700 hover:bg-emerald-700'
                 : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
             }`}
           >
             <span
-              className={`w-8 h-4 rounded-full relative transition-colors inline-block ${
-                device2FaEnabled ? 'bg-emerald-300/70' : 'bg-slate-300'
+              className={`w-10 h-5 p-0.5 rounded-full inline-flex items-center transition-colors shrink-0 overflow-hidden ${
+                device2FaEnabled ? 'bg-emerald-800/55 justify-end' : 'bg-slate-300 justify-start'
               }`}
             >
-              <span
-                className={`w-3.5 h-3.5 rounded-full bg-white shadow-xs absolute top-0.5 transition-transform ${
-                  device2FaEnabled ? 'translate-x-4' : 'translate-x-0.5'
-                }`}
-              />
+              <span className="w-4 h-4 rounded-full bg-white shadow-xs block" />
             </span>
             <span>{device2FaEnabled ? 'Đang Bật 2FA' : 'Đang Tắt 2FA'}</span>
           </button>
