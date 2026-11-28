@@ -1,0 +1,55 @@
+interface Env {
+  ASSETS: {
+    fetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+  };
+}
+
+export const onRequest = async (context: {
+  request: Request;
+  env: Env;
+}): Promise<Response> => {
+  const { request, env } = context;
+  const method = request.method.toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') {
+    return env.ASSETS.fetch(request);
+  }
+
+  const url = new URL(request.url);
+  const { pathname, search, origin } = url;
+
+  // Canonical subpath redirects & legacy /hoa -> /tiem-hoa, /an-vat -> /tiem-an-vat
+  if (pathname === '/tiem-hoa') {
+    return Response.redirect(`${origin}/tiem-hoa/${search}`, 301);
+  }
+  if (pathname === '/tiem-an-vat') {
+    return Response.redirect(`${origin}/tiem-an-vat/${search}`, 301);
+  }
+  if (pathname === '/hoa' || pathname.startsWith('/hoa/')) {
+    const rest = pathname.slice('/hoa'.length);
+    return Response.redirect(`${origin}/tiem-hoa${rest || '/'}${search}`, 301);
+  }
+  if (pathname === '/an-vat' || pathname.startsWith('/an-vat/')) {
+    const rest = pathname.slice('/an-vat'.length);
+    return Response.redirect(`${origin}/tiem-an-vat${rest || '/'}${search}`, 301);
+  }
+
+  const assetRes = await env.ASSETS.fetch(request);
+  if (assetRes.status !== 404) {
+    return assetRes;
+  }
+
+  // Keep true 404 for missing static assets with file extensions
+  if (/\.[a-z0-9]{1,8}$/i.test(pathname)) {
+    return assetRes;
+  }
+
+  // Sub-path SPA fallback so deep links (/tiem-hoa/admin, /tiem-an-vat/admin) work cleanly on refresh
+  if (pathname.startsWith('/tiem-hoa/')) {
+    return env.ASSETS.fetch(new URL('/tiem-hoa/index.html', origin));
+  }
+  if (pathname.startsWith('/tiem-an-vat/')) {
+    return env.ASSETS.fetch(new URL('/tiem-an-vat/index.html', origin));
+  }
+
+  return env.ASSETS.fetch(new URL('/index.html', origin));
+};
