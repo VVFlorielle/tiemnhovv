@@ -26,7 +26,8 @@ const STORE_META = {
     hotline: '0906.721.442',
     address: '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
     logo: 'https://tiemnhovv.pages.dev/tiem-an-vat/logo.png',
-    webhookUrl: ''
+    webhookUrl:
+      'https://script.google.com/macros/s/AKfycbzVo0owiW1urYaeteIS2KarnoBPbE2Mfo_4gOctR3Ur5ZzlO_yUlQAHH4yO5IrhZIpKvA/exec'
   }
 };
 

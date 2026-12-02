@@ -56,8 +56,11 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
 
     const handleScroll = () => {
       const currentY = window.scrollY;
-      if (Math.abs(currentY - lastScrollY) > 4 && currentY > 20) {
-        setHidden(true);
+      if (Math.abs(currentY - lastScrollY) > 4) {
+        setIsUnfurlExpanded(false);
+        if (currentY > 20) {
+          setHidden(true);
+        }
       }
       lastScrollY = currentY;
 
@@ -88,7 +91,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
     if (isUnfurlExpanded) {
       collapseTimerRef.current = setTimeout(() => {
         setIsUnfurlExpanded(false);
-      }, 15000);
+      }, 7500);
     }
   };
 
@@ -168,10 +171,8 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
           ================================================================ */}
       {isStorefront && (
         <div
-          className={`fixed bottom-[72px] sm:bottom-[78px] z-[75] md:hidden flex items-center pointer-events-auto transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            isNotificationOpen ? 'opacity-0 pointer-events-none' : ''
-          } ${
-            hidden ? 'translate-y-[120px] opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
+          className={`fixed bottom-[72px] sm:bottom-[78px] z-[75] md:hidden flex items-center pointer-events-auto transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            isNotificationOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
           } ${
             isUnfurlExpanded
               ? 'inset-x-2'

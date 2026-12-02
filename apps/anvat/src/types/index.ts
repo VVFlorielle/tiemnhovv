@@ -62,7 +62,7 @@ export interface CartItem {
   isFlashDeal?: boolean;
 }
 
-export type OrderStatus = 'PENDING' | 'WAITING_DEPOSIT' | 'ARRANGING' | 'SHIPPING' | 'COMPLETED' | 'CANCELLED';
+export type OrderStatus = 'DRAFT' | 'PENDING' | 'WAITING_DEPOSIT' | 'ARRANGING' | 'SHIPPING' | 'COMPLETED' | 'CANCELLED';
 
 export type PaymentType = 'COD' | 'VIETQR_FULL' | 'VIETQR_DEPOSIT_50';
 
@@ -154,6 +154,41 @@ export interface Order {
   };
   isAiAnalyzingBill?: boolean; // Cờ đang gửi tới Gemini Multimodal Vision phân tích
   storeCode?: StoreCode;
+  createdAtMs?: number;
+  isUnpaidFullDraft?: boolean; // Đơn TT 100% (VIETQR_FULL) chưa thanh toán nằm trong Đơn Nháp
+  draftCreatedAtMs?: number;
+  draftExpiresAtMs?: number; // Mốc tự động hủy theo 24h hoặc điều kiện mã/sale
+  draftExpiryLabel?: string;
+  draftExpiredReason?: string;
+  cancelledAtMs?: number;
+  cancelledBy?: 'CUSTOMER' | 'ADMIN' | 'OWNER' | 'SYSTEM_EXPIRED';
+  refundStatus?: 'NONE' | 'PENDING_REFUND' | 'REFUNDED';
+  customerEmail?: string;
+  emailedMilestones?: number[];
+  lastWebNotifiedMilestone?: number;
+  reminderWebhookUrl?: string;
+}
+
+export interface CustomerCancelledOrderSummary {
+  id: string;
+  createdAt: string;
+  createdAtMs: number;
+  cancelledAtMs: number;
+  cancelledBy?: 'CUSTOMER' | 'ADMIN' | 'OWNER' | 'SYSTEM_EXPIRED';
+  cancellationReason?: string;
+  totalAmount: number;
+  items: OrderItem[];
+  cardMessage?: string;
+}
+
+export interface AdminAlertItem {
+  id: string;
+  storeCode: StoreCode;
+  orderId: string;
+  title: string;
+  message: string;
+  type: 'WARNING' | 'INFO' | 'SUCCESS';
+  createdAt: string;
 }
 
 export type WeatherCondition = 'sunny' | 'rain' | 'cold' | 'storm';

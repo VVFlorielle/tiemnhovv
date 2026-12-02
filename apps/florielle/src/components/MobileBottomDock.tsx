@@ -92,7 +92,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     if (autoCollapseTimer.current) clearTimeout(autoCollapseTimer.current);
     autoCollapseTimer.current = setTimeout(() => {
       setIsExpanded(false);
-    }, 20000); // 20s auto collapse
+    }, 7500); // 7.5s auto collapse
   }, []);
 
   // Auto-collapse Unfurl Dock when scrolling
@@ -104,9 +104,10 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     resetAutoCollapse();
     let lastY = window.scrollY;
     const handleScroll = () => {
-      if (Math.abs(window.scrollY - lastY) > 20) {
+      if (Math.abs(window.scrollY - lastY) > 6) {
         setIsExpanded(false);
       }
+      lastY = window.scrollY;
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
@@ -229,9 +230,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
           ================================================================ */}
       {isLoggedIn && (
         <div
-          className={`fixed left-[calc(14px+env(safe-area-inset-left,0px))] bottom-[calc(76px+env(safe-area-inset-bottom,0px))] z-[9991] md:hidden flex items-center pointer-events-auto transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            hidden ? 'translate-y-[120px] opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
-          }`}
+          className="fixed left-[calc(14px+env(safe-area-inset-left,0px))] bottom-[calc(76px+env(safe-area-inset-bottom,0px))] z-[9991] md:hidden flex items-center pointer-events-auto transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
           onTouchStart={resetAutoCollapse}
           onMouseEnter={resetAutoCollapse}
         >

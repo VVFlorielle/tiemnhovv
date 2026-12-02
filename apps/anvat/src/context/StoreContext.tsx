@@ -30,7 +30,8 @@ import {
   SecuritySeverity,
   CustomerReview,
   ReviewStatus,
-  FlowerFulfillmentType
+  FlowerFulfillmentType,
+  CustomerCancelledOrderSummary
 } from '../types';
 import {
   INITIAL_CATEGORIES,
@@ -74,6 +75,20 @@ import { applyTheme } from '../utils/themeEngine';
 import { playNewOrderChime } from '../utils/audioNotification';
 import { getFlashSaleState } from '../utils/voucherVisibility';
 import {
+  compactOrderForCustomerHistory,
+  computeDraftExpiryForOrder,
+  formatRemainingDurationVi,
+  getCustomerLockedVoucherCodes,
+  getSelfCancelPolicyState,
+  isOrderOwnedByCustomer,
+  isVoucherCurrentlyActive,
+  parseOrderCreatedAtMs,
+  readCustomerCancelledHistory,
+  saveCustomerCancelledHistory,
+  SEVEN_DAYS_MS,
+  THIRTY_DAYS_MS
+} from '../utils/orderLifecycle';
+import {
   pushOrderToNeon,
   fetchNeonOrders,
   fetchNeonProducts,
@@ -81,6 +96,8 @@ import {
   deleteOrderFromNeon,
   deleteOrdersBulkFromNeon,
   deleteProductFromNeon,
+  postAdminAlertToNeon,
+  fetchAdminAlertsFromNeon,
   checkNeonHealth,
   triggerSmartWakeup,
   isStoreOperatingHours,
@@ -222,7 +239,16 @@ interface StoreContextType {
     weatherCondition?: string;
     weatherSurcharge?: number;
     specialHoursSurcharge?: number;
+    customerEmail?: string;
   }) => Order;
+  customerCancelOrder: (orderId: string, reason?: string) => boolean;
+  markOrderRefunded: (orderId: string) => void;
+  promoteDraftOrderToPending: (orderId: string) => void;
+  reorderFullOrder: (items: Order['items'], cardMessage?: string) => void;
+  customerCancelledHistory: CustomerCancelledOrderSummary[];
+  removeCancelledHistoryItem: (orderId: string) => void;
+  clearCancelledHistory: () => void;
+  lockedVoucherCodes: Map<string, string>;
   createCustomDesignRequest: (data: {
     senderName: string;
     senderPhone: string;
@@ -1279,8 +1305,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [isSecurityUnlocked, setIsSecurityUnlocked] = useState<boolean>(false);
   const [adminPinOtp, setAdminPinOtp] = useState<{ code: string; expiresAt: number } | null>(null);
   const [adminEmail, setAdminEmail] = useState<string>(() => {
-    return localStorage.getItem('vv_anvat_admin_email') || 'traivuho@gmail.com';
+    return (
+      localStorage.getItem('vv_shared_admin_email') ||
+      localStorage.getItem('vv_anvat_admin_email') ||
+      'traivuho@gmail.com'
+    );
   });
+  const [customerCancelledHistory, setCustomerCancelledHistory] = useState<CustomerCancelledOrderSummary[]>(() =>
+    readCustomerCancelledHistory()
+  );
   const [gmailAppPassword, setGmailAppPassword] = useState<string>(() => {
     return localStorage.getItem('vv_anvat_gmail_app_pw') || '';
   });
@@ -1353,9 +1386,20 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           primaryColor: parsed.primaryColor || INITIAL_SHOP_SETTINGS.primaryColor || '#ea580c',
           secondaryColor: parsed.secondaryColor || INITIAL_SHOP_SETTINGS.secondaryColor || '#f59e0b',
           fontFamily: parsed.fontFamily || INITIAL_SHOP_SETTINGS.fontFamily || 'Montserrat',
-          googleDriveWebhookUrl: (!parsed.googleDriveWebhookUrl || parsed.googleDriveWebhookUrl.includes('AKfycbzy5CD4')) ? INITIAL_SHOP_SETTINGS.googleDriveWebhookUrl : parsed.googleDriveWebhookUrl,
-          googleDriveFolderUrl: parsed.googleDriveFolderUrl || INITIAL_SHOP_SETTINGS.googleDriveFolderUrl,
-          googleDriveFolderId: parsed.googleDriveFolderId || INITIAL_SHOP_SETTINGS.googleDriveFolderId,
+          googleDriveWebhookUrl:
+            !parsed.googleDriveWebhookUrl ||
+            parsed.googleDriveWebhookUrl.includes('AKfycbzy5CD4') ||
+            parsed.googleDriveWebhookUrl.includes('AKfycbyVgQBIRrzEZPu0tO')
+              ? INITIAL_SHOP_SETTINGS.googleDriveWebhookUrl
+              : parsed.googleDriveWebhookUrl,
+          googleDriveFolderUrl:
+            parsed.googleDriveFolderId === '1icGtru1WHHVF48k9M1wL9Fei-wLsg4Bq'
+              ? INITIAL_SHOP_SETTINGS.googleDriveFolderUrl
+              : parsed.googleDriveFolderUrl || INITIAL_SHOP_SETTINGS.googleDriveFolderUrl,
+          googleDriveFolderId:
+            parsed.googleDriveFolderId === '1icGtru1WHHVF48k9M1wL9Fei-wLsg4Bq'
+              ? INITIAL_SHOP_SETTINGS.googleDriveFolderId
+              : parsed.googleDriveFolderId || INITIAL_SHOP_SETTINGS.googleDriveFolderId,
           geminiApiKey: (parsed.geminiApiKey && parsed.geminiApiKey.trim()) || INITIAL_SHOP_SETTINGS.geminiApiKey || '',
         };
         localStorage.setItem('vv_anvat_settings', JSON.stringify(merged));
@@ -1728,13 +1772,61 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         remoteOrders.forEach((ro) => currentKnownIds.add(ro.id));
 
         setOrders((prev) => {
+          const remoteMap = new Map(remoteOrders.map((ro) => [ro.id, ro]));
           const existingIds = new Set(prev.map((o) => o.id));
+          let changed = false;
+
+          const updatedExisting = prev.map((localOrder) => {
+            const remote = remoteMap.get(localOrder.id);
+            if (!remote) return localOrder;
+            if (
+              remote.status !== localOrder.status ||
+              remote.isDepositPaid !== localOrder.isDepositPaid ||
+              remote.isUnpaidFullDraft !== localOrder.isUnpaidFullDraft
+            ) {
+              changed = true;
+              return { ...localOrder, ...remote };
+            }
+            return localOrder;
+          });
+
           const trulyNew = remoteOrders.filter(
             (b) => !existingIds.has(b.id) && !deletedOrderIdsRef.current.has(b.id)
           );
-          if (trulyNew.length === 0) return prev;
-          return [...trulyNew, ...prev];
+          if (trulyNew.length > 0) changed = true;
+          return changed ? [...trulyNew, ...updatedExisting] : prev;
         });
+
+        try {
+          const alerts = await fetchAdminAlertsFromNeon();
+          if (isMounted && alerts.length > 0) {
+            const seenKey = 'vv_anvat_seen_admin_alert_ids';
+            let seenSet = new Set<string>();
+            try {
+              const raw = localStorage.getItem(seenKey);
+              const parsed = raw ? JSON.parse(raw) : [];
+              if (Array.isArray(parsed)) seenSet = new Set(parsed.map(String));
+            } catch {}
+
+            const freshAlerts = alerts.filter((a) => !seenSet.has(a.id));
+            if (freshAlerts.length > 0) {
+              freshAlerts.forEach((a) => seenSet.add(a.id));
+              try {
+                localStorage.setItem(seenKey, JSON.stringify(Array.from(seenSet).slice(-200)));
+              } catch {}
+              freshAlerts.forEach((a) => {
+                sendAppNotification({
+                  recipientRole: 'ADMIN',
+                  title: a.title,
+                  message: a.message,
+                  type: 'SYSTEM',
+                  orderId: a.orderId
+                });
+              });
+              showToast(freshAlerts[0].title, 'info');
+            }
+          }
+        } catch {}
 
         if (brandNewOrders.length > 0) {
           console.log(`[Neon Realtime] Nhận diện ${brandNewOrders.length} đơn hàng mới từ Neon DB!`);
@@ -1868,6 +1960,263 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     }
   };
+
+  useEffect(() => {
+    const syncSharedEmail = () => {
+      const shared = localStorage.getItem('vv_shared_admin_email');
+      if (shared && shared.trim() && shared.trim() !== adminEmail) {
+        setAdminEmail(shared.trim());
+        localStorage.setItem('vv_anvat_admin_email', shared.trim());
+      }
+    };
+    syncSharedEmail();
+    window.addEventListener('storage', syncSharedEmail);
+    window.addEventListener('focus', syncSharedEmail);
+    return () => {
+      window.removeEventListener('storage', syncSharedEmail);
+      window.removeEventListener('focus', syncSharedEmail);
+    };
+  }, [adminEmail]);
+
+  const lockedVoucherCodes = useMemo(
+    () => getCustomerLockedVoucherCodes(orders, customer),
+    [orders, customer]
+  );
+
+  const removeCancelledHistoryItem = (orderId: string) => {
+    setCustomerCancelledHistory((prev) => {
+      const next = prev.filter((item) => item.id !== orderId);
+      return saveCustomerCancelledHistory(next);
+    });
+    showToast('Đã xóa đơn khỏi lịch sử đơn hủy.', 'info');
+  };
+
+  const clearCancelledHistory = () => {
+    setCustomerCancelledHistory(saveCustomerCancelledHistory([]));
+    showToast('Đã dọn sạch lịch sử đơn đã hủy trên trình duyệt.', 'info');
+  };
+
+  const archiveOrderToCustomerHistory = (
+    order: Order,
+    cancelledBy: Order['cancelledBy'] = 'CUSTOMER',
+    reason?: string
+  ) => {
+    const summary = compactOrderForCustomerHistory(order, cancelledBy, reason);
+    setCustomerCancelledHistory((prev) => {
+      const next = [summary, ...prev.filter((item) => item.id !== summary.id)];
+      return saveCustomerCancelledHistory(next);
+    });
+  };
+
+  const releaseOrderVouchersAndPoints = (targetOrder: Order) => {
+    const usedCodes = [
+      targetOrder.flowerVoucherCode,
+      targetOrder.shippingVoucherCode,
+      targetOrder.voucherCode
+    ]
+      .filter(Boolean)
+      .map((c) => String(c).trim().toUpperCase());
+
+    const simConfig = {
+      isDoubleDaySimulated,
+      isFlashSaleSimulated,
+      isHolidaySimulated
+    };
+
+    const pointsToRefund = targetOrder.pointsUsed && targetOrder.pointsUsed > 0 ? targetOrder.pointsUsed : 0;
+    const cleanOrderPhone = normalizePhone(targetOrder.senderPhone);
+
+    const updateCustomerWalletAndPoints = (c: CustomerUser): CustomerUser => {
+      const isMatch =
+        (targetOrder.customerId && c.id === targetOrder.customerId) ||
+        (cleanOrderPhone && normalizePhone(c.phone) === cleanOrderPhone);
+      if (!isMatch) return c;
+
+      const updatedPoints = (c.points || 0) + pointsToRefund;
+      let updatedVouchers = c.userVouchers || [];
+      if (usedCodes.length > 0 && updatedVouchers.length > 0) {
+        updatedVouchers = updatedVouchers
+          .map((uv) => {
+            if (uv.usedInOrderId === targetOrder.id) {
+              if (!isVoucherCurrentlyActive(uv, simConfig)) {
+                return null;
+              }
+              return {
+                ...uv,
+                isUsed: false,
+                usedAt: undefined,
+                usedInOrderId: undefined
+              };
+            }
+            return uv;
+          })
+          .filter(Boolean) as UserVoucher[];
+      }
+
+      return {
+        ...c,
+        points: updatedPoints,
+        userVouchers: updatedVouchers
+      };
+    };
+
+    if (pointsToRefund > 0 || usedCodes.length > 0) {
+      setCustomers((prev) => prev.map(updateCustomerWalletAndPoints));
+      setCustomer((prev) => (prev ? updateCustomerWalletAndPoints(prev) : null));
+    }
+
+    if (usedCodes.length > 0) {
+      const targetCustomerKey = targetOrder.customerId || 'GUEST';
+      setPromotions((prev) =>
+        prev.map((p) => {
+          if (!usedCodes.includes(p.code.toUpperCase())) return p;
+          const nextIds = [...(p.usedByCustomerIds || [])];
+          const idx = nextIds.indexOf(targetCustomerKey);
+          if (idx > -1) nextIds.splice(idx, 1);
+          return {
+            ...p,
+            usedCount: Math.max(0, (p.usedCount || 0) - 1),
+            usedByCustomerIds: nextIds
+          };
+        })
+      );
+    }
+  };
+
+  useEffect(() => {
+    const runOrderLifecycleSweep = () => {
+      const now = Date.now();
+      let changed = false;
+      const expiredToArchive: Order[] = [];
+      const expiredToPushNeon: Order[] = [];
+      const autoPurgeIds: string[] = [];
+
+      const simConfig = { isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated };
+
+      const nextOrders = orders
+        .map((ord) => {
+          const isUnpaidFull =
+            Boolean(ord.isUnpaidFullDraft) &&
+            !Boolean(ord.isDepositPaid) &&
+            (ord.status === 'DRAFT' || ord.status === 'PENDING' || ord.status === 'WAITING_DEPOSIT');
+
+          if (isUnpaidFull) {
+            const createdMs = parseOrderCreatedAtMs(ord);
+            const expiresAtMs = Number(ord.draftExpiresAtMs) || createdMs + 24 * 60 * 60 * 1000;
+
+            if (now >= expiresAtMs) {
+              changed = true;
+              const expiredOrder: Order = {
+                ...ord,
+                status: 'CANCELLED',
+                isUnpaidFullDraft: false,
+                depositStatus: 'REJECTED',
+                cancelledAtMs: now,
+                cancelledBy: 'SYSTEM_EXPIRED',
+                cancellationReason: ord.draftExpiredReason || 'Quá thời hạn thanh toán 100%'
+              };
+              expiredToArchive.push(expiredOrder);
+              expiredToPushNeon.push(expiredOrder);
+              return expiredOrder;
+            }
+
+            const elapsedHours = (now - createdMs) / (60 * 60 * 1000);
+            const reached = [6, 12, 18].filter((m) => elapsedHours >= m);
+            const highestReached = reached.length > 0 ? reached[reached.length - 1] : 0;
+            if (highestReached > (ord.lastWebNotifiedMilestone || 0) && isOrderOwnedByCustomer(ord, customer)) {
+              changed = true;
+              const leftText = formatRemainingDurationVi(expiresAtMs - now);
+              const title = `⏳ Nhắc thanh toán đơn #${ord.id} (còn ${leftText})`;
+              const msg = `Đơn món ăn thanh toán 100% của bạn chưa hoàn tất chuyển khoản. Vui lòng thanh toán trước khi hết hạn để tránh tự động hủy.`;
+              sendAppNotification({
+                recipientRole: 'CUSTOMER',
+                recipientId: ord.senderPhone,
+                title,
+                message: msg,
+                type: 'ORDER_STATUS',
+                orderId: ord.id
+              });
+              if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
+                try {
+                  new Notification(title, { body: msg });
+                } catch {}
+              }
+              return { ...ord, lastWebNotifiedMilestone: highestReached };
+            }
+            return ord;
+          }
+
+          if (ord.status === 'CANCELLED') {
+            const cancelledAtMs = ord.cancelledAtMs || parseOrderCreatedAtMs(ord);
+            const pendingRefund =
+              ord.refundStatus === 'PENDING_REFUND' ||
+              (Boolean(ord.isDepositPaid) && ord.refundStatus !== 'REFUNDED');
+            if (!pendingRefund && now - cancelledAtMs >= SEVEN_DAYS_MS) {
+              changed = true;
+              autoPurgeIds.push(ord.id);
+              if (isOrderOwnedByCustomer(ord, customer)) {
+                archiveOrderToCustomerHistory(ord, ord.cancelledBy || 'ADMIN', ord.cancellationReason);
+              }
+              return null;
+            }
+          }
+
+          if (ord.status === 'DRAFT' && !ord.isUnpaidFullDraft) {
+            const draftMs = ord.draftCreatedAtMs || parseOrderCreatedAtMs(ord);
+            if (now - draftMs >= THIRTY_DAYS_MS) {
+              changed = true;
+              autoPurgeIds.push(ord.id);
+              return null;
+            }
+          }
+
+          return ord;
+        })
+        .filter(Boolean) as Order[];
+
+      if (customer?.userVouchers?.length) {
+        const cleanedVouchers = customer.userVouchers.filter((v) => {
+          if (v.isUsed) return true;
+          return isVoucherCurrentlyActive(v, simConfig, now);
+        });
+        if (cleanedVouchers.length !== customer.userVouchers.length) {
+          setCustomer((prev) => (prev ? { ...prev, userVouchers: cleanedVouchers } : null));
+          setCustomers((prev) =>
+            prev.map((c) => (c.id === customer.id ? { ...c, userVouchers: cleanedVouchers } : c))
+          );
+        }
+      }
+
+      if (changed) {
+        setOrders(nextOrders);
+        localStorage.setItem('vv_anvat_orders', JSON.stringify(nextOrders));
+      }
+
+      expiredToArchive.forEach((exp) => {
+        releaseOrderVouchersAndPoints(exp);
+        archiveOrderToCustomerHistory(exp, 'SYSTEM_EXPIRED', exp.cancellationReason);
+        sendAppNotification({
+          recipientRole: 'CUSTOMER',
+          recipientId: exp.senderPhone,
+          title: `🔔 Đơn #${exp.id} đã tự động hủy do quá hạn thanh toán`,
+          message: `${exp.cancellationReason || 'Đã hết thời gian thanh toán'}. Điểm thưởng và Voucher còn hạn đã được hoàn lại vào tài khoản của bạn.`,
+          type: 'ORDER_STATUS',
+          orderId: exp.id
+        });
+      });
+      expiredToPushNeon.forEach((exp) => {
+        pushOrderToNeon(exp).catch(() => {});
+      });
+      if (autoPurgeIds.length > 0) {
+        markOrdersDeletedAndCleanup(autoPurgeIds);
+        deleteOrdersBulkFromNeon(autoPurgeIds).catch(() => {});
+      }
+    };
+
+    runOrderLifecycleSweep();
+    const timer = setInterval(runOrderLifecycleSweep, 15000);
+    return () => clearInterval(timer);
+  }, [orders, customer?.id, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
 
   const testCuteVoice = () => {
     playNotificationChime();
@@ -2484,9 +2833,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     weatherCondition?: string;
     weatherSurcharge?: number;
     specialHoursSurcharge?: number;
+    customerEmail?: string;
   }): Order => {
     const newId = generateUniqueOrderId();
     const now = new Date();
+    const nowMs = now.getTime();
     const dateStr = now.toLocaleDateString('vi-VN', { year: 'numeric', month: '2-digit', day: '2-digit' });
     const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
 
@@ -2505,7 +2856,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     
     let calculatedDepositRate = 0.5;
     if (!isDepositMandatory || isUnderMinThreshold) {
-      calculatedDepositRate = 0; // COD 100% khi nhận hoa
+      calculatedDepositRate = 0; // COD 100% khi nhận món
     } else {
       const configuredRate = typeof settings.depositRate === 'number' ? settings.depositRate : 50;
       calculatedDepositRate = Math.max(0, Math.min(100, configuredRate)) / 100;
@@ -2519,8 +2870,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const cleanSenderPhone = normalizePhone(orderData.senderPhone);
     const cleanRecipientPhone = normalizePhone(orderData.recipientPhone);
 
-    // Anti-Spam Rate Limiting (Phase 5): Giới hạn tối đa 3 đơn chưa cọc trong 10 phút
+    // Anti-Spam Rate Limiting: Chỉ tính đơn đang mở chưa thanh toán
     const pendingOrdersCount = orders.filter((o) => {
+      if (o.status === 'CANCELLED' || o.status === 'COMPLETED') return false;
       const matchCustomer = customer ? o.customerId === customer.id : false;
       const matchPhone = cleanSenderPhone && normalizePhone(o.senderPhone) === cleanSenderPhone;
       return (matchCustomer || matchPhone) && (o.depositStatus === 'PENDING' || !o.isDepositPaid);
@@ -2528,11 +2880,52 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     if (pendingOrdersCount >= 3) {
       showToast(
-        'Bạn đang có 3 đơn hàng đang chờ xác nhận cọc. Vui lòng hoàn tất thanh toán cọc hoặc liên hệ Hotline để được hỗ trợ trước khi tạo thêm đơn mới!',
+        'Bạn đang có 3 đơn hàng chưa thanh toán/cọc. Vui lòng hoàn tất thanh toán hoặc hủy bớt đơn chưa xử lý trước khi tạo thêm đơn mới!',
         'info'
       );
       return null as any;
     }
+
+    const usedCodes = [
+      orderData.flowerVoucherCode,
+      orderData.shippingVoucherCode,
+      orderData.voucherCode
+    ]
+      .filter(Boolean)
+      .map((c) => String(c).trim());
+
+    const isUnpaidFullOrder = orderData.paymentType === 'VIETQR_FULL';
+    let draftMeta: Partial<Order> = {};
+    if (isUnpaidFullOrder) {
+      const appliedPromos: Array<PromotionItem | UserVoucher> = [];
+      usedCodes.forEach((code) => {
+        const promoMatch = promotions.find((p) => p.code.toUpperCase() === code.toUpperCase());
+        if (promoMatch) appliedPromos.push(promoMatch);
+        else {
+          const walletMatch = customer?.userVouchers?.find((uv) => uv.code.toUpperCase() === code.toUpperCase() && !uv.isUsed);
+          if (walletMatch) appliedPromos.push(walletMatch);
+        }
+      });
+      const hasFlashDealItem = orderData.items.some((it) => {
+        const p = products.find((prod) => prod.id === it.productId);
+        return Boolean((p?.originalPrice && p.originalPrice > p.price) || p?.tag?.toLowerCase().includes('flash'));
+      });
+      const expiryInfo = computeDraftExpiryForOrder({
+        createdAtMs: nowMs,
+        appliedPromos,
+        hasFlashDealItem,
+        config: { isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated }
+      });
+      draftMeta = {
+        isUnpaidFullDraft: true,
+        draftCreatedAtMs: nowMs,
+        draftExpiresAtMs: expiryInfo.expiresAtMs,
+        draftExpiryLabel: expiryInfo.expiryLabel,
+        draftExpiredReason: expiryInfo.expiredReason
+      };
+    }
+
+    const resolvedCustomerEmail = (orderData.customerEmail || customer?.email || '').trim() || undefined;
 
     const newOrder: Order = {
       ...orderData,
@@ -2540,17 +2933,21 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       customerId: customer ? customer.id : undefined,
       senderPhone: cleanSenderPhone || orderData.senderPhone,
       recipientPhone: cleanRecipientPhone || orderData.recipientPhone,
+      customerEmail: resolvedCustomerEmail,
+      reminderWebhookUrl: settings.googleDriveWebhookUrl,
       shippingDistanceKm: km,
       shippingFee: standardFee,
       totalAmount: finalTotal,
       depositAmount,
       remainingAmount,
-      status: 'PENDING',
+      status: isUnpaidFullOrder ? 'DRAFT' : 'PENDING',
       depositStatus: 'PENDING',
       isDepositPaid: false,
       paymentStatus: 'UNPAID',
       createdAt: `${dateStr} ${timeStr}`,
-      storeCode: CURRENT_STORE_CODE
+      createdAtMs: nowMs,
+      storeCode: CURRENT_STORE_CODE,
+      ...draftMeta
     };
 
     setOrders((prev) => [newOrder, ...prev]);
@@ -2564,12 +2961,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       );
     }
 
-    // Mark used vouchers & update promotion usage counts
-    const usedCodes = [orderData.flowerVoucherCode, orderData.shippingVoucherCode, orderData.voucherCode].filter(Boolean) as string[];
+    // Consume EXACTLY 1 stack copy per usedCode (dùng 1 mất 1) & lock promo usage
     if (usedCodes.length > 0) {
+      const upperUsedSet = new Set(usedCodes.map((c) => c.toUpperCase()));
       if (customer && customer.userVouchers) {
+        const consumedCodeKeys = new Set<string>();
         const updatedVouchers = customer.userVouchers.map((uv) => {
-          if (usedCodes.includes(uv.code) && !uv.isUsed) {
+          const codeKey = uv.code.toUpperCase();
+          if (upperUsedSet.has(codeKey) && !uv.isUsed && !consumedCodeKeys.has(codeKey)) {
+            consumedCodeKeys.add(codeKey);
             return {
               ...uv,
               isUsed: true,
@@ -2586,7 +2986,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       setPromotions((prev) =>
         prev.map((p) => {
-          if (usedCodes.includes(p.code)) {
+          if (upperUsedSet.has(p.code.toUpperCase())) {
             return {
               ...p,
               usedCount: (p.usedCount || 0) + 1,
@@ -2601,8 +3001,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     // Trigger Notification for Admin
     sendAppNotification({
       recipientRole: 'ADMIN',
-      title: `🔔 Có đơn hàng món mới #${newId}!`,
-      message: `Đơn từ ${newOrder.senderName} (${newOrder.senderPhone}). Tổng: ${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(finalTotal)}. Quán hãy kiểm tra bếp và duyệt nhận đơn.`,
+      title: isUnpaidFullOrder
+        ? `⏳ Đơn nháp chờ TT 100% #${newId}`
+        : `🔔 Có đơn hàng món mới #${newId}!`,
+      message: isUnpaidFullOrder
+        ? `Khách ${newOrder.senderName} (${newOrder.senderPhone}) vừa đặt đơn chọn thanh toán 100% (${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(finalTotal)}). Đơn đang nằm trong Đơn Nháp chờ chuyển khoản.`
+        : `Đơn từ ${newOrder.senderName} (${newOrder.senderPhone}). Tổng: ${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(finalTotal)}. Quán hãy kiểm tra bếp và duyệt nhận đơn.`,
       type: 'ORDER_NEW',
       orderId: newId
     });
@@ -2749,29 +3153,29 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const target = orders.find((o) => o.id === orderId);
     if (!target) return;
 
+    const nowMs = Date.now();
     const updatedOrder: Order = {
       ...target,
       status: 'CANCELLED',
+      isUnpaidFullDraft: false,
+      cancelledAtMs: nowMs,
+      cancelledBy: activeAdminUser === 'vvflorielle' || activeAdminUser === 'chuquan' ? 'OWNER' : 'ADMIN',
+      refundStatus: target.isDepositPaid ? 'PENDING_REFUND' : 'NONE',
       cancellationReason: reason
     };
-    setOrders((prev) =>
-      prev.map((o) =>
-        o.id === orderId
-          ? {
-              ...o,
-              status: 'CANCELLED',
-              cancellationReason: reason
-            }
-          : o
-      )
-    );
+    setOrders((prev) => prev.map((o) => (o.id === orderId ? updatedOrder : o)));
     pushOrderToNeon(updatedOrder).catch(() => {});
+
+    releaseOrderVouchersAndPoints(target);
+    if (isOrderOwnedByCustomer(target, customer)) {
+      archiveOrderToCustomerHistory(updatedOrder, updatedOrder.cancelledBy, reason);
+    }
 
     sendAppNotification({
       recipientRole: 'CUSTOMER',
       recipientId: target.senderPhone,
       title: `🥀 Tiệm tạm thời chưa thể nhận đơn #${orderId}`,
-      message: `Lý do: ${reason}. Quán Ăn Vặt VV rất xin lỗi vì sự bất tiện này. Quý khách chưa chuyển cọc nên không phát sinh chi phí nào.`,
+      message: `Lý do: ${reason}. Điểm thưởng và Voucher còn hạn áp dụng (nếu có) đã được hoàn trả lại tài khoản của quý khách.`,
       type: 'ORDER_STATUS',
       orderId
     });
@@ -2961,6 +3365,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const isFull = target.paymentType === 'VIETQR_FULL';
     const approvePatch = {
       status: 'ARRANGING' as OrderStatus,
+      isUnpaidFullDraft: false,
       isDepositPaid: true,
       depositStatus: 'APPROVED' as const,
       depositRejectReason: undefined,
@@ -3115,6 +3520,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             const isFull = o.paymentType === 'VIETQR_FULL';
             updated = {
               ...updated,
+              isUnpaidFullDraft: false,
               isDepositPaid: true,
               depositStatus: 'APPROVED',
               depositApprovedBy: o.depositApprovedBy || 'ADMIN',
@@ -3123,12 +3529,22 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               cancellationReason: undefined
             };
           } else if (status === 'CANCELLED') {
-            // Đã hủy đơn: Cập nhật rõ ràng trạng thái cọc và thanh toán
+            // Đã hủy đơn: Cập nhật rõ ràng trạng thái cọc, mốc 7 ngày và hoàn điểm/voucher
             updated = {
               ...updated,
+              isUnpaidFullDraft: false,
               depositStatus: o.isDepositPaid ? 'APPROVED' : 'REJECTED',
+              cancelledAtMs: o.cancelledAtMs || Date.now(),
+              cancelledBy: activeAdminUser === 'vvflorielle' || activeAdminUser === 'chuquan' ? 'OWNER' : 'ADMIN',
+              refundStatus: o.isDepositPaid ? (o.refundStatus || 'PENDING_REFUND') : 'NONE',
               cancellationReason: cancellationReason || o.cancellationReason || 'Admin đổi trạng thái sang Hủy'
             };
+            if (o.status !== 'CANCELLED') {
+              releaseOrderVouchersAndPoints(o);
+              if (isOrderOwnedByCustomer(o, customer)) {
+                archiveOrderToCustomerHistory(updated, updated.cancelledBy, updated.cancellationReason);
+              }
+            }
           }
 
           pushOrderToNeon(updated).catch((err) => console.warn('[Neon API] Sync order status error:', err));
@@ -3372,15 +3788,127 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     showToast(`Đã xóa ảnh cục bộ đơn #${orderId} để giải phóng bộ nhớ!`, 'info');
   };
 
+  const customerCancelOrder = (orderId: string, reason = 'Khách hàng chủ động hủy đơn'): boolean => {
+    const target = orders.find((o) => o.id === orderId);
+    if (!target) {
+      showToast('Không tìm thấy đơn hàng cần hủy!', 'error');
+      return false;
+    }
+
+    const policy = getSelfCancelPolicyState(target, CURRENT_STORE_CODE, Date.now());
+    if (!policy.canCancel) {
+      showToast(policy.reasonBlocked || 'Đơn hàng hiện không thể tự hủy trực tiếp.', 'error');
+      return false;
+    }
+
+    const nowMs = Date.now();
+    const cancelledSnapshot: Order = {
+      ...target,
+      status: 'CANCELLED',
+      isUnpaidFullDraft: false,
+      cancelledAtMs: nowMs,
+      cancelledBy: 'CUSTOMER',
+      cancellationReason: reason
+    };
+
+    // 1. Hoàn trả Điểm Xu & Voucher còn hạn về ví khách + lưu bản rút gọn 60 ngày để Mua lại
+    releaseOrderVouchersAndPoints(target);
+    archiveOrderToCustomerHistory(cancelledSnapshot, 'CUSTOMER', reason);
+
+    // 2. Bắn thông báo cho Admin & Chủ quán nắm được rồi TỰ ĐỘNG XÓA HẲN khỏi danh sách quản trị & Neon để chống spam
+    const customerLabel = target.senderName || 'Khách hàng';
+    const alertTitle = `🚫 Khách vừa tự hủy đơn #${orderId}`;
+    const alertMsg = `${customerLabel} (${target.senderPhone}) đã tự hủy đơn${policy.isDraft ? ' nháp chờ TT 100%' : ''}. Lý do: ${reason}. Hệ thống đã tự dọn đơn khỏi danh sách để tránh spam.`;
+
+    postAdminAlertToNeon({
+      id: `cancel-${orderId}-${nowMs}`,
+      orderId,
+      title: alertTitle,
+      message: alertMsg,
+      type: 'WARNING'
+    }).catch(() => {});
+
+    sendAppNotification({
+      recipientRole: 'CUSTOMER',
+      recipientId: target.senderPhone,
+      title: `✅ Đã hủy đơn hàng #${orderId}`,
+      message: `Xu và Voucher còn hiệu lực (nếu có) đã được hoàn lại tài khoản. Bạn có thể bấm Mua lại bất cứ lúc nào trong mục Đã hủy.`,
+      type: 'ORDER_STATUS',
+      orderId
+    });
+
+    markOrdersDeletedAndCleanup([orderId]);
+    const updated = orders.filter((o) => o.id !== orderId);
+    setOrders(updated);
+    localStorage.setItem('vv_anvat_orders', JSON.stringify(updated));
+    deleteOrderFromNeon(orderId).catch(() => {});
+
+    showToast(`Đã hủy đơn #${orderId} và hoàn lại ưu đãi thành công!`, 'success');
+    return true;
+  };
+
+  const markOrderRefunded = (orderId: string) => {
+    const target = orders.find((o) => o.id === orderId);
+    if (!target) return;
+    const updatedOrder: Order = { ...target, refundStatus: 'REFUNDED' };
+    setOrders((prev) => prev.map((o) => (o.id === orderId ? updatedOrder : o)));
+    pushOrderToNeon(updatedOrder).catch(() => {});
+    showToast(`Đã đánh dấu hoàn tất đối soát cọc cho đơn #${orderId}!`, 'success');
+  };
+
+  const promoteDraftOrderToPending = (orderId: string) => {
+    const target = orders.find((o) => o.id === orderId);
+    if (!target) return;
+    const updatedOrder: Order = {
+      ...target,
+      status: 'PENDING',
+      isUnpaidFullDraft: false
+    };
+    setOrders((prev) => prev.map((o) => (o.id === orderId ? updatedOrder : o)));
+    pushOrderToNeon(updatedOrder).catch(() => {});
+    showToast(`Đã chuyển đơn nháp #${orderId} sang danh sách Chờ duyệt vận hành!`, 'success');
+  };
+
+  const reorderFullOrder = (items: Order['items'], cardMessage = '') => {
+    if (!items || items.length === 0) return;
+    let addedCount = 0;
+    const skippedNames: string[] = [];
+
+    items.forEach((it) => {
+      const prod = products.find((p) => p.id === it.productId);
+      if (prod) {
+        addToCart(prod, Math.max(1, it.quantity || 1), it.ribbonColor || 'Mặc định', it.cardMessage || cardMessage);
+        addedCount++;
+      } else {
+        skippedNames.push(it.productName);
+      }
+    });
+
+    if (addedCount > 0) {
+      setIsCartOpen(true);
+      if (skippedNames.length > 0) {
+        showToast(`Đã thêm ${addedCount} món vào giỏ. Một số món tạm ngừng bán: ${skippedNames.join(', ')}.`, 'info');
+      } else {
+        showToast(`Đã nạp lại trọn bộ ${addedCount} món vào giỏ hàng!`, 'success');
+      }
+    } else {
+      showToast('Các món trong đơn cũ hiện đã tạm ngừng bán, vui lòng chọn món mới nhé!', 'error');
+    }
+  };
+
   const deleteOrder = (orderId: string): boolean => {
     const target = orders.find((o) => o.id === orderId);
     if (!target) {
       showToast('Không tìm thấy đơn hàng cần xóa!', 'error');
       return false;
     }
-    if (target.status !== 'CANCELLED') {
-      showToast('Chỉ có thể xóa các đơn hàng đã ở trạng thái ĐÃ HỦY!', 'error');
+    if (target.status !== 'CANCELLED' && target.status !== 'DRAFT') {
+      showToast('Chỉ có thể xóa các đơn hàng đã HỦY hoặc ĐƠN NHÁP!', 'error');
       return false;
+    }
+
+    if (target.status === 'DRAFT') {
+      releaseOrderVouchersAndPoints(target);
     }
 
     markOrdersDeletedAndCleanup([orderId]);
@@ -3388,7 +3916,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setOrders(updated);
     localStorage.setItem('vv_anvat_orders', JSON.stringify(updated));
     deleteOrderFromNeon(orderId).catch(() => {});
-    showToast(`Đã xóa vĩnh viễn đơn hủy #${orderId}!`, 'success');
+    showToast(`Đã xóa vĩnh viễn đơn #${orderId}!`, 'success');
     return true;
   };
 
@@ -4295,19 +4823,17 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
 
     const scope: 'FLOWER' | 'SHIPPING' = promo.voucherScope || (promo.discountType === 'FREESHIP' ? 'SHIPPING' : 'FLOWER');
+    const simConfig = { isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated };
 
-    // 0. Flash Sale 1-hour active window enforcement
-    if (promo.campaignType === 'FLASH_DEAL' || promo.code.includes('FLASH')) {
-      const flashState = getFlashSaleState(isFlashSaleSimulated);
-      if (!flashState.isLive) {
-        return {
-          valid: false,
-          reason: 'Khung giờ vàng đã kết thúc, voucher giờ vàng đã hết hiệu lực!',
-          discountAmount: 0,
-          voucherScope: scope,
-          promo
-        };
-      }
+    // 0. Kiểm tra điều kiện thời gian thực của mã (Flash Deal / Ngày Đôi / Lễ / Giờ / HSD)
+    if (!isVoucherCurrentlyActive(promo, simConfig)) {
+      return {
+        valid: false,
+        reason: 'Mã ưu đãi đã kết thúc thời gian áp dụng hoặc chưa mở bán!',
+        discountAmount: 0,
+        voucherScope: scope,
+        promo
+      };
     }
 
     // 1. Check total usage limit
@@ -4315,17 +4841,33 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return { valid: false, reason: `Voucher đã hết ${promo.usageLimit} lượt sử dụng toàn hệ thống!`, discountAmount: 0, voucherScope: scope, promo };
     }
 
-    // 2. Check if already used by this customer
-    const isFlashVoucher = promo.campaignType === 'FLASH_DEAL' || promo.code.includes('FLASH');
+    // 2. Check wallet stack count (x1/x2) & locked incomplete order / permanent consumed rules
     const user = context.customer || customer;
     if (user) {
-      if (!isFlashVoucher && promo.usedByCustomerIds && promo.usedByCustomerIds.includes(user.id)) {
-        return { valid: false, reason: 'Bạn đã từng sử dụng voucher này rồi!', discountAmount: 0, voucherScope: scope, promo };
-      }
-      if (user.userVouchers) {
-        const matchingUv = user.userVouchers.find((uv) => uv.code.toUpperCase() === code && uv.isUsed);
-        if (matchingUv) {
-          return { valid: false, reason: 'Voucher này trong ví của bạn đã được sử dụng trong phiên hiện tại!', discountAmount: 0, voucherScope: scope, promo };
+      const walletCopies = (user.userVouchers || []).filter((uv) => uv.code.toUpperCase() === code);
+      const unusedWalletCount = walletCopies.filter((uv) => !uv.isUsed).length;
+
+      if (unusedWalletCount === 0) {
+        if (lockedVoucherCodes.has(code)) {
+          return {
+            valid: false,
+            reason: `Voucher đang được giữ trong đơn #${lockedVoucherCodes.get(code)}. Hủy đơn đó để hoàn lại mã!`,
+            discountAmount: 0,
+            voucherScope: scope,
+            promo
+          };
+        }
+        if (walletCopies.length > 0 && walletCopies.every((uv) => uv.isUsed)) {
+          return {
+            valid: false,
+            reason: 'Bạn đã dùng hết lượt voucher này trong ví!',
+            discountAmount: 0,
+            voucherScope: scope,
+            promo
+          };
+        }
+        if (promo.usedByCustomerIds && promo.usedByCustomerIds.includes(user.id)) {
+          return { valid: false, reason: 'Mỗi tài khoản chỉ được dùng voucher này 1 lần!', discountAmount: 0, voucherScope: scope, promo };
         }
       }
     }
@@ -4945,17 +5487,19 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const saveGmailConfig = (email: string, appPassword: string) => {
-    setAdminEmail(email.trim());
+    const cleanEmail = email.trim();
+    setAdminEmail(cleanEmail);
     setGmailAppPassword(appPassword.trim());
-    localStorage.setItem('vv_anvat_admin_email', email.trim());
+    localStorage.setItem('vv_anvat_admin_email', cleanEmail);
+    localStorage.setItem('vv_shared_admin_email', cleanEmail);
     localStorage.setItem('vv_anvat_gmail_app_pw', appPassword.trim());
-    showToast('Đã lưu cấu hình gửi Gmail App Password!', 'success');
+    showToast('Đã lưu & đồng bộ cấu hình Gmail OTP 2FA cho cả 2 cửa hàng!', 'success');
   };
 
   const requestBankChangeOtp = (): boolean => {
     const code = Math.floor(100000 + Math.random() * 900000).toString();
     setBankChangeOtp({ code, expiresAt: Date.now() + 5 * 60 * 1000 });
-    const target = 'traivuho@gmail.com';
+    const target = adminEmail || 'traivuho@gmail.com';
     logSecurityEvent(
       activeAdminUser || 'ADMIN',
       'VIETQR_BANK_CHANGE',
@@ -5331,6 +5875,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         orders,
         createOrder,
         createCustomDesignRequest,
+        customerCancelOrder,
+        markOrderRefunded,
+        promoteDraftOrderToPending,
+        reorderFullOrder,
+        customerCancelledHistory,
+        removeCancelledHistoryItem,
+        clearCancelledHistory,
+        lockedVoucherCodes,
         uploadOrderBill,
         reanalyzeBillWithAi,
         acceptOrderAndRequestDeposit,

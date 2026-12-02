@@ -5,6 +5,7 @@ import { useStore } from '../../context/StoreContext';
 import { useBodyScrollLock } from '../../utils/scrollLock';
 import { useFlashSaleTimer } from '../../hooks/useFlashSaleTimer';
 import { isVoucherVisibleOnStorefront, isDoubleDayToday } from '../../utils/voucherVisibility';
+import { isVoucherCurrentlyActive } from '../../utils/orderLifecycle';
 
 interface PromotionsTickerSectionProps {
   promotions: PromotionItem[];
@@ -28,6 +29,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
     isDoubleDaySimulated,
     isFlashSaleSimulated,
     isHolidaySimulated,
+    lockedVoucherCodes,
     searchQuery,
     pendingVoucherToApply,
     setPendingVoucherToApply
@@ -48,14 +50,25 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
 
   // Filter vouchers that are currently eligible for display according to calendar & real-time rules
   const visiblePromotions = useMemo(() => {
-    return promotions.filter((p) =>
-      isVoucherVisibleOnStorefront(p, {
-        isDoubleDaySimulated,
-        isFlashSaleSimulated,
-        isHolidaySimulated
-      })
-    );
-  }, [promotions, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
+    const simConfig = {
+      isDoubleDaySimulated,
+      isFlashSaleSimulated,
+      isHolidaySimulated
+    };
+    return promotions.filter((p) => {
+      if (!isVoucherVisibleOnStorefront(p, simConfig)) return false;
+      if (!isVoucherCurrentlyActive(p, simConfig)) return false;
+      if (customer) {
+        const codeUpper = p.code.toUpperCase();
+        const unusedCount = (customer.userVouchers || []).filter(
+          (v) => v.code.toUpperCase() === codeUpper && !v.isUsed
+        ).length;
+        if (unusedCount === 0 && lockedVoucherCodes.has(codeUpper)) return false;
+        if (unusedCount === 0 && p.usedByCustomerIds?.includes(customer.id)) return false;
+      }
+      return true;
+    });
+  }, [promotions, customer, lockedVoucherCodes, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
 
   // Dynamic 4 Flash Deal Products personalized to customer preferences & viewing/search history
   const flashDealProducts = useMemo(() => {
@@ -228,11 +241,13 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
     };
   };
 
-  // Check if current user has saved this voucher
-  const isVoucherSaved = (code: string) => {
-    if (!customer?.userVouchers) return false;
-    return customer.userVouchers.some((v) => v.code === code && !v.isUsed);
+  const getSavedVoucherCount = (code: string) => {
+    if (!customer?.userVouchers) return 0;
+    return customer.userVouchers.filter((v) => v.code.toUpperCase() === code.toUpperCase() && !v.isUsed).length;
   };
+
+  // Check if current user has saved this voucher
+  const isVoucherSaved = (code: string) => getSavedVoucherCount(code) > 0;
 
   // Handle saving voucher into customer's wallet
   const handleSaveVoucher = (promo: PromotionItem) => {
@@ -570,12 +585,21 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
             const cat = getVoucherCategory(promo);
             const CatIcon = cat.icon;
             const saved = isVoucherSaved(promo.code);
+            const savedCount = getSavedVoucherCount(promo.code);
 
             return (
               <div
                 key={promo.id}
                 className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border ${cat.cardBorder} shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-2 sm:space-y-3 relative overflow-hidden backdrop-blur-xs`}
               >
+                {savedCount > 0 && (
+                  <span
+                    className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-md bg-slate-900 text-amber-300 text-[9px] font-black shadow-xs"
+                    title={`Trong ví của bạn có ${savedCount} lượt mã này`}
+                  >
+                    x{savedCount}
+                  </span>
+                )}
                 {/* Category Badge & Expiry */}
                 <div className="flex items-center justify-between gap-1 text-[9px] sm:text-[10px] font-bold">
                   <span className={`inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-full border ${cat.badgeBg} truncate max-w-[65%]`}>

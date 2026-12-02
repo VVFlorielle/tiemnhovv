@@ -1,4 +1,4 @@
-import { Order, FlowerProduct, StoreCode } from '../types';
+import { Order, FlowerProduct, StoreCode, AdminAlertItem } from '../types';
 import { resolveAppAssetUrl } from '../utils/basePath';
 
 export const NEON_API_BASE =
@@ -434,5 +434,38 @@ export async function deleteProductFromNeon(productId: string, hardDelete = fals
   } catch (err: any) {
     console.warn('[Neon API] deleteProductFromNeon failed:', err.message);
     return { success: false, error: err.message };
+  }
+}
+
+export async function postAdminAlertToNeon(alert: {
+  id?: string;
+  orderId: string;
+  title: string;
+  message: string;
+  type?: 'WARNING' | 'INFO' | 'SUCCESS';
+}): Promise<boolean> {
+  try {
+    const res = await fetch(`${NEON_API_BASE}/admin-alerts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...alert, storeCode: CURRENT_STORE_CODE })
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function fetchAdminAlertsFromNeon(): Promise<AdminAlertItem[]> {
+  try {
+    const res = await fetch(`${NEON_API_BASE}/admin-alerts?storeCode=${CURRENT_STORE_CODE}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' }
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
   }
 }

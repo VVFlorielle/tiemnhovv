@@ -20,6 +20,7 @@ import { useStore } from '../../context/StoreContext';
 import { PromotionItem, UserVoucher } from '../../types';
 import { useFlashSaleTimer } from '../../hooks/useFlashSaleTimer';
 import { isVoucherVisibleOnStorefront } from '../../utils/voucherVisibility';
+import { isVoucherCurrentlyActive } from '../../utils/orderLifecycle';
 
 interface PromoModalProps {
   onClose: () => void;
@@ -115,6 +116,7 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
     isDoubleDaySimulated,
     isFlashSaleSimulated,
     isHolidaySimulated,
+    lockedVoucherCodes,
     pendingVoucherToApply,
     setPendingVoucherToApply
   } = useStore();
@@ -128,10 +130,12 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(p).replace('₫', 'đ');
   };
 
-  const isVoucherSaved = (code: string) => {
-    if (!customer?.userVouchers) return false;
-    return customer.userVouchers.some((v) => v.code === code && !v.isUsed);
+  const getSavedVoucherCount = (code: string) => {
+    if (!customer?.userVouchers) return 0;
+    return customer.userVouchers.filter((v) => v.code.toUpperCase() === code.toUpperCase() && !v.isUsed).length;
   };
+
+  const isVoucherSaved = (code: string) => getSavedVoucherCount(code) > 0;
 
   const handleSaveVoucher = (promo: PromotionItem) => {
     if (!customer) {
@@ -166,14 +170,25 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
   };
 
   const activePromotions = useMemo(() => {
-    return promotions.filter((p) =>
-      isVoucherVisibleOnStorefront(p, {
-        isDoubleDaySimulated,
-        isFlashSaleSimulated,
-        isHolidaySimulated
-      })
-    );
-  }, [promotions, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
+    const simConfig = {
+      isDoubleDaySimulated,
+      isFlashSaleSimulated,
+      isHolidaySimulated
+    };
+    return promotions.filter((p) => {
+      if (!isVoucherVisibleOnStorefront(p, simConfig)) return false;
+      if (!isVoucherCurrentlyActive(p, simConfig)) return false;
+      if (customer) {
+        const codeUpper = p.code.toUpperCase();
+        const unusedCount = (customer.userVouchers || []).filter(
+          (v) => v.code.toUpperCase() === codeUpper && !v.isUsed
+        ).length;
+        if (unusedCount === 0 && lockedVoucherCodes.has(codeUpper)) return false;
+        if (unusedCount === 0 && p.usedByCustomerIds?.includes(customer.id)) return false;
+      }
+      return true;
+    });
+  }, [promotions, customer, lockedVoucherCodes, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
 
   const filteredPromotions = activePromotions.filter((p) => {
     if (activeTab === 'ALL') return true;
