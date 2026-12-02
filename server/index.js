@@ -8,6 +8,27 @@ const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const DEFAULT_STORE_CODE = normalizeStoreCode(process.env.STORE_CODE) || null;
 const DATABASE_URL = (process.env.DATABASE_URL || '').trim();
+const ENV_APPS_SCRIPT_WEBHOOK_URL = (process.env.APPS_SCRIPT_WEBHOOK_URL || '').trim();
+
+const STORE_META = {
+  florielle: {
+    name: 'V&V Florielle',
+    domain: 'https://tiemnhovv.pages.dev/tiem-hoa/',
+    hotline: '0829.440.654',
+    address: '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
+    logo: 'https://tiemnhovv.pages.dev/tiem-hoa/logo.png',
+    webhookUrl:
+      'https://script.google.com/macros/s/AKfycbyVgQBIRrzEZPu0tOZfY6gZNbeYJLaiLSgPL3pT29zRCsMJEeEqWcays4ZROZFphsGw/exec'
+  },
+  anvat: {
+    name: 'Quán Ăn Vặt VV',
+    domain: 'https://tiemnhovv.pages.dev/tiem-an-vat/',
+    hotline: '0906.721.442',
+    address: '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
+    logo: 'https://tiemnhovv.pages.dev/tiem-an-vat/logo.png',
+    webhookUrl: ''
+  }
+};
 
 const DEFAULT_CORS_ORIGINS = [
   'https://tiemnhovv.pages.dev',
@@ -110,7 +131,195 @@ async function ensureSchema() {
     CREATE INDEX IF NOT EXISTS idx_vv_products_store_archived
       ON vv_products (store_code, is_archived);
   `);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS vv_admin_alerts (
+      id TEXT PRIMARY KEY,
+      store_code TEXT NOT NULL DEFAULT 'florielle',
+      order_id TEXT NOT NULL DEFAULT '',
+      title TEXT NOT NULL,
+      message TEXT NOT NULL,
+      alert_type TEXT NOT NULL DEFAULT 'WARNING',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+  await pool.query(`
+    CREATE INDEX IF NOT EXISTS idx_vv_admin_alerts_store_created
+      ON vv_admin_alerts (store_code, created_at DESC);
+  `);
   dbReady = true;
+}
+
+const lastHousekeepingByStore = new Map();
+const HOUSEKEEPING_THROTTLE_MS = 2 * 60 * 1000;
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function formatDurationLeftVi(msLeft) {
+  const safe = Math.max(0, Math.floor(msLeft / 1000));
+  const hrs = Math.floor(safe / 3600);
+  const mins = Math.floor((safe % 3600) / 60);
+  if (hrs > 0) return `${hrs} giờ ${mins} phút`;
+  return `${Math.max(1, mins)} phút`;
+}
+
+async function dispatchReminderWebhook(webhookUrl, payload) {
+  if (!webhookUrl || !webhookUrl.startsWith('http')) return false;
+  try {
+    const res = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    return res.ok;
+  } catch (err) {
+    console.warn('[Cron] Email reminder webhook dispatch error:', err?.message || err);
+    return false;
+  }
+}
+
+async function runHousekeeping(targetStore = null) {
+  if (!pool) return { checked: 0, expired: 0, remindersSent: 0, deletedCancelled: 0, deletedDrafts: 0 };
+  if (!dbReady) await ensureSchema();
+
+  const store = normalizeStoreCode(targetStore) || DEFAULT_STORE_CODE;
+  const result = store
+    ? await pool.query('SELECT id, store_code, status, payload, created_at, updated_at FROM vv_orders WHERE store_code = $1', [store])
+    : await pool.query('SELECT id, store_code, status, payload, created_at, updated_at FROM vv_orders');
+
+  const now = Date.now();
+  let expired = 0;
+  let remindersSent = 0;
+  let deletedCancelled = 0;
+  let deletedDrafts = 0;
+
+  for (const row of result.rows) {
+    const sc = row.store_code || 'florielle';
+    const meta = STORE_META[sc] || STORE_META.florielle;
+    const payload = row.payload && typeof row.payload === 'object' ? { ...row.payload } : {};
+    const webhookUrl = ENV_APPS_SCRIPT_WEBHOOK_URL || String(payload.reminderWebhookUrl || '').trim() || meta.webhookUrl;
+    const createdAtMs = Number(payload.createdAtMs) || new Date(row.created_at).getTime() || now;
+
+    // 1. Check expired unpaid VIETQR_FULL orders
+    const isUnpaidFullDraft =
+      Boolean(payload.isUnpaidFullDraft) &&
+      !Boolean(payload.isDepositPaid) &&
+      (row.status === 'DRAFT' || row.status === 'PENDING' || row.status === 'WAITING_DEPOSIT');
+
+    if (isUnpaidFullDraft) {
+      const expiresAtMs = Number(payload.draftExpiresAtMs) || createdAtMs + DAY_MS;
+      if (now >= expiresAtMs) {
+        const nextPayload = {
+          ...payload,
+          id: row.id,
+          storeCode: sc,
+          status: 'CANCELLED',
+          isUnpaidFullDraft: false,
+          cancelledAtMs: now,
+          cancelledBy: 'SYSTEM_EXPIRED',
+          depositStatus: 'REJECTED',
+          cancellationReason:
+            payload.draftExpiredReason || 'Quá thời hạn thanh toán 100% (hệ thống tự động hủy)'
+        };
+        await pool.query(
+          'UPDATE vv_orders SET status = $1, payload = $2::jsonb, updated_at = NOW() WHERE id = $3 AND store_code = $4',
+          ['CANCELLED', JSON.stringify(nextPayload), row.id, sc]
+        );
+        expired++;
+
+        if (payload.customerEmail && webhookUrl) {
+          const ok = await dispatchReminderWebhook(webhookUrl, {
+            action: 'SEND_ORDER_REMINDER_EMAIL',
+            reminderType: 'EXPIRED_AUTO_CANCEL',
+            recipient: payload.customerEmail,
+            orderId: row.id,
+            customerName: payload.senderName || 'Quý khách',
+            totalAmount: Number(payload.totalAmount || 0),
+            storeName: meta.name,
+            storeHotline: meta.hotline,
+            storeAddress: meta.address,
+            storeDomain: meta.domain,
+            storeLogo: meta.logo,
+            reason: nextPayload.cancellationReason
+          });
+          if (ok) remindersSent++;
+        }
+        continue;
+      }
+
+      // 2. Friendly 6h reminder emails while still active & unpaid
+      if (payload.customerEmail && webhookUrl) {
+        const elapsedHours = (now - createdAtMs) / (60 * 60 * 1000);
+        const reached = [6, 12, 18].filter((m) => elapsedHours >= m);
+        const alreadySent = Array.isArray(payload.emailedMilestones) ? payload.emailedMilestones : [];
+        const unsent = reached.filter((m) => !alreadySent.includes(m));
+        if (unsent.length > 0) {
+          const latestMilestone = unsent[unsent.length - 1];
+          const updatedPayload = {
+            ...payload,
+            emailedMilestones: [...new Set([...alreadySent, ...reached])]
+          };
+          await pool.query(
+            'UPDATE vv_orders SET payload = $1::jsonb, updated_at = NOW() WHERE id = $2 AND store_code = $3',
+            [JSON.stringify(updatedPayload), row.id, sc]
+          );
+          const ok = await dispatchReminderWebhook(webhookUrl, {
+            action: 'SEND_ORDER_REMINDER_EMAIL',
+            reminderType: 'REMINDER_6H',
+            milestoneHours: latestMilestone,
+            recipient: payload.customerEmail,
+            orderId: row.id,
+            customerName: payload.senderName || 'Quý khách',
+            totalAmount: Number(payload.totalAmount || 0),
+            remainingText: formatDurationLeftVi(expiresAtMs - now),
+            expiryLabel: payload.draftExpiryLabel || '24 giờ',
+            storeName: meta.name,
+            storeHotline: meta.hotline,
+            storeAddress: meta.address,
+            storeDomain: meta.domain,
+            storeLogo: meta.logo
+          });
+          if (ok) remindersSent++;
+        }
+      }
+      continue;
+    }
+
+    // 3. Auto-purge CANCELLED orders older than 7 days (keep if waiting refund reconciliation)
+    if (row.status === 'CANCELLED') {
+      const cancelledAtMs =
+        Number(payload.cancelledAtMs) || new Date(row.updated_at || row.created_at).getTime() || now;
+      const needsRefundAudit =
+        payload.refundStatus === 'PENDING_REFUND' ||
+        (Boolean(payload.isDepositPaid) && payload.refundStatus !== 'REFUNDED');
+      if (!needsRefundAudit && now - cancelledAtMs >= SEVEN_DAYS_MS) {
+        await pool.query('DELETE FROM vv_orders WHERE id = $1 AND store_code = $2', [row.id, sc]);
+        deletedCancelled++;
+      }
+      continue;
+    }
+
+    // 4. Auto-purge internal DRAFT orders older than 30 days
+    if (row.status === 'DRAFT') {
+      const draftAtMs =
+        Number(payload.draftCreatedAtMs) || Number(payload.createdAtMs) || new Date(row.updated_at || row.created_at).getTime() || now;
+      if (now - draftAtMs >= THIRTY_DAYS_MS) {
+        await pool.query('DELETE FROM vv_orders WHERE id = $1 AND store_code = $2', [row.id, sc]);
+        deletedDrafts++;
+      }
+    }
+  }
+
+  // Clean old admin alerts (> 7 days)
+  await pool.query("DELETE FROM vv_admin_alerts WHERE created_at < NOW() - INTERVAL '7 days'");
+
+  return {
+    checked: result.rows.length,
+    expired,
+    remindersSent,
+    deletedCancelled,
+    deletedDrafts
+  };
 }
 
 async function requireDb(req, res, next) {
@@ -164,6 +373,15 @@ app.get('/api/health', async (req, res) => {
 app.get('/api/orders', requireDb, async (req, res) => {
   try {
     const queryStore = normalizeStoreCode(req.query.storeCode) || DEFAULT_STORE_CODE;
+    const throttleKey = queryStore || 'all';
+    const lastRun = lastHousekeepingByStore.get(throttleKey) || 0;
+    if (Date.now() - lastRun >= HOUSEKEEPING_THROTTLE_MS) {
+      lastHousekeepingByStore.set(throttleKey, Date.now());
+      await runHousekeeping(queryStore).catch((err) =>
+        console.warn('[Cron] Lazy housekeeping warning:', err?.message || err)
+      );
+    }
+
     const result = queryStore
       ? await pool.query(
           'SELECT id, store_code, status, payload, created_at FROM vv_orders WHERE store_code = $1 ORDER BY created_at DESC',
@@ -380,6 +598,78 @@ app.delete('/api/products/:id', requireDb, async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+// ---------------- ADMIN ALERTS & CRON HOUSEKEEPING ----------------
+
+app.get('/api/admin-alerts', requireDb, async (req, res) => {
+  try {
+    const queryStore = normalizeStoreCode(req.query.storeCode) || DEFAULT_STORE_CODE;
+    const result = queryStore
+      ? await pool.query(
+          'SELECT id, store_code, order_id, title, message, alert_type, created_at FROM vv_admin_alerts WHERE store_code = $1 ORDER BY created_at DESC LIMIT 50',
+          [queryStore]
+        )
+      : await pool.query(
+          'SELECT id, store_code, order_id, title, message, alert_type, created_at FROM vv_admin_alerts ORDER BY created_at DESC LIMIT 50'
+        );
+    res.json(
+      result.rows.map((r) => ({
+        id: r.id,
+        storeCode: r.store_code,
+        orderId: r.order_id,
+        title: r.title,
+        message: r.message,
+        type: r.alert_type,
+        createdAt: r.created_at
+      }))
+    );
+  } catch (err) {
+    console.error('[API] GET /api/admin-alerts error:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/admin-alerts', requireDb, async (req, res) => {
+  try {
+    const body = req.body || {};
+    const storeCode = DEFAULT_STORE_CODE || inferStoreCodeFromPayload(body);
+    const id = String(body.id || `alert-${Date.now()}-${Math.floor(Math.random() * 1000)}`).trim();
+    const orderId = String(body.orderId || '').trim();
+    const title = String(body.title || 'Thông báo đơn hàng').trim();
+    const message = String(body.message || '').trim();
+    const alertType = String(body.type || 'WARNING').trim().toUpperCase();
+
+    await pool.query(
+      `INSERT INTO vv_admin_alerts (id, store_code, order_id, title, message, alert_type)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT (id) DO NOTHING`,
+      [id, storeCode, orderId, title, message, alertType]
+    );
+    res.json({ success: true, id, storeCode });
+  } catch (err) {
+    console.error('[API] POST /api/admin-alerts error:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+const handleCronHousekeeping = async (req, res) => {
+  try {
+    const targetStore = normalizeStoreCode(req.query?.storeCode || req.body?.storeCode) || DEFAULT_STORE_CODE;
+    const summary = await runHousekeeping(targetStore);
+    res.json({
+      success: true,
+      storeCode: targetStore || 'all',
+      ...summary,
+      timestamp: new Date().toISOString()
+    });
+  } catch (err) {
+    console.error('[API] Housekeeping error:', err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
+app.get('/api/cron/housekeeping', requireDb, handleCronHousekeeping);
+app.post('/api/cron/housekeeping', requireDb, handleCronHousekeeping);
 
 ensureSchema().catch((err) => {
   console.warn('[DB] Startup ensureSchema warning:', err.message);
