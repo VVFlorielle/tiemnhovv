@@ -65,7 +65,7 @@ export const AdminLockScreenModal: React.FC = () => {
               <KeyRound className="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" />
             </div>
             <span className="text-[10px] text-slate-400 block mt-1 text-center">
-              Nhập mã PIN 6 số dùng chung của hệ thống để tiếp tục làm việc ngay
+              Nhập mã PIN để tiếp tục làm việc ngay
             </span>
           </div>
 

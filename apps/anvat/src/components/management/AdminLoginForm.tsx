@@ -20,12 +20,15 @@ import {
   isDevice2FaEnabled,
   ensureCurrentDeviceTrusted,
   trustCurrentDevice,
-  sendAdmin2FaOtpWebhook
+  sendAdmin2FaOtpWebhook,
+  isStoreAdminAccount,
+  isStoreAdminPasswordValid
 } from '../../utils/security';
 import { maskEmail } from '../../utils/formatters';
 
 export const AdminLoginForm: React.FC = () => {
   const {
+    verifyAdminPin,
     loginAdmin,
     requestPinResetOtp,
     verifyPinResetOtp,
@@ -39,6 +42,7 @@ export const AdminLoginForm: React.FC = () => {
   const [loginUsername, setLoginUsername] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginPin, setLoginPin] = useState('');
+  const [syncAcrossStores, setSyncAcrossStores] = useState(false);
   const [recoveryEmail, setRecoveryEmail] = useState('');
   const [otpCode, setOtpCode] = useState('');
   const [newOtpPin, setNewOtpPin] = useState('');
@@ -112,12 +116,13 @@ export const AdminLoginForm: React.FC = () => {
     const p = loginPassword.trim();
     const pin = loginPin.trim();
 
-    // Pre-check credential validity
-    const isPinCorrect = !pin || pin === '1909203' || pin === '26122025' || pin === '190903' || pin === '17092000' || pin === '19092003';
-    const isSuperAdmin = (u === 'admin') && (p === '17092000' || p === '19092003') && isPinCorrect;
-    const isOwner = (u === 'vvflorielle' || u === 'chuquan') && (p === '19092003' || p === '17092000') && isPinCorrect;
+    // Pre-check credential validity (per-store isolated credentials)
+    const isCredentialValid =
+      isStoreAdminAccount(u) &&
+      isStoreAdminPasswordValid('vv_anvat_', u, p) &&
+      (!pin || verifyAdminPin(pin));
 
-    if (!isSuperAdmin && !isOwner) {
+    if (!isCredentialValid) {
       // Record failed attempt for Brute-Force Guard
       const attempt = recordFailedLoginAttempt();
       setBruteForce(getBruteForceState());
@@ -162,7 +167,7 @@ export const AdminLoginForm: React.FC = () => {
 
     // Device is trusted or 2FA is currently OFF: ensure device is saved cleanly & login directly!
     resetBruteForceAttempts();
-    const success = loginAdmin(loginUsername, loginPassword, loginPin);
+    const success = loginAdmin(loginUsername, loginPassword, loginPin, true, false, syncAcrossStores);
     if (success) {
       ensureCurrentDeviceTrusted(u === 'admin' ? 'Máy Admin' : 'Máy Chủ Quán');
       setLoginPassword('');
@@ -186,7 +191,7 @@ export const AdminLoginForm: React.FC = () => {
       trustCurrentDevice(90, loginUsername === 'admin' ? 'Máy Admin' : 'Máy Chủ Quán');
     }
     resetBruteForceAttempts();
-    const success = loginAdmin(loginUsername, loginPassword, loginPin);
+    const success = loginAdmin(loginUsername, loginPassword, loginPin, true, false, syncAcrossStores);
     if (success) {
       setLoginPassword('');
       setLoginPin('');
@@ -307,6 +312,18 @@ export const AdminLoginForm: React.FC = () => {
                 <KeyRound className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
               </div>
             </div>
+
+            <label className="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={syncAcrossStores}
+                onChange={(e) => setSyncAcrossStores(e.target.checked)}
+                className="mt-0.5 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
+              />
+              <span className="text-[11px] leading-snug text-slate-700 font-medium">
+                Đồng bộ đăng nhập cho cả 2 cửa hàng trên thiết bị này <span className="text-slate-400">(chỉnh sửa &amp; PIN vẫn riêng từng bên)</span>
+              </span>
+            </label>
 
             <div className="pt-2">
               <button

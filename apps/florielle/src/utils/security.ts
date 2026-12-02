@@ -540,3 +540,144 @@ export async function sendAdmin2FaOtpWebhook(params: {
     }
   }
 }
+
+// -------------------------------------------------------------
+// 5. PER-STORE CREDENTIALS & OPTIONAL CROSS-STORE LOGIN SYNC
+// -------------------------------------------------------------
+
+export type StorePrefix = 'vvf_' | 'vv_anvat_';
+export type AdminAccountRole = 'admin' | 'vvflorielle' | 'chuquan';
+
+export interface SharedAdminSsoSession {
+  active: boolean;
+  accountType: AdminAccountRole;
+  keepSession: boolean;
+  loginTime: number;
+  originStore: 'florielle' | 'anvat';
+}
+
+export const SHARED_ADMIN_SSO_KEY = 'vv_shared_admin_sso_session';
+const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
+
+export function isStoreAdminAccount(username: string): boolean {
+  const u = username.trim();
+  return u === 'admin' || u === 'vvflorielle' || u === 'chuquan';
+}
+
+export function isStoreAdminPinValid(
+  storePrefix: StorePrefix,
+  pinInput: string,
+  statePin?: string
+): boolean {
+  if (typeof window === 'undefined') return false;
+  const clean = pinInput.trim();
+  if (!clean) return false;
+  const savedPin = localStorage.getItem(`${storePrefix}admin_pin`) || statePin || '1909203';
+  const isCustomized = localStorage.getItem(`${storePrefix}admin_pin_customized`) === 'true';
+  if (isCustomized) {
+    return clean === savedPin;
+  }
+  return (
+    clean === savedPin ||
+    clean === '1909203' ||
+    clean === '26122025' ||
+    clean === '190903' ||
+    clean === '17092000' ||
+    clean === '19092003'
+  );
+}
+
+export function getStorePasswordMap(storePrefix: StorePrefix): { admin?: string; owner?: string } {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = localStorage.getItem(`${storePrefix}admin_password_map`);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function isStoreAdminPasswordValid(
+  storePrefix: StorePrefix,
+  username: string,
+  passwordInput: string
+): boolean {
+  const u = username.trim();
+  const p = passwordInput.trim();
+  if (!p) return false;
+  const map = getStorePasswordMap(storePrefix);
+  if (u === 'admin') {
+    if (map.admin) return p === map.admin;
+    return p === '17092000' || p === '19092003';
+  }
+  if (u === 'vvflorielle' || u === 'chuquan') {
+    if (map.owner) return p === map.owner;
+    return p === '19092003' || p === '17092000';
+  }
+  return false;
+}
+
+export function saveStoreAdminPassword(
+  storePrefix: StorePrefix,
+  activeUser: string | null,
+  newPassword: string
+): void {
+  if (typeof window === 'undefined') return;
+  const map = getStorePasswordMap(storePrefix);
+  const roleKey = activeUser === 'vvflorielle' || activeUser === 'chuquan' ? 'owner' : 'admin';
+  map[roleKey] = newPassword.trim();
+  try {
+    localStorage.setItem(`${storePrefix}admin_password_map`, JSON.stringify(map));
+  } catch {
+    // Safe fallback
+  }
+}
+
+export function readSharedAdminSsoSession(): SharedAdminSsoSession | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(SHARED_ADMIN_SSO_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SharedAdminSsoSession;
+    if (!parsed || !parsed.active || !parsed.accountType) return null;
+    if (!parsed.keepSession && parsed.loginTime && Date.now() - parsed.loginTime > THREE_HOURS_MS) {
+      localStorage.removeItem(SHARED_ADMIN_SSO_KEY);
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export function writeSharedAdminSsoSession(session: SharedAdminSsoSession): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(SHARED_ADMIN_SSO_KEY, JSON.stringify(session));
+    const peerPrefix: StorePrefix = session.originStore === 'florielle' ? 'vv_anvat_' : 'vvf_';
+    const viewMode = session.accountType === 'admin' ? 'STUDIO_CMS' : 'BOUTIQUE_OPS';
+    localStorage.setItem(`${peerPrefix}session_role`, 'ADMIN');
+    localStorage.setItem(`${peerPrefix}active_admin_user`, session.accountType);
+    localStorage.setItem(`${peerPrefix}admin_login_time`, session.loginTime.toString());
+    localStorage.setItem(`${peerPrefix}admin_keep_session`, session.keepSession ? 'true' : 'false');
+    localStorage.setItem(`${peerPrefix}admin_view_mode`, viewMode);
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function clearSharedAdminSsoSessionIfActive(currentOriginStore: 'florielle' | 'anvat'): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const existing = readSharedAdminSsoSession();
+    if (!existing) return;
+    localStorage.removeItem(SHARED_ADMIN_SSO_KEY);
+    const peerPrefix: StorePrefix = currentOriginStore === 'florielle' ? 'vv_anvat_' : 'vvf_';
+    localStorage.removeItem(`${peerPrefix}session_role`);
+    localStorage.removeItem(`${peerPrefix}active_admin_user`);
+    localStorage.removeItem(`${peerPrefix}admin_login_time`);
+  } catch {
+    // Safe fallback
+  }
+}

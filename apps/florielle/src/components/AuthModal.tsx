@@ -19,7 +19,15 @@ import {
 } from 'lucide-react';
 import { useBodyScrollLock } from '../utils/scrollLock';
 import { isValidVietnamesePhone, maskEmail } from '../utils/formatters';
-import { isDeviceTrusted, isDevice2FaEnabled, ensureCurrentDeviceTrusted, trustCurrentDevice, sendAdmin2FaOtpWebhook } from '../utils/security';
+import {
+  isDeviceTrusted,
+  isDevice2FaEnabled,
+  ensureCurrentDeviceTrusted,
+  trustCurrentDevice,
+  sendAdmin2FaOtpWebhook,
+  isStoreAdminAccount,
+  isStoreAdminPasswordValid
+} from '../utils/security';
 
 export const AuthModal: React.FC = () => {
   const {
@@ -74,6 +82,7 @@ export const AuthModal: React.FC = () => {
   const [showAdminPassword, setShowAdminPassword] = useState(false);
   const [keepSession, setKeepSession] = useState(true);
   const [rememberLogin, setRememberLogin] = useState(false);
+  const [syncAcrossStores, setSyncAcrossStores] = useState(false);
   const [isUsingRememberedAuth, setIsUsingRememberedAuth] = useState(false);
   const [device2FaOtp, setDevice2FaOtp] = useState<{ code: string; expiresAt: number; password: string } | null>(null);
   const [device2FaInput, setDevice2FaInput] = useState('');
@@ -265,10 +274,10 @@ export const AuthModal: React.FC = () => {
 
     const cleanPass = passwordToUse.trim();
     const isPinValid = verifyAdminPin(adminPinInput.trim());
-    const isValidSuper = cleanUser === 'admin' && (cleanPass === '17092000' || cleanPass === '19092003') && isPinValid;
-    const isValidOwner = (cleanUser === 'vvflorielle' || cleanUser === 'chuquan') && (cleanPass === '19092003' || cleanPass === '17092000') && isPinValid;
+    const isValidCredential =
+      isStoreAdminAccount(cleanUser) && isStoreAdminPasswordValid('vvf_', cleanUser, cleanPass) && isPinValid;
 
-    if ((isValidSuper || isValidOwner) && isDevice2FaEnabled() && !isDeviceTrusted()) {
+    if (isValidCredential && isDevice2FaEnabled() && !isDeviceTrusted()) {
       const code = Math.floor(100000 + Math.random() * 900000).toString();
       setDevice2FaOtp({ code, expiresAt: Date.now() + 5 * 60 * 1000, password: cleanPass });
       setDevice2FaInput('');
@@ -283,7 +292,8 @@ export const AuthModal: React.FC = () => {
       cleanPass,
       adminPinInput.trim(),
       keepSession,
-      rememberLogin
+      rememberLogin,
+      syncAcrossStores
     );
 
     if (success) {
@@ -317,7 +327,8 @@ export const AuthModal: React.FC = () => {
       device2FaOtp.password,
       adminPinInput.trim(),
       keepSession,
-      rememberLogin
+      rememberLogin,
+      syncAcrossStores
     );
     if (success) {
       setIsAuthModalOpen(false);
@@ -779,7 +790,7 @@ export const AuthModal: React.FC = () => {
                 <form onSubmit={handlePinSubmit} className="space-y-4">
                   <div>
                     <label className="text-xs font-semibold text-slate-700 block mb-1.5 text-center">
-                      Mã PIN Bảo Mật (6 - 8 số)
+                      Mã PIN Bảo Mật
                     </label>
                     <div className="relative max-w-[260px] mx-auto">
                       <input
@@ -943,6 +954,23 @@ export const AuthModal: React.FC = () => {
                         </span>
                         <span className="text-[11px] text-slate-500">
                           Ghi nhớ tài khoản cho lần sau (mật khẩu được bảo mật che kín)
+                        </span>
+                      </div>
+                    </label>
+
+                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={syncAcrossStores}
+                        onChange={(e) => setSyncAcrossStores(e.target.checked)}
+                        className="mt-0.5 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
+                      />
+                      <div className="text-left leading-snug">
+                        <span className="text-xs font-semibold text-slate-800 block">
+                          Đồng bộ đăng nhập cho cả 2 cửa hàng trên thiết bị này
+                        </span>
+                        <span className="text-[11px] text-slate-500">
+                          Đăng nhập quản trị 1 bên áp dụng cho cả Tiệm Hoa &amp; Quán Ăn Vặt (chỉnh sửa &amp; PIN vẫn riêng từng bên)
                         </span>
                       </div>
                     </label>

@@ -36,7 +36,7 @@ export const AdminLockScreenModal: React.FC = () => {
 
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-[11px] font-bold mb-2">
-            <span>{isSuperAdmin ? '👑 Super Admin' : '🌸 Chủ Tiệm'}</span>
+            <span>{isSuperAdmin ? '👑 Super Admin' : '🍜 Chủ Quán'}</span>
           </div>
           <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
             Phiên Quản Trị Đang Tạm Khóa
@@ -65,7 +65,7 @@ export const AdminLockScreenModal: React.FC = () => {
               <KeyRound className="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" />
             </div>
             <span className="text-[10px] text-slate-400 block mt-1 text-center">
-              Nhập mã PIN 6 số dùng chung của hệ thống để tiếp tục làm việc ngay
+              Nhập mã PIN để tiếp tục làm việc ngay
             </span>
           </div>
 

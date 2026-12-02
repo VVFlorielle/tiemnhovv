@@ -174,7 +174,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
             hidden ? 'translate-y-[120px] opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
           } ${
             isUnfurlExpanded
-              ? 'left-3 right-3 max-w-lg mx-auto'
+              ? 'inset-x-2'
               : 'left-3 w-11'
           }`}
           onTouchStart={resetAutoCollapse}
@@ -205,7 +205,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                     setCurrentView('store');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
+                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Về Trang Chủ"
                 >
                   <img src="/tiem-hoa/icons/icon-home-3d.png" alt="Trang chủ" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
@@ -220,7 +220,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                     setCurrentView('catalog');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
+                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Xem Bảng Giá"
                 >
                   <img src="/tiem-hoa/icons/icon-pricing-3d.png" alt="Bảng giá" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
@@ -235,7 +235,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                     setCurrentView('catalog');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
+                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Khám phá mẫu hoa nghệ thuật"
                 >
                   <img src="/tiem-hoa/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
@@ -250,7 +250,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                     setCurrentView('about');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
+                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Giới thiệu câu chuyện thương hiệu"
                 >
                   <img src="/tiem-hoa/icons/icon-services-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
@@ -265,7 +265,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                     setCurrentView('care');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
+                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Cẩm nang chăm sóc hoa tươi"
                 >
                   <img src="/tiem-hoa/icons/icon-care-3d.png" alt="Chăm sóc" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
@@ -280,7 +280,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                     setCurrentView('contact');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-[38px] max-w-[56px] rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
+                  className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
                   title="Liên hệ hotline & showroom"
                 >
                   <img src="/tiem-hoa/icons/icon-contact-3d.png" alt="Liên hệ" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />

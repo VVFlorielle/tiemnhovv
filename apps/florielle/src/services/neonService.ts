@@ -1,7 +1,9 @@
 import { Order, FlowerProduct, StoreCode } from '../types';
 import { resolveAppAssetUrl } from '../utils/basePath';
 
-export const NEON_API_BASE = 'https://vvflorielle-api.onrender.com/api';
+export const NEON_API_BASE =
+  ((import.meta as any).env?.VITE_NEON_API_BASE as string | undefined) ||
+  'https://vvflorielle-api.onrender.com/api';
 export const CURRENT_STORE_CODE: StoreCode = 'florielle';
 
 const SNACK_CATEGORY_IDS = new Set([
@@ -304,7 +306,7 @@ export async function fetchNeonProducts(): Promise<FlowerProduct[]> {
     if (!Array.isArray(list)) return [];
 
     return list
-      .filter((item: any) => isProductForCurrentStore(item))
+      .filter((item: any) => isProductForCurrentStore(item) && !item?.isArchived && !item?.is_archived)
       .map((item: any): FlowerProduct => ({
       id: item.id,
       name: item.name,
@@ -371,6 +373,70 @@ export async function pushProductToNeon(product: FlowerProduct): Promise<{ succe
     return { success: false, error: await res.text() };
   } catch (err: any) {
     console.warn('[Neon API] Failed to sync product to Neon PostgreSQL:', err.message);
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Permanently delete a single order from Neon PostgreSQL via Render API
+ */
+export async function deleteOrderFromNeon(orderId: string): Promise<{ success: boolean; error?: string }> {
+  try {
+    const cleanId = encodeURIComponent(orderId.trim());
+    const res = await fetch(`${NEON_API_BASE}/orders/${cleanId}?storeCode=${CURRENT_STORE_CODE}`, {
+      method: 'DELETE',
+      headers: { Accept: 'application/json' }
+    });
+    if (res.ok) {
+      return { success: true };
+    }
+    return { success: false, error: await res.text() };
+  } catch (err: any) {
+    console.warn('[Neon API] deleteOrderFromNeon failed:', err.message);
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Permanently delete multiple orders in bulk from Neon PostgreSQL via Render API
+ */
+export async function deleteOrdersBulkFromNeon(orderIds: string[]): Promise<{ success: boolean; error?: string }> {
+  if (!orderIds || orderIds.length === 0) return { success: true };
+  try {
+    const res = await fetch(`${NEON_API_BASE}/orders/bulk-delete`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids: orderIds, storeCode: CURRENT_STORE_CODE })
+    });
+    if (res.ok) {
+      return { success: true };
+    }
+    return { success: false, error: await res.text() };
+  } catch (err: any) {
+    console.warn('[Neon API] deleteOrdersBulkFromNeon failed:', err.message);
+    return { success: false, error: err.message };
+  }
+}
+
+/**
+ * Mark a product archived or permanently deleted on Neon PostgreSQL
+ */
+export async function deleteProductFromNeon(productId: string, hardDelete = false): Promise<{ success: boolean; error?: string }> {
+  try {
+    const cleanId = encodeURIComponent(productId.trim());
+    const res = await fetch(
+      `${NEON_API_BASE}/products/${cleanId}?storeCode=${CURRENT_STORE_CODE}${hardDelete ? '&hard=true' : ''}`,
+      {
+        method: 'DELETE',
+        headers: { Accept: 'application/json' }
+      }
+    );
+    if (res.ok) {
+      return { success: true };
+    }
+    return { success: false, error: await res.text() };
+  } catch (err: any) {
+    console.warn('[Neon API] deleteProductFromNeon failed:', err.message);
     return { success: false, error: err.message };
   }
 }
