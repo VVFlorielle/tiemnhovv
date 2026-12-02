@@ -3,7 +3,7 @@ import { resolveAppAssetUrl } from '../utils/basePath';
 
 export const NEON_API_BASE =
   ((import.meta as any).env?.VITE_NEON_API_BASE as string | undefined) ||
-  'https://vvflorielle-api.onrender.com/api';
+  'https://tiemnhovv-hoa-api.onrender.com/api';
 export const CURRENT_STORE_CODE: StoreCode = 'florielle';
 
 const SNACK_CATEGORY_IDS = new Set([
