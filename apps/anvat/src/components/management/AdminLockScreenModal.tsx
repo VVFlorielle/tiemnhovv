@@ -4,12 +4,12 @@ import { useBodyScrollLock } from '../../utils/scrollLock';
 import { Lock, KeyRound, ShieldAlert, LogOut, CheckCircle2, ShieldCheck } from 'lucide-react';
 
 export const AdminLockScreenModal: React.FC = () => {
-  const { isSessionLocked, unlockSessionWithPin, logoutAdmin, activeAdminUser } = useStore();
+  const { isSessionLocked, isAdmin, unlockSessionWithPin, logoutAdmin, activeAdminUser } = useStore();
   const [pinInput, setPinInput] = useState('');
 
-  useBodyScrollLock(isSessionLocked);
+  useBodyScrollLock(isSessionLocked && isAdmin);
 
-  if (!isSessionLocked) return null;
+  if (!isSessionLocked || !isAdmin) return null;
 
   const handleUnlockSubmit = (e: React.FormEvent) => {
     e.preventDefault();

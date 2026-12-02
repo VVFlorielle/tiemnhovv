@@ -1308,7 +1308,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Session Timeout & Auto-Lock Screen (30 phút không hoạt động)
   const [isSessionLocked, setIsSessionLocked] = useState<boolean>(() => {
-    return localStorage.getItem('vv_anvat_admin_session_locked') === 'true';
+    return (
+      localStorage.getItem('vv_anvat_admin_session_locked') === 'true' &&
+      localStorage.getItem('vv_anvat_session_role') === 'ADMIN'
+    );
   });
 
   // Pending notification timers for debouncing order approval notifications (30s-45s grace window)
@@ -4757,6 +4760,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const isSuperAdmin = u === 'admin';
       const nowMs = Date.now();
       setIsAdmin(true);
+      setIsSessionLocked(false);
       setSessionRole('ADMIN');
       setCustomer(null); // Single Session Exclusivity!
 
@@ -4768,6 +4772,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setAdminViewMode(defaultMode);
 
       // Session timestamps & persistence
+      localStorage.removeItem('vv_anvat_admin_session_locked');
+      localStorage.setItem('vv_anvat_admin_last_activity', nowMs.toString());
       localStorage.setItem('vv_anvat_session_role', 'ADMIN');
       localStorage.setItem('vv_anvat_admin_login_time', nowMs.toString());
       localStorage.setItem('vv_anvat_admin_keep_session', keepSession ? 'true' : 'false');
@@ -4836,11 +4842,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const logoutAdmin = () => {
     setIsAdmin(false);
+    setIsSessionLocked(false);
     setActiveAdminUser(null);
     setSessionRole('GUEST');
     localStorage.removeItem('vv_anvat_session_role');
     localStorage.removeItem('vv_anvat_admin_login_time');
     localStorage.removeItem('vv_anvat_active_admin_user');
+    localStorage.removeItem('vv_anvat_admin_session_locked');
     clearSharedAdminSsoSessionIfActive('anvat');
     // Note: vv_anvat_admin_remembered_user is kept if remember was checked, so next login can prefill without exposing password
     setCurrentView('store');

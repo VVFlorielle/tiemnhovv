@@ -1295,7 +1295,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Session Timeout & Auto-Lock Screen (30 phút không hoạt động)
   const [isSessionLocked, setIsSessionLocked] = useState<boolean>(() => {
-    return localStorage.getItem('vvf_admin_session_locked') === 'true';
+    return (
+      localStorage.getItem('vvf_admin_session_locked') === 'true' &&
+      localStorage.getItem('vvf_session_role') === 'ADMIN'
+    );
   });
 
   // Pending notification timers for debouncing order approval notifications (30s-45s grace window)
@@ -4740,6 +4743,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const isSuperAdmin = u === 'admin';
       const nowMs = Date.now();
       setIsAdmin(true);
+      setIsSessionLocked(false);
       setSessionRole('ADMIN');
       setCustomer(null); // Single Session Exclusivity!
 
@@ -4751,6 +4755,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setAdminViewMode(defaultMode);
 
       // Session timestamps & persistence
+      localStorage.removeItem('vvf_admin_session_locked');
+      localStorage.setItem('vvf_admin_last_activity', nowMs.toString());
       localStorage.setItem('vvf_session_role', 'ADMIN');
       localStorage.setItem('vvf_admin_login_time', nowMs.toString());
       localStorage.setItem('vvf_admin_keep_session', keepSession ? 'true' : 'false');
@@ -4819,11 +4825,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const logoutAdmin = () => {
     setIsAdmin(false);
+    setIsSessionLocked(false);
     setActiveAdminUser(null);
     setSessionRole('GUEST');
     localStorage.removeItem('vvf_session_role');
     localStorage.removeItem('vvf_admin_login_time');
     localStorage.removeItem('vvf_active_admin_user');
+    localStorage.removeItem('vvf_admin_session_locked');
     clearSharedAdminSsoSessionIfActive('florielle');
     // Note: vvf_admin_remembered_user is kept if remember was checked, so next login can prefill without exposing password
     setCurrentView('store');

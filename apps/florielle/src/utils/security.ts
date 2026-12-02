@@ -660,6 +660,8 @@ export function writeSharedAdminSsoSession(session: SharedAdminSsoSession): void
     localStorage.setItem(`${peerPrefix}session_role`, 'ADMIN');
     localStorage.setItem(`${peerPrefix}active_admin_user`, session.accountType);
     localStorage.setItem(`${peerPrefix}admin_login_time`, session.loginTime.toString());
+    localStorage.setItem(`${peerPrefix}admin_last_activity`, session.loginTime.toString());
+    localStorage.removeItem(`${peerPrefix}admin_session_locked`);
     localStorage.setItem(`${peerPrefix}admin_keep_session`, session.keepSession ? 'true' : 'false');
     localStorage.setItem(`${peerPrefix}admin_view_mode`, viewMode);
   } catch {
@@ -677,6 +679,7 @@ export function clearSharedAdminSsoSessionIfActive(currentOriginStore: 'floriell
     localStorage.removeItem(`${peerPrefix}session_role`);
     localStorage.removeItem(`${peerPrefix}active_admin_user`);
     localStorage.removeItem(`${peerPrefix}admin_login_time`);
+    localStorage.removeItem(`${peerPrefix}admin_session_locked`);
   } catch {
     // Safe fallback
   }
