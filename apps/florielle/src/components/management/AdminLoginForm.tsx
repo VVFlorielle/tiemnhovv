@@ -237,7 +237,7 @@ export const AdminLoginForm: React.FC = () => {
         <div>
           <h2 className="text-xl font-bold text-slate-800 tracking-tight">Cổng Quản Trị V&amp;V Florielle</h2>
           <p className="text-xs text-slate-500 mt-1">
-            Khu vực bảo mật cấp 2 dành riêng cho Super Admin &amp; Chủ Tiệm
+            Đăng nhập quản trị cửa hàng
           </p>
         </div>
 
@@ -313,15 +313,15 @@ export const AdminLoginForm: React.FC = () => {
               </div>
             </div>
 
-            <label className="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
+            <label className="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={syncAcrossStores}
                 onChange={(e) => setSyncAcrossStores(e.target.checked)}
-                className="mt-0.5 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
+                className="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
               />
               <span className="text-[11px] leading-snug text-slate-700 font-medium">
-                Đồng bộ đăng nhập cho cả 2 cửa hàng trên thiết bị này <span className="text-slate-400">(chỉnh sửa &amp; PIN vẫn riêng từng bên)</span>
+                Đồng bộ đăng nhập cho cả 2 cửa hàng
               </span>
             </label>
 
@@ -367,12 +367,12 @@ export const AdminLoginForm: React.FC = () => {
                 <span>Phát Hiện Thiết Bị Mới / Lạ (2FA)</span>
               </div>
               <p className="text-[11px] text-slate-600 leading-relaxed">
-                Hệ thống nhận diện bạn đang đăng nhập từ một trình duyệt hoặc thiết bị chưa được tin cậy. Mã OTP 6 số đang được gửi tới hòm thư an ninh <strong>{maskEmail(adminEmail || 'traivuho@gmail.com')}</strong>.
+                Mã xác thực 6 số đã được gửi tới <strong>{maskEmail(adminEmail || 'traivuho@gmail.com')}</strong>.
               </p>
               {isSending2FaOtp && (
                 <p className="text-[11px] font-semibold text-sky-700 flex items-center gap-1.5 pt-1">
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                  <span>Đang gửi email OTP qua Google Apps Script...</span>
+                  <span>Đang gửi mã xác thực...</span>
                 </p>
               )}
               {otpDeliveryNotice && (
@@ -417,7 +417,7 @@ export const AdminLoginForm: React.FC = () => {
                 onChange={(e) => setTrustDeviceChecked(e.target.checked)}
                 className="rounded text-purple-600 focus:ring-purple-500 w-4 h-4"
               />
-              <span>Tin cậy thiết bị này trong 90 ngày (dùng chung V&amp;V Hoa &amp; Quán Ăn Vặt)</span>
+              <span>Tin cậy thiết bị này trong 90 ngày</span>
             </label>
 
             <button
@@ -457,7 +457,7 @@ export const AdminLoginForm: React.FC = () => {
                     type="email"
                     value={recoveryEmail}
                     onChange={(e) => setRecoveryEmail(e.target.value)}
-                    placeholder="traivuho@gmail.com"
+                    placeholder="Nhập Gmail quản trị đã cấu hình"
                     className="glass-input w-full text-xs py-2.5 rounded-xl"
                   />
                 </div>

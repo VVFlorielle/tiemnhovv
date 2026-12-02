@@ -783,7 +783,7 @@ export const AuthModal: React.FC = () => {
                   </div>
                   <h3 className="font-bold text-base text-slate-900">Xác Thực Mã PIN Quản Trị</h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Vui lòng nhập mã PIN bảo mật cấp 2 để mở khóa quyền truy cập
+                    Vui lòng nhập mã PIN để tiếp tục
                   </p>
                 </div>
 
@@ -922,57 +922,42 @@ export const AuthModal: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* 2 Checkboxes: Duy trì đăng nhập & Ghi nhớ đăng nhập */}
-                  <div className="space-y-2 pt-1 border-t border-slate-100">
-                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                  {/* Checkboxes: Duy trì đăng nhập, Ghi nhớ đăng nhập & Đồng bộ đăng nhập */}
+                  <div className="space-y-2.5 pt-1.5 border-t border-slate-100">
+                    <label className="flex items-center gap-2.5 cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={keepSession}
                         onChange={(e) => setKeepSession(e.target.checked)}
-                        className="mt-0.5 w-4 h-4 text-purple-600 rounded border-slate-300 focus:ring-purple-500 cursor-pointer"
+                        className="w-4 h-4 text-purple-600 rounded border-slate-300 focus:ring-purple-500 cursor-pointer"
                       />
-                      <div className="text-left leading-snug">
-                        <span className="text-xs font-semibold text-slate-800 block">
-                          Duy trì đăng nhập
-                        </span>
-                        <span className="text-[11px] text-slate-500">
-                          Giữ phiên làm việc liên tục đến khi chủ động đăng xuất (không tích sẽ tự động thoát sau 3 giờ)
-                        </span>
-                      </div>
+                      <span className="text-xs font-semibold text-slate-800">
+                        Duy trì đăng nhập
+                      </span>
                     </label>
 
-                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <label className="flex items-center gap-2.5 cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={rememberLogin}
                         onChange={(e) => setRememberLogin(e.target.checked)}
-                        className="mt-0.5 w-4 h-4 text-purple-600 rounded border-slate-300 focus:ring-purple-500 cursor-pointer"
+                        className="w-4 h-4 text-purple-600 rounded border-slate-300 focus:ring-purple-500 cursor-pointer"
                       />
-                      <div className="text-left leading-snug">
-                        <span className="text-xs font-semibold text-slate-800 block">
-                          Ghi nhớ đăng nhập
-                        </span>
-                        <span className="text-[11px] text-slate-500">
-                          Ghi nhớ tài khoản cho lần sau (mật khẩu được bảo mật che kín)
-                        </span>
-                      </div>
+                      <span className="text-xs font-semibold text-slate-800">
+                        Ghi nhớ đăng nhập
+                      </span>
                     </label>
 
-                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <label className="flex items-center gap-2.5 cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={syncAcrossStores}
                         onChange={(e) => setSyncAcrossStores(e.target.checked)}
-                        className="mt-0.5 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
+                        className="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
                       />
-                      <div className="text-left leading-snug">
-                        <span className="text-xs font-semibold text-slate-800 block">
-                          Đồng bộ đăng nhập cho cả 2 cửa hàng trên thiết bị này
-                        </span>
-                        <span className="text-[11px] text-slate-500">
-                          Đăng nhập quản trị 1 bên áp dụng cho cả Tiệm Hoa &amp; Quán Ăn Vặt (chỉnh sửa &amp; PIN vẫn riêng từng bên)
-                        </span>
-                      </div>
+                      <span className="text-xs font-semibold text-slate-800">
+                        Đồng bộ đăng nhập cho cả 2 cửa hàng
+                      </span>
                     </label>
                   </div>
 
@@ -1006,7 +991,7 @@ export const AuthModal: React.FC = () => {
                   {isSending2FaOtp && (
                     <p className="text-[11px] font-semibold text-sky-700 flex items-center gap-1 pt-0.5">
                       <RefreshCw className="w-3 h-3 animate-spin" />
-                      <span>Đang gửi email OTP qua Google Apps Script...</span>
+                      <span>Đang gửi mã xác thực...</span>
                     </p>
                   )}
                   {otpDeliveryNotice && (
@@ -1048,7 +1033,7 @@ export const AuthModal: React.FC = () => {
                     onChange={(e) => setTrustDeviceChecked(e.target.checked)}
                     className="rounded text-purple-600 focus:ring-purple-500 w-4 h-4"
                   />
-                  <span>Tin cậy thiết bị này 90 ngày (cả Hoa &amp; Quán Ăn Vặt)</span>
+                  <span>Tin cậy thiết bị này 90 ngày</span>
                 </label>
                 <button
                   type="submit"

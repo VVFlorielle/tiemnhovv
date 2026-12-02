@@ -42,7 +42,7 @@ export const AdminLockScreenModal: React.FC = () => {
             Phiên Quản Trị Đang Tạm Khóa
           </h2>
           <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
-            Hệ thống đã tự động khóa bảo vệ an toàn dữ liệu kinh doanh sau 30 phút không có hoạt động.
+            Phiên làm việc đã tạm khóa để bảo vệ an toàn dữ liệu.
           </p>
         </div>
 
