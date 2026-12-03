@@ -686,8 +686,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   ) => {
     if (typeof window === 'undefined' || isPopStateRef.current) return;
 
+    const defaultHomeTitle = featureFlags.canUseCart
+      ? 'Bummi - Món Ngon Giới Trẻ, Mỳ Cay & Lẩu Mini Ship Nóng'
+      : 'Bummi - Lẩu, Mỳ Cay & Ăn Vặt Giới Trẻ Hà Nội';
     let targetPath = '/';
-    let docTitle = 'Bummi - Món Ngon Giới Trẻ, Mỳ Cay & Lẩu Mini Ship Nóng';
+    let docTitle = defaultHomeTitle;
 
     if (cart) {
       targetPath = '/gio-hang';
@@ -704,16 +707,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             docTitle = `${cObj?.name || 'Món Ngon'} | Bummi`;
           } else {
             targetPath = '/thuc-don';
-            docTitle = 'Thực Đơn Món Ngon Nóng Hổi | Bummi';
+            docTitle = featureFlags.canUseCart ? 'Thực Đơn Món Ngon Nóng Hổi | Bummi' : 'Thực Đơn Món Ngon | Bummi';
           }
           break;
         case 'about':
           targetPath = '/gioi-thieu';
-          docTitle = 'Giới Thiệu Quán Ăn | Bummi';
+          docTitle = 'Giới Thiệu Bummi | Bummi';
           break;
         case 'contact':
           targetPath = '/lien-he';
-          docTitle = 'Liên Hệ & Ghé Tiệm | Bummi';
+          docTitle = 'Liên Hệ | Bummi';
           break;
         case 'care':
           targetPath = '/cam-nang';
@@ -721,7 +724,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           break;
         case 'customer':
           targetPath = '/hoi-vien';
-          docTitle = 'Cổng Hội Viên & Tra Cứu Đơn Món | Bummi';
+          docTitle = featureFlags.canUseCart ? 'Cổng Hội Viên & Tra Cứu Đơn Món | Bummi' : 'Tài Khoản Thành Viên | Bummi';
           break;
         case 'admin':
           targetPath = adminTab && adminTab !== 'dashboard' ? `/admin/${adminTab}` : '/admin';
@@ -729,12 +732,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           break;
         case 'owner':
           targetPath = adminTab && adminTab !== 'dashboard' ? `/owner/${adminTab}` : '/owner';
-          docTitle = 'Bảng Chủ Tiệm Florist | Bummi';
+          docTitle = 'Bảng Chủ Quán Bummi | Bummi';
           break;
         case 'store':
         default:
           targetPath = '/';
-          docTitle = 'Bummi - Món Ngon Giới Trẻ, Mỳ Cay & Lẩu Mini Ship Nóng';
+          docTitle = defaultHomeTitle;
           break;
       }
     }

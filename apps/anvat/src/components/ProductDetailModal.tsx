@@ -164,15 +164,19 @@ export const ProductDetailModal: React.FC = () => {
             <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 space-y-2 text-xs text-slate-600">
               <div className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-orange-600 shrink-0" />
-                <span>Giao hỏa tốc 20 - 35 phút nội thành Hà Nội</span>
+                <span>
+                  {featureFlags.canUseCart
+                    ? 'Giao hỏa tốc 20 - 35 phút nội thành Hà Nội'
+                    : 'Chế biến chuẩn vị hằng ngày tại Bummi Hà Nội'}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <Camera className="w-4 h-4 text-orange-600 shrink-0" />
-                <span>Đóng hộp giữ nhiệt cẩn thận, tách nước dùng riêng</span>
+                <span>Đóng gói sạch sẽ, tách nước dùng và topping riêng biệt</span>
               </div>
               <div className="flex items-center gap-2">
                 <HeartHandshake className="w-4 h-4 text-orange-600 shrink-0" />
-                <span>Tặng kèm sốt bơ tỏi, kim chi giòn ngọt &amp; thìa đũa</span>
+                <span>Kèm sốt bơ tỏi, kim chi giòn ngọt chuẩn công thức</span>
               </div>
             </div>
           </div>
@@ -206,7 +210,7 @@ export const ProductDetailModal: React.FC = () => {
               </div>
 
               {/* Thông tin quy cách chuẩn bị & thời gian hoàn thiện */}
-              {selectedProduct.fulfillmentType !== 'NONE' && (
+              {featureFlags.canUseCart && selectedProduct.fulfillmentType !== 'NONE' && (
                 <div className="mb-3.5">
                   {selectedProduct.fulfillmentType === 'SAN_GIAO' ? (
                     <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 text-amber-950 text-xs">

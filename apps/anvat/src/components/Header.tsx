@@ -454,7 +454,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="flex items-center justify-center cursor-pointer select-none group transition-transform hover:scale-105 active:scale-95 p-1"
-                title={`${settings.name || 'Bummi'} - Món ngon giới trẻ, mỳ cay & lẩu mini ship nóng`}
+                title={
+                  featureFlags.canUseCart
+                    ? `${settings.name || 'Bummi'} - Món ngon giới trẻ, mỳ cay & lẩu mini ship nóng`
+                    : `${settings.name || 'Bummi'} - Lẩu, Mỳ Cay & Ăn Vặt Giới Trẻ Hà Nội`
+                }
               >
                 <img
                   src={settings.logoHorizontalUrl || '/bummi/bummi-logo.svg'}

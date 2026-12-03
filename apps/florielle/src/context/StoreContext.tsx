@@ -713,7 +713,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           break;
         case 'contact':
           targetPath = '/lien-he';
-          docTitle = 'Liên Hệ & Ghé Tiệm | V&V Florielle';
+          docTitle = featureFlags.canUseCart ? 'Liên Hệ & Ghé Tiệm | V&V Florielle' : 'Liên Hệ | V&V Florielle';
           break;
         case 'care':
           targetPath = '/cam-nang';
@@ -721,7 +721,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           break;
         case 'customer':
           targetPath = '/hoi-vien';
-          docTitle = 'Cổng Hội Viên & Tra Cứu Đơn Hoa | V&V Florielle';
+          docTitle = featureFlags.canUseCart ? 'Cổng Hội Viên & Tra Cứu Đơn Hoa | V&V Florielle' : 'Tài Khoản Thành Viên | V&V Florielle';
           break;
         case 'admin':
           targetPath = adminTab && adminTab !== 'dashboard' ? `/admin/${adminTab}` : '/admin';

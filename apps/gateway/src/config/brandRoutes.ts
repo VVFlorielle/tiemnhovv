@@ -53,7 +53,7 @@ export function getStoreGatewayConfigs(): StoreGatewayConfig[] {
       targetUrl: floralUrl,
       accent: 'emerald',
       hours: '07:00 – 22:30',
-      deliverySpeed: 'Giao từ 15p',
+      deliverySpeed: 'Hoa Thiết Kế',
       highlights: ['Khai Trương', 'Hoa Sinh Nhật', 'Lan Hồ Điệp'],
       previewProducts: [
         {
@@ -86,7 +86,7 @@ export function getStoreGatewayConfigs(): StoreGatewayConfig[] {
       targetUrl: snackUrl,
       accent: 'orange',
       hours: '09:00 – 23:00',
-      deliverySpeed: 'Ship 20–35p',
+      deliverySpeed: 'Ẩm Thực Trẻ',
       highlights: ['Mỳ Cay 7 Cấp', 'Lẩu Mini', 'Trà Hoa Quả'],
       previewProducts: [
         {
@@ -104,7 +104,7 @@ export function getStoreGatewayConfigs(): StoreGatewayConfig[] {
         {
           name: 'Lẩu Mini Bò Mỹ',
           price: '139.000₫',
-          tag: 'Ship Nóng',
+          tag: 'Nổi Bật',
           imageUrl: 'https://images.unsplash.com/photo-1547928576-a4a33237cbc3?w=600&auto=format&fit=crop&q=80',
         },
       ],

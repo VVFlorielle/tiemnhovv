@@ -188,7 +188,12 @@ export const AuthModal: React.FC = () => {
       return;
     }
     if (!agreedToPolicy) {
-      showToast('Vui lòng tích chọn đồng ý với chính sách bảo mật và chính sách mua hàng!', 'error');
+      showToast(
+        featureFlags.canUseCart
+          ? 'Vui lòng tích chọn đồng ý với chính sách bảo mật và chính sách mua hàng!'
+          : 'Vui lòng tích chọn đồng ý với chính sách bảo mật thông tin khách hàng!',
+        'error'
+      );
       return;
     }
 
@@ -621,7 +626,7 @@ export const AuthModal: React.FC = () => {
                       }}
                       className="text-emerald-700 hover:text-emerald-900 font-bold underline underline-offset-2 inline-block cursor-pointer"
                     >
-                      chính sách bảo mật và chính sách mua hàng
+                      {featureFlags.canUseCart ? 'chính sách bảo mật và chính sách mua hàng' : 'chính sách bảo mật thông tin khách hàng'}
                     </button>
                     {' '}(<button
                       type="button"

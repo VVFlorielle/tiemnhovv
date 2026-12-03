@@ -40,10 +40,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
-                  Ship Nóng Hỏa Tốc
+                  {featureFlags.canUseCart ? 'Ship Nóng Hỏa Tốc' : 'Khu Vực Hà Nội'}
                 </h4>
                 <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
-                  20 - 35P nội thành Hà Nội.
+                  {featureFlags.canUseCart ? '20 - 35P nội thành Hà Nội.' : 'Quận Cầu Giấy, TP. Hà Nội.'}
                 </p>
               </div>
             </div>
@@ -151,10 +151,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 <div
                   onClick={() => setCurrentView('contact')}
                   className="flex items-center gap-1 cursor-pointer hover:text-orange-700 transition-colors truncate"
-                  title={settings.address}
+                  title={featureFlags.canUseCart ? settings.address : 'Quận Cầu Giấy, TP. Hà Nội'}
                 >
                   <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-orange-600 shrink-0" />
-                  <span className="truncate">{settings.address || '105 Doãn Kế Thiện, CG'}</span>
+                  <span className="truncate">
+                    {featureFlags.canUseCart ? (settings.address || 'Quận Cầu Giấy, TP. Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
+                  </span>
                 </div>
                 <div className="flex items-center gap-1 truncate">
                   <PhoneCall className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-orange-600 shrink-0" />
@@ -286,7 +288,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 <div className="font-bold text-[10px] min-[375px]:text-[11.5px] sm:text-sm text-slate-900 flex items-center justify-between gap-1">
                   <span className="flex items-center gap-1 truncate">
                     <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-orange-600 shrink-0" />
-                    <span className="truncate">Tư Vấn &amp; Quán Bummi</span>
+                    <span className="truncate">Thông Tin &amp; Tư Vấn</span>
                   </span>
                   <span className="text-[7.5px] min-[375px]:text-[8.5px] sm:text-[10px] bg-orange-100 text-orange-800 font-bold px-1 sm:px-1.5 py-0.5 rounded-full shrink-0">
                     Giới thiệu

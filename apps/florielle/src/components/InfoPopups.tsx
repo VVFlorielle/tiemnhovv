@@ -78,10 +78,10 @@ export const InfoPopups: React.FC<InfoPopupsProps> = ({ activePopup, onClose }) 
 
         {/* Modal Inner Contents (no-scrollbar, safe max-height above bottom dock) */}
         <div className="p-4 sm:p-6 overflow-y-auto flex-1 no-scrollbar">
-          {activePopup === 'custom-design' && <CustomDesignModal onClose={onClose} />}
+          {activePopup === 'custom-design' && featureFlags.canUseCart && <CustomDesignModal onClose={onClose} />}
           {activePopup === 'policy' && <StorePolicyModal onClose={onClose} />}
           {activePopup === 'care' && <FlowerCareModal onClose={onClose} />}
-          {activePopup === 'shipping' && <ShippingPolicyModal onClose={onClose} />}
+          {activePopup === 'shipping' && featureFlags.canUseCart && <ShippingPolicyModal onClose={onClose} />}
           {activePopup === 'wedding-event' && <WeddingEventModal onClose={onClose} />}
           {activePopup === 'guarantee' && <GuaranteeModalContent onClose={onClose} />}
           {activePopup === 'locations' && <LocationsModalContent onClose={onClose} />}

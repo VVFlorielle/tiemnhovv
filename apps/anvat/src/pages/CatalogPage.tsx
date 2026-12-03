@@ -87,19 +87,25 @@ export const CatalogPage: React.FC = () => {
               <span className="text-orange-900 font-bold">{currentCat.name}</span>
             </>
           ) : (
-            <span className="text-orange-900 font-bold">Toàn Bộ Món Ăn Quán VV</span>
+            <span className="text-orange-900 font-bold">Toàn Bộ Thực Đơn Bummi</span>
           )}
         </div>
 
         {/* 2. Tiêu đề và mô tả danh mục linh hoạt */}
         <div className="relative z-10 space-y-3 max-w-4xl mx-auto text-center flex flex-col items-center">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight text-center leading-snug sm:leading-tight max-w-2xl mx-auto">
-            {currentCat && selectedCategory !== 'all' ? currentCat.name : 'Thực Đơn Món Ngon Giới Trẻ • Ship Nóng Hổi'}
+            {currentCat && selectedCategory !== 'all'
+              ? currentCat.name
+              : featureFlags.canUseCart
+              ? 'Thực Đơn Món Ngon Giới Trẻ • Ship Nóng Hổi'
+              : 'Thực Đơn Món Ngon Giới Trẻ • Bummi'}
           </h1>
           <p className="text-xs sm:text-base text-slate-600 leading-relaxed max-w-2xl text-center mx-auto">
             {currentCat && selectedCategory !== 'all'
               ? `${currentCat.description}. ${currentCat.tagline || ''}`
-              : 'Tuyển chọn mỳ cay 7 cấp độ, mỳ trộn phô mai béo ngậy, lẩu mini mang về sôi sục và đồ ăn vặt chiên giòn rụm. Chế biến nóng hổi ngay khi nhận đơn!'}
+              : featureFlags.canUseCart
+              ? 'Tuyển chọn mỳ cay 7 cấp độ, mỳ trộn phô mai béo ngậy, lẩu mini mang về sôi sục và đồ ăn vặt chiên giòn rụm. Chế biến nóng hổi ngay khi nhận đơn!'
+              : 'Tuyển chọn mỳ cay 7 cấp độ, mỳ trộn phô mai béo ngậy, lẩu mini Tomyum & Kim chi và đồ ăn vặt giòn ngon chuẩn vị Bummi.'}
           </p>
 
           <div className="pt-1 flex flex-wrap items-center justify-center gap-3">

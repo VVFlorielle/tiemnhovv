@@ -257,15 +257,21 @@ export const CustomerReviewsSection: React.FC = () => {
                 <Camera className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
               <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">Chụp Ảnh Mẫu</div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">Duyệt trước khi ship</div>
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">
+                {featureFlags.canUseCart ? 'Duyệt trước khi ship' : 'Ảnh thật tại tiệm'}
+              </div>
             </div>
 
             <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col items-center text-center">
               <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-1.5 shadow-2xs">
                 <Truck className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
-              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">Giao Siêu Tốc</div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">15-60p Hà Nội</div>
+              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">
+                {featureFlags.canUseCart ? 'Giao Siêu Tốc' : 'Tư Vấn Tận Tâm'}
+              </div>
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">
+                {featureFlags.canUseCart ? '15-60p Hà Nội' : 'Khu vực Hà Nội'}
+              </div>
             </div>
           </div>
 

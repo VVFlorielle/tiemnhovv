@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Megaphone, Plus, Edit3, Trash2, ArrowLeft } from 'lucide-react';
+import { Megaphone, Plus, Edit3, Trash2, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { MarqueeItem } from '../../../types';
 import { ActionConfirmModal } from '../ManagementModals';
 
@@ -83,13 +83,14 @@ export const MarqueeSubpage: React.FC<MarqueeSubpageProps> = ({
                     });
                     showToast(target ? 'Đã hiện toàn bộ dòng tin chạy!' : 'Đã ẩn toàn bộ thanh thông báo chạy!', 'info');
                   }}
-                  className={`px-3 py-1 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                     hasAnyEnabled
                       ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
                       : 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
                   }`}
                 >
-                  {hasAnyEnabled ? 'Ẩn tất cả' : 'Hiện tất cả'}
+                  {hasAnyEnabled ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  <span>{hasAnyEnabled ? 'Ẩn tất cả' : 'Hiện tất cả'}</span>
                 </button>
               );
             })()}
@@ -256,18 +257,20 @@ export const MarqueeSubpage: React.FC<MarqueeSubpageProps> = ({
 
                     {/* Action buttons */}
                     <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                      {/* Toggle Switch */}
+                      {/* Eye Toggle Button */}
                       <button
                         type="button"
                         onClick={() => toggleMarqueeItem(item.id)}
-                        className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all border cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all border cursor-pointer ${
                           item.isEnabled
                             ? 'bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200'
                             : 'bg-slate-200 text-slate-600 border-slate-300 hover:bg-slate-300'
                         }`}
-                        title="Bật hoặc tắt hiển thị dòng tin này"
+                        title={item.isEnabled ? 'Bấm để ẩn dòng thông báo này khỏi web' : 'Bấm để hiện lại dòng thông báo này'}
+                        aria-label={item.isEnabled ? 'Ẩn thông báo này' : 'Hiện thông báo này'}
                       >
-                        {item.isEnabled ? 'Đang chạy' : 'Đã ẩn'}
+                        {item.isEnabled ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                        <span>{item.isEnabled ? 'Đang chạy' : 'Đã ẩn'}</span>
                       </button>
 
                       {/* Edit Button */}

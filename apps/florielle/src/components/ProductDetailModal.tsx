@@ -161,7 +161,7 @@ export const ProductDetailModal: React.FC = () => {
               )}
 
               {/* Khung hoa đào trạng thái vận hành bên phải */}
-              {selectedProduct.fulfillmentType !== 'NONE' && (
+              {featureFlags.canUseCart && selectedProduct.fulfillmentType !== 'NONE' && (
                 <div className="absolute top-3 right-3 z-10 pointer-events-none">
                   {selectedProduct.fulfillmentType === 'SAN_GIAO' ? (
                     <PeachBlossomTag tag="Sẵn Giao" theme="emerald" size="sm" iconPosition="right" />
@@ -175,15 +175,23 @@ export const ProductDetailModal: React.FC = () => {
             <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 space-y-2 text-xs text-slate-600">
               <div className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Giao hỏa tốc chỉ từ 15 phút nội thành &amp; 60 phút ngoại thành Hà Nội</span>
+                <span>
+                  {featureFlags.canUseCart
+                    ? 'Giao hỏa tốc chỉ từ 15 phút nội thành & 60 phút ngoại thành Hà Nội'
+                    : 'Thiết kế tinh tế, cập nhật mẫu mới hằng ngày tại Hà Nội'}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <Camera className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Chụp hình mẫu hoa thật gửi Zalo trước khi giao</span>
+                <span>
+                  {featureFlags.canUseCart
+                    ? 'Chụp hình mẫu hoa thật gửi Zalo trước khi giao'
+                    : 'Hình ảnh thực tế chụp từ mẫu hoàn thiện tại V&V Florielle'}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <HeartHandshake className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Tặng kèm thiệp viết tay & banner in theo yêu cầu</span>
+                <span>Tặng kèm thiệp viết tay &amp; ruy băng lụa cao cấp</span>
               </div>
             </div>
           </div>
@@ -217,7 +225,7 @@ export const ProductDetailModal: React.FC = () => {
               </div>
 
               {/* Thông tin quy cách chuẩn bị & thời gian hoàn thiện */}
-              {selectedProduct.fulfillmentType !== 'NONE' && (
+              {featureFlags.canUseCart && selectedProduct.fulfillmentType !== 'NONE' && (
                 <div className="mb-3.5">
                   {selectedProduct.fulfillmentType === 'SAN_GIAO' ? (
                     <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200/90 text-emerald-900 text-xs">

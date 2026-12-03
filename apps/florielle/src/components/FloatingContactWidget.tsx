@@ -15,7 +15,7 @@ import {
 import { getStoreStatus } from '../utils/storeStatus';
 
 export const FloatingContactWidget: React.FC = () => {
-  const { settings, contactChannels, showToast } = useStore();
+  const { settings, contactChannels, showToast, featureFlags } = useStore();
   const [storeStatus, setStoreStatus] = useState(() => getStoreStatus(settings));
 
   // Sync real-time store open/closed status every 30s
@@ -240,7 +240,7 @@ export const FloatingContactWidget: React.FC = () => {
                   </h3>
                   <p className="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Trực Hotline & Zalo 24/7 • Giao nhanh 15P
+                    {featureFlags.canUseCart ? 'Trực Hotline & Zalo 24/7 • Giao nhanh 15P' : 'Trực Hotline & Zalo Tư Vấn'}
                   </p>
                 </div>
               </div>
@@ -264,7 +264,9 @@ export const FloatingContactWidget: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[12px] font-bold text-slate-900">Hotline Đặt Hoa</span>
+                      <span className="text-[12px] font-bold text-slate-900">
+                        {featureFlags.canUseCart ? 'Hotline Đặt Hoa' : 'Hotline Tư Vấn'}
+                      </span>
                       <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded-full bg-rose-200 text-rose-800">
                         24/7
                       </span>
@@ -306,7 +308,7 @@ export const FloatingContactWidget: React.FC = () => {
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-600 truncate">
-                      Gửi ảnh hoa thật chụp trước khi giao
+                      {featureFlags.canUseCart ? 'Gửi ảnh hoa thật chụp trước khi giao' : 'Tư vấn chọn mẫu & tone màu hoa'}
                     </p>
                   </div>
                 </div>
@@ -374,10 +376,12 @@ export const FloatingContactWidget: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[12px] font-bold text-slate-900">Ghé Thăm Showroom</span>
+                      <span className="text-[12px] font-bold text-slate-900">
+                        {featureFlags.canUseCart ? 'Ghé Thăm Showroom' : 'Khu Vực Hà Nội'}
+                      </span>
                     </div>
                     <p className="text-[11px] text-slate-700 font-semibold truncate">
-                      {settings.address || '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội'}
+                      {featureFlags.canUseCart ? (settings.address || 'Quận Cầu Giấy, TP. Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
                     </p>
                     <p className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5">
                       <Clock className="w-3 h-3 text-emerald-600" />

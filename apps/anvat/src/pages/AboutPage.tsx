@@ -15,7 +15,10 @@ import {
 } from 'lucide-react';
 
 export const AboutPage: React.FC = () => {
-  const { settings, setCurrentView } = useStore();
+  const { settings, setCurrentView, featureFlags } = useStore();
+  const displayAddress = featureFlags.canUseCart
+    ? settings.address || 'Quận Cầu Giấy, TP. Hà Nội'
+    : 'Quận Cầu Giấy, TP. Hà Nội';
 
   return (
     <div className="container pt-2 sm:pt-3 pb-3 space-y-6 sm:space-y-8 animate-in fade-in duration-300">
@@ -51,21 +54,21 @@ export const AboutPage: React.FC = () => {
           </h1>
 
           <p className="text-xs sm:text-base text-slate-600 leading-relaxed text-center max-w-2xl mx-auto">
-            Tọa lạc tại <strong className="text-slate-900">{settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}</strong>, {settings.name} là điểm hẹn ẩm thực quen thuộc của học sinh, sinh viên và giới trẻ. Chúng mình mang đến những món ăn đường phố thịnh hành nhất: mỳ cay 7 cấp độ, mỳ trộn phô mai béo ngậy, lẩu mini mang về nóng hổi và đồ chiên giòn rụm!
+            Tại khu vực <strong className="text-slate-900">{displayAddress}</strong>, {settings.name} mang đến bộ sưu tập các món ăn đường phố được yêu thích nhất: mỳ cay 7 cấp độ, mỳ trộn phô mai béo ngậy, lẩu mini nóng hổi và đồ chiên giòn rụm!
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => setCurrentView('catalog')}
-              className="px-6 py-3 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs shadow-lg shadow-orange-600/25 transition-all"
+              className="px-6 py-3 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs shadow-lg shadow-orange-600/25 transition-all cursor-pointer"
             >
               Xem Toàn Bộ Thực Đơn →
             </button>
             <button
               onClick={() => setCurrentView('contact')}
-              className="px-6 py-3 rounded-2xl bg-white hover:bg-orange-50 text-orange-900 font-extrabold text-xs border border-orange-300 shadow-sm transition-all"
+              className="px-6 py-3 rounded-2xl bg-white hover:bg-orange-50 text-orange-900 font-extrabold text-xs border border-orange-300 shadow-sm transition-all cursor-pointer"
             >
-              Liên Hệ & Chỉ Đường
+              {featureFlags.canUseCart ? 'Liên Hệ & Chỉ Đường' : 'Liên Hệ Bummi'}
             </button>
           </div>
         </div>
@@ -82,7 +85,7 @@ export const AboutPage: React.FC = () => {
             Khởi nguồn từ niềm đam mê các món ăn đường phố đậm đà và không khí vui tươi rôm rả của tuổi trẻ, Bummi được tạo ra để biến mỗi buổi tụ tập bạn bè, mỗi bữa xế chiều hay đêm muộn xem phim trở nên trọn vẹn và đã miệng hơn bao giờ hết.
           </p>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Từng tô mỳ cay xì xụp sôi sục, từng đĩa mỳ trộn thơm lừng sốt trứng muối phô mai, hay set lẩu mini đầy ắp topping bò Mỹ, viên thả lẩu và nấm kim châm — tất cả đều được bếp chế biến nóng hổi 100% ngay khi nhận đơn!
+            Từng tô mỳ cay xì xụp sôi sục, từng đĩa mỳ trộn thơm lừng sốt trứng muối phô mai, hay set lẩu mini đầy ắp topping bò Mỹ, viên thả lẩu và nấm kim châm — tất cả đều được chế biến tỉ mỉ theo công thức đặc trưng của Bummi!
           </p>
         </div>
 
@@ -90,7 +93,7 @@ export const AboutPage: React.FC = () => {
           <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shadow-md">
             <Heart className="w-6 h-6" />
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Sứ Mệnh Ẩm Thực & Cam Kết</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Sứ Mệnh Ẩm Thực &amp; Cam Kết</h2>
           <div className="space-y-3 pt-1">
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
@@ -102,15 +105,21 @@ export const AboutPage: React.FC = () => {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-bold text-xs text-slate-800">Nấu Nóng Khi Khách Đặt</h4>
-                <p className="text-[11px] text-slate-500">Không nấu trước, bếp chỉ bật lửa khi nhận đơn để đảm bảo mỳ dai ngon, đồ chiên giòn rụm và lẩu sôi sục.</p>
+                <h4 className="font-bold text-xs text-slate-800">
+                  {featureFlags.canUseCart ? 'Nấu Nóng Khi Khách Đặt' : 'Chế Biến Chuẩn Vị'}
+                </h4>
+                <p className="text-[11px] text-slate-500">
+                  {featureFlags.canUseCart
+                    ? 'Không nấu trước, bếp chỉ bật lửa khi nhận đơn để đảm bảo mỳ dai ngon, đồ chiên giòn rụm và lẩu sôi sục.'
+                    : 'Đảm bảo sợi mỳ dai ngon, đồ chiên giòn rụm và nước dùng lẩu Tomyum & Kim chi đậm đà.'}
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-bold text-xs text-slate-800">Đóng Gói Giữ Nhiệt Chuyên Dụng</h4>
-                <p className="text-[11px] text-slate-500">Hộp giấy tráng bạc giữ nhiệt, nước dùng lẩu đóng túi riêng biệt, kèm đầy đủ muỗng đũa và sốt chấm đặc biệt của quán.</p>
+                <h4 className="font-bold text-xs text-slate-800">Đóng Gói Sạch Sẽ &amp; Tiện Lợi</h4>
+                <p className="text-[11px] text-slate-500">Hộp giấy giữ nhiệt sạch sẽ, nước dùng lẩu tách riêng biệt, kèm đầy đủ sốt chấm đặc biệt của Bummi.</p>
               </div>
             </div>
           </div>
@@ -120,7 +129,7 @@ export const AboutPage: React.FC = () => {
       {/* 3. 4 CAM KẾT VÀNG TẠI BUMMI */}
       <div>
         <div className="text-center max-w-xl mx-auto mb-6 space-y-1">
-          <span className="text-xs font-bold text-orange-700 uppercase tracking-widest">Tiêu Chuẩn Vàng Bếp VV</span>
+          <span className="text-xs font-bold text-orange-700 uppercase tracking-widest">Tiêu Chuẩn Chất Lượng Bummi</span>
           <h3 className="text-xl sm:text-3xl font-black text-slate-900">4 Cam Kết Vàng Với Bạn Trẻ</h3>
         </div>
 
@@ -139,9 +148,13 @@ export const AboutPage: React.FC = () => {
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-amber-100 text-amber-800 mx-auto flex items-center justify-center shadow-xs">
               <Truck className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <h4 className="font-bold text-xs sm:text-sm text-slate-900">Giao Nhanh 20-35 Phút</h4>
+            <h4 className="font-bold text-xs sm:text-sm text-slate-900">
+              {featureFlags.canUseCart ? 'Giao Nhanh 20-35 Phút' : 'Thực Đơn Đa Dạng'}
+            </h4>
             <p className="text-[10px] sm:text-[11px] text-slate-500 leading-relaxed">
-              Ship nóng hổi tận tay, đồ ăn đến nơi vẫn bốc khói nghi ngút và giòn tan.
+              {featureFlags.canUseCart
+                ? 'Ship nóng hổi tận tay, đồ ăn đến nơi vẫn bốc khói nghi ngút và giòn tan.'
+                : 'Đầy đủ Lẩu mini, Mỳ cay 7 cấp độ, Mỳ trộn phô mai và đồ ăn vặt hot trend.'}
             </p>
           </div>
 
@@ -159,26 +172,38 @@ export const AboutPage: React.FC = () => {
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-100 text-emerald-800 mx-auto flex items-center justify-center shadow-xs">
               <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <h4 className="font-bold text-xs sm:text-sm text-slate-900">Đổi Món / Hoàn Tiền</h4>
+            <h4 className="font-bold text-xs sm:text-sm text-slate-900">
+              {featureFlags.canUseCart ? 'Đổi Món / Hoàn Tiền' : 'An Toàn Vệ Sinh'}
+            </h4>
             <p className="text-[10px] sm:text-[11px] text-slate-500 leading-relaxed">
-              Nếu món giao thiếu topping, nguội lạnh hoặc nhầm cấp độ cay, quán đổi mới hoặc hoàn tiền ngay.
+              {featureFlags.canUseCart
+                ? 'Nếu món giao thiếu topping, nguội lạnh hoặc nhầm cấp độ cay, quán đổi mới hoặc hoàn tiền ngay.'
+                : 'Nguyên liệu tuyển chọn tươi sạch mỗi ngày, quy trình chế biến sạch sẽ an toàn.'}
             </p>
           </div>
         </div>
       </div>
 
-      {/* 4. ĐỊA CHỈ QUÁN */}
+      {/* 4. KHU VỰC & LIÊN HỆ BUMMI */}
       <div className="rounded-[32px] p-6 sm:p-8 bg-gradient-to-br from-orange-50/90 via-white/95 to-amber-50/90 border border-orange-200/90 shadow-xl backdrop-blur-xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-6">
         <div className="space-y-2 max-w-lg text-center lg:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100/90 text-orange-900 text-xs font-bold border border-orange-300/80 shadow-2xs">
             <MapPin className="w-3.5 h-3.5 text-orange-700" />
-            <span>Ghé Thăm Bummi</span>
+            <span>{featureFlags.canUseCart ? 'Ghé Thăm Bummi' : 'Thông Tin & Khu Vực Hà Nội'}</span>
           </div>
           <h3 className="text-xl sm:text-3xl font-black tracking-tight text-slate-900">
-            {settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}
+            {displayAddress}
           </h3>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Quán mở cửa phục vụ từ <strong className="text-orange-900">09:30 đến 23:30</strong> hàng ngày (kể cả cuối tuần & ngày lễ). Có chỗ ngồi điều hòa mát lạnh và bãi gửi xe máy miễn phí!
+            {featureFlags.canUseCart ? (
+              <>
+                Quán mở cửa phục vụ từ <strong className="text-orange-900">09:30 đến 23:30</strong> hàng ngày (kể cả cuối tuần &amp; ngày lễ). Có chỗ ngồi điều hòa mát lạnh và bãi gửi xe máy miễn phí!
+              </>
+            ) : (
+              <>
+                Thời gian hỗ trợ từ <strong className="text-orange-900">09:00 đến 23:00</strong> hằng ngày tại khu vực Hà Nội. Bạn có thể lưu món yêu thích vào Bộ sưu tập hoặc liên hệ qua Hotline/Zalo!
+              </>
+            )}
           </p>
         </div>
 
@@ -194,7 +219,7 @@ export const AboutPage: React.FC = () => {
             onClick={() => setCurrentView('contact')}
             className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-white/90 hover:bg-white text-slate-900 hover:text-orange-800 font-bold text-xs border border-orange-200 shadow-xs hover:shadow-md transition-all cursor-pointer"
           >
-            Xem Bản Đồ Chỉ Đường →
+            {featureFlags.canUseCart ? 'Xem Bản Đồ Chỉ Đường →' : 'Trang Liên Hệ →'}
           </button>
         </div>
       </div>

@@ -252,8 +252,12 @@ export const CustomerReviewsSection: React.FC = () => {
               <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-1.5 shadow-2xs">
                 <Truck className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
-              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">Giao Siêu Tốc</div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">15-35p tận nơi</div>
+              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">
+                {featureFlags.canUseCart ? 'Giao Siêu Tốc' : 'Chuẩn Vị Bummi'}
+              </div>
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">
+                {featureFlags.canUseCart ? '15-35p tận nơi' : 'Khu vực Hà Nội'}
+              </div>
             </div>
           </div>
 

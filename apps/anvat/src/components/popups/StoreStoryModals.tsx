@@ -75,18 +75,20 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
       </div>
       <div className="text-center">
         <h3 className="font-bold text-base text-slate-900 tracking-tight">
-          {featureFlags.canUseCart ? 'Cơ Sở Quán & Hotline Đặt Món' : 'Cơ Sở Quán Bummi & Hotline Tư Vấn'}
+          {featureFlags.canUseCart ? 'Cơ Sở Quán & Hotline Đặt Món' : 'Khu Vực & Hotline Tư Vấn Bummi'}
         </h3>
-        <p className="text-xs text-slate-500 mt-1">Bummi hân hạnh được phục vụ giới trẻ Hà Nội</p>
+        <p className="text-xs text-slate-500 mt-1">Bummi hân hạnh được hỗ trợ bạn tại Hà Nội</p>
       </div>
       <div className="space-y-3 text-xs text-slate-700 bg-slate-50/90 p-4 rounded-2xl border border-slate-200/60">
         <div className="space-y-1 pb-2 border-b border-slate-200">
           <div className="font-bold text-slate-900 flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-orange-500" />
-            Cơ Sở Cầu Giấy (Điểm hẹn giới trẻ)
+            {featureFlags.canUseCart ? 'Cơ Sở Cầu Giấy (Điểm hẹn giới trẻ)' : 'Khu vực Cầu Giấy, Hà Nội'}
           </div>
-          <p className="text-slate-600 text-xs font-medium">{settings.address}</p>
-          <p className="text-slate-500 text-[11px]">Giờ phục vụ: {settings.openingHours || '09:00 - 23:00'}</p>
+          <p className="text-slate-600 text-xs font-medium">
+            {featureFlags.canUseCart ? settings.address : 'Quận Cầu Giấy, TP. Hà Nội'}
+          </p>
+          <p className="text-slate-500 text-[11px]">Giờ hỗ trợ: {settings.openingHours || '09:00 - 23:00'}</p>
           {featureFlags.canUseCart && (
           <p className="text-slate-500 text-[11px]">
             Giao hỏa tốc 20 - 35 phút tận cửa phòng trọ, ký túc xá, nhà riêng &amp; văn phòng
@@ -115,19 +117,19 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
 
 // 3. Services Modal Content
 export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
-  const { settings, setCurrentView } = useStore();
+  const { settings, setCurrentView, featureFlags } = useStore();
 
   return (
     <div className="space-y-5">
       <div className="text-center space-y-1">
         <span className="text-[10px] font-black uppercase tracking-widest text-orange-700 bg-orange-100 px-3 py-0.5 rounded-full">
-          Bummi Cầu Giấy
+          Bummi Hà Nội
         </span>
         <h3 className="font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight">
-          Dịch Vụ Ăn Vặt &amp; Món Hot Trend Chuyên Nghiệp
+          Món Ngon Giới Trẻ &amp; Ẩm Thực Bummi
         </h3>
         <p className="text-xs text-slate-500 max-w-lg mx-auto">
-          {settings.address} • Đáp ứng trọn vẹn mọi buổi tụ tập bạn bè &amp; ăn vặt đêm muộn
+          {featureFlags.canUseCart ? settings.address : 'Quận Cầu Giấy, TP. Hà Nội'} • Đáp ứng trọn vẹn mọi buổi tụ tập bạn bè
         </p>
       </div>
 
@@ -138,9 +140,11 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
             <div className="w-10 h-10 rounded-xl bg-orange-100 text-orange-800 flex items-center justify-center">
               <Flame className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-sm text-slate-900">Món Ăn Hot Trend Nấu Mới</h4>
+            <h4 className="font-bold text-sm text-slate-900">Món Ăn Hot Trend Chuẩn Vị</h4>
             <p className="text-[11px] text-slate-500 leading-relaxed">
-              Mỳ cay 7 cấp độ, mỳ trộn bơ tỏi phô mai, lẩu mini bò Mỹ mang về nấu nóng 100% ngay khi nhận đơn.
+              {featureFlags.canUseCart
+                ? 'Mỳ cay 7 cấp độ, mỳ trộn bơ tỏi phô mai, lẩu mini bò Mỹ mang về nấu nóng 100% ngay khi nhận đơn.'
+                : 'Mỳ cay 7 cấp độ, mỳ trộn bơ tỏi phô mai, lẩu mini bò Mỹ thơm ngon chuẩn vị.'}
             </p>
           </div>
           <button
@@ -161,26 +165,34 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
             <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
               <UtensilsCrossed className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-sm text-slate-900">Đặt Combo Theo Yêu Cầu</h4>
+            <h4 className="font-bold text-sm text-slate-900">
+              {featureFlags.canUseCart ? 'Đặt Combo Theo Yêu Cầu' : 'Tư Vấn Thực Đơn & Khẩu Vị'}
+            </h4>
             <p className="text-[11px] text-slate-500 leading-relaxed">
-              Tùy chỉnh cấp độ cay, thêm bớt topping, dặn bếp ít đá nhiều sốt theo đúng khẩu vị riêng của bạn.
+              Tùy chỉnh cấp độ cay, chọn topping và khẩu phần phù hợp theo đúng sở thích riêng của bạn.
             </p>
           </div>
           <button
             type="button"
             onClick={() => {
               onClose();
+              if (!featureFlags.canUseCart) {
+                setCurrentView('contact');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+              }
               setTimeout(() => {
                 window.dispatchEvent(new CustomEvent('open-custom-design-modal'));
               }, 50);
             }}
             className="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition-colors text-center cursor-pointer"
           >
-            Gửi Yêu Cầu Cho Bếp →
+            {featureFlags.canUseCart ? 'Gửi Yêu Cầu Cho Bếp →' : 'Liên Hệ Bummi →'}
           </button>
         </div>
 
         {/* Card 3 */}
+        {featureFlags.canUseCart && (
         <div className="p-4 rounded-2xl bg-white/95 border border-sky-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
           <div className="space-y-1.5">
             <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center">
@@ -204,6 +216,7 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
             Bảng Giá Cước Ship →
           </button>
         </div>
+        )}
 
         {/* Card 4 */}
         <div className="p-4 rounded-2xl bg-white/95 border border-rose-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">

@@ -30,7 +30,8 @@ export const CustomerReviewModal: React.FC = () => {
     setReviewTargetProduct,
     customer,
     orders,
-    submitCustomerReview
+    submitCustomerReview,
+    featureFlags
   } = useStore();
 
   const [rating, setRating] = useState<number>(5);
@@ -251,7 +252,13 @@ export const CustomerReviewModal: React.FC = () => {
           {/* Product Selector */}
           <div className="space-y-1.5">
             <label className="block text-xs font-bold text-slate-700">
-              Món ăn bạn đã đặt <span className="text-slate-400 font-normal">(hoặc chọn từ đơn hàng)</span>
+              {featureFlags.canUseCart ? (
+                <>
+                  Món ăn bạn đã đặt <span className="text-slate-400 font-normal">(hoặc chọn từ đơn hàng)</span>
+                </>
+              ) : (
+                <>Món ăn bạn quan tâm / đã trải nghiệm</>
+              )}
             </label>
             {pastOrderedProducts.length > 0 ? (
               <div className="space-y-2">
@@ -307,7 +314,11 @@ export const CustomerReviewModal: React.FC = () => {
             <textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              placeholder="Chia sẻ trải nghiệm về hương vị món ăn, độ cay/nóng, tốc độ giao hàng, thái độ shipper hoặc sự phục vụ của quán..."
+              placeholder={
+                featureFlags.canUseCart
+                  ? 'Chia sẻ trải nghiệm về hương vị món ăn, độ cay/nóng, tốc độ giao hàng, thái độ shipper hoặc sự phục vụ của quán...'
+                  : 'Chia sẻ cảm nhận của bạn về hương vị món ăn, độ cay và sự hỗ trợ tư vấn của Bummi...'
+              }
               rows={4}
               maxLength={500}
               required

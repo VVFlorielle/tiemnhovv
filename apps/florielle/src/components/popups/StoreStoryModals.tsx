@@ -72,17 +72,21 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
         <MapPin className="w-6 h-6" />
       </div>
       <div className="text-center">
-        <h3 className="font-bold text-base text-slate-900 tracking-tight">Boutique Showroom &amp; Hotline</h3>
-        <p className="text-xs text-slate-500 mt-1">V&amp;V Florielle hân hạnh được phục vụ quý khách tại Hà Nội</p>
+        <h3 className="font-bold text-base text-slate-900 tracking-tight">
+          {featureFlags.canUseCart ? 'Boutique Showroom & Hotline' : 'Khu Vực & Hotline Tư Vấn'}
+        </h3>
+        <p className="text-xs text-slate-500 mt-1">V&amp;V Florielle hân hạnh được hỗ trợ quý khách tại Hà Nội</p>
       </div>
       <div className="space-y-3 text-xs text-slate-700 bg-slate-50/90 p-4 rounded-2xl border border-slate-200/60">
         <div className="space-y-1 pb-2 border-b border-slate-200">
           <div className="font-bold text-slate-900 flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            Showroom Cầu Giấy (Trụ sở chính)
+            {featureFlags.canUseCart ? 'Showroom Cầu Giấy (Trụ sở chính)' : 'Khu vực Cầu Giấy, Hà Nội'}
           </div>
-          <p className="text-slate-600 text-xs font-medium">{settings.address}</p>
-          <p className="text-slate-500 text-[11px]">Giờ phục vụ: {settings.openingHours}</p>
+          <p className="text-slate-600 text-xs font-medium">
+            {featureFlags.canUseCart ? settings.address : 'Quận Cầu Giấy, TP. Hà Nội'}
+          </p>
+          <p className="text-slate-500 text-[11px]">Giờ hỗ trợ: {settings.openingHours}</p>
           {featureFlags.canUseCart && (
           <p className="text-slate-500 text-[11px]">
             Giao hỏa tốc chỉ từ 15 phút nội thành &amp; 60 phút ngoại thành Hà Nội
@@ -109,7 +113,7 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
 
 // 3. Services Modal Content
 export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
-  const { settings, setCurrentView } = useStore();
+  const { settings, setCurrentView, featureFlags } = useStore();
 
   return (
     <div className="space-y-5">
@@ -121,7 +125,7 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
           Dịch Vụ Hoa Tươi Nghệ Thuật Chuyên Nghiệp
         </h3>
         <p className="text-xs text-slate-500 max-w-lg mx-auto">
-          {settings.address} • Đáp ứng trọn vẹn mọi nhu cầu quà tặng và sự kiện
+          {featureFlags.canUseCart ? settings.address : 'Quận Cầu Giấy, TP. Hà Nội'} • Đáp ứng trọn vẹn mọi nhu cầu quà tặng và sự kiện
         </p>
       </div>
 
@@ -164,17 +168,23 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
             type="button"
             onClick={() => {
               onClose();
+              if (!featureFlags.canUseCart) {
+                setCurrentView('contact');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+              }
               setTimeout(() => {
                 window.dispatchEvent(new CustomEvent('open-custom-design-modal'));
               }, 50);
             }}
             className="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold transition-colors text-center cursor-pointer"
           >
-            Gửi Yêu Cầu Thiết Kế →
+            {featureFlags.canUseCart ? 'Gửi Yêu Cầu Thiết Kế →' : 'Liên Hệ Tư Vấn →'}
           </button>
         </div>
 
         {/* Card 3 */}
+        {featureFlags.canUseCart && (
         <div className="p-4 rounded-2xl bg-white/95 border border-sky-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
           <div className="space-y-1.5">
             <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center">
@@ -198,6 +208,7 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
             Bảng Giá Cước Ship →
           </button>
         </div>
+        )}
 
         {/* Card 4 */}
         <div className="p-4 rounded-2xl bg-white/95 border border-amber-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
