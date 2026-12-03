@@ -225,19 +225,19 @@ export const OwnerPortal: React.FC = () => {
   const ownerActionGroups: ManagementActionGroup[] = [
     {
       groupId: 'compliance',
-      groupTitle: 'Chế Độ Web & Pháp Lý Bộ Công Thương',
+      groupTitle: 'Chế Độ Web & Thực Đơn',
       groupIcon: <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />,
       items: [
         {
           id: 'owner-compliance',
-          title: 'Quản lý Chế độ Web & Tuân thủ BCT',
+          title: 'Quản Lý Chế Độ Web',
           description: isCatalogue
-            ? 'Đang ở CHẾ ĐỘ TRƯNG BÀY AN TOÀN (ẩn Giỏ hàng, Sale, Voucher). Mở bằng PIN 2FA.'
-            : 'Đang ở CHẾ ĐỘ BÁN HÀNG ĐẦY ĐỦ (6 công tắc tùy chỉnh). Mở bằng PIN 2FA.',
+            ? 'Đang bật chế độ Trưng bày giới thiệu. Mở khóa bằng PIN 2FA để chuyển đổi tính năng.'
+            : 'Đang bật chế độ Bán hàng (6 công tắc tùy chỉnh). Mở khóa bằng PIN 2FA để điều chỉnh.',
           icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />,
           actionType: 'page',
           actionLabel: 'Mở (PIN 2FA)',
-          badge: isCatalogue ? 'Trưng Bày BCT' : 'Bán Hàng',
+          badge: isCatalogue ? 'Trưng bày' : 'Bán hàng',
           badgeColor: isCatalogue ? 'emerald' : 'purple',
           onClick: () => navigateToTab('compliance')
         },
@@ -245,7 +245,7 @@ export const OwnerPortal: React.FC = () => {
           id: 'owner-products-catalog',
           title: 'Kho Thực Đơn Bummi Trưng Bày',
           description: 'Thêm, sửa, phân loại hình ảnh và thông tin mô tả thực đơn món ăn.',
-          icon: <img src="/tiem-an-vat/icons/icon-catalog-3d.png" alt="Thực đơn" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/bummi/icons/icon-catalog-3d.png" alt="Thực đơn" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('products')
@@ -255,13 +255,13 @@ export const OwnerPortal: React.FC = () => {
     {
       groupId: 'operations',
       groupTitle: 'Vận Hành & Doanh Thu',
-      groupIcon: <img src="/tiem-an-vat/icons/icon-orders-3d.png" alt="Vận hành" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
+      groupIcon: <img src="/bummi/icons/icon-orders-3d.png" alt="Vận hành" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
       items: [
         {
           id: 'owner-pricing',
           title: 'Điều chỉnh giá & Giảm giá',
           description: 'Cập nhật nhanh mức giảm giá theo % hoặc khôi phục giá niêm yết thực đơn.',
-          icon: <img src="/tiem-an-vat/icons/icon-pricing-3d.png" alt="Bảng giá" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/bummi/icons/icon-pricing-3d.png" alt="Bảng giá" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'modal',
           actionLabel: 'Mở popup',
           onClick: () => setIsBulkDiscountOpen(true)
@@ -270,7 +270,7 @@ export const OwnerPortal: React.FC = () => {
           id: 'owner-orders',
           title: 'Quản lý đơn hàng',
           description: 'Duyệt cọc 50%, lên bếp nấu nóng và vận chuyển hỏa tốc trong 20-35P.',
-          icon: <img src="/tiem-an-vat/icons/icon-orders-3d.png" alt="Đơn hàng" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/bummi/icons/icon-orders-3d.png" alt="Đơn hàng" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('orders')
@@ -279,7 +279,7 @@ export const OwnerPortal: React.FC = () => {
           id: 'owner-vouchers',
           title: 'Quản lý Voucher',
           description: 'Quản lý loại voucher, điểm đổi, giá trị và thời hạn áp dụng.',
-          icon: <img src="/tiem-an-vat/icons/icon-gift-3d.png" alt="Voucher" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/bummi/icons/icon-gift-3d.png" alt="Voucher" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('vouchers')
@@ -306,7 +306,7 @@ export const OwnerPortal: React.FC = () => {
           id: 'owner-shipping',
           title: 'Cấu hình cước phí 4 bậc',
           description: 'Thiết lập cước phí theo km (0-50km), ngưỡng freeship và cam kết hỏa tốc.',
-          icon: <img src="/tiem-an-vat/icons/icon-truck-3d.png" alt="Vận chuyển" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/bummi/icons/icon-truck-3d.png" alt="Vận chuyển" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'modal',
           actionLabel: 'Mở popup',
           onClick: () => setShowShippingModal(true)
@@ -316,13 +316,13 @@ export const OwnerPortal: React.FC = () => {
     {
       groupId: 'customers',
       groupTitle: 'Khách Hàng & Nhân Sự',
-      groupIcon: <img src="/tiem-an-vat/icons/icon-contact-3d.png" alt="Khách hàng" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
+      groupIcon: <img src="/bummi/icons/icon-contact-3d.png" alt="Khách hàng" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
       items: [
         {
           id: 'owner-customers',
           title: 'Khách hàng',
           description: 'Xem và hỗ trợ tài khoản khách, lịch sử đặt món và điểm tích lũy.',
-          icon: <img src="/tiem-an-vat/icons/icon-user-3d.png" alt="Khách hàng" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/bummi/icons/icon-user-3d.png" alt="Khách hàng" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('customers')
@@ -331,7 +331,7 @@ export const OwnerPortal: React.FC = () => {
           id: 'owner-staff',
           title: 'Bảo mật & PIN quản trị',
           description: 'Đổi mật khẩu tài khoản chủ quán, mã PIN 6 số và Gmail khôi phục OTP.',
-          icon: <img src="/tiem-an-vat/icons/icon-user-3d.png" alt="Nhân viên" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/bummi/icons/icon-user-3d.png" alt="Nhân viên" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('security')
@@ -361,7 +361,7 @@ export const OwnerPortal: React.FC = () => {
     {
       groupId: 'website',
       groupTitle: 'Giao Diện & Website',
-      groupIcon: <img src="/tiem-an-vat/icons/icon-cms-3d.png" alt="Giao diện" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
+      groupIcon: <img src="/bummi/icons/icon-cms-3d.png" alt="Giao diện" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
       items: [
         {
           id: 'owner-cms',
@@ -422,7 +422,7 @@ export const OwnerPortal: React.FC = () => {
     {
       groupId: 'security',
       groupTitle: 'Bảo Mật Hệ Thống',
-      groupIcon: <img src="/tiem-an-vat/icons/icon-settings-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
+      groupIcon: <img src="/bummi/icons/icon-settings-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />,
       items: [
         {
           id: 'owner-security-modal',
@@ -437,7 +437,7 @@ export const OwnerPortal: React.FC = () => {
           id: 'owner-security-subpage',
           title: 'Bảo Mật Hệ Thống & STK Ngân Hàng',
           description: 'Cấu hình bảo vệ tài khoản nhận tiền VietQR, đổi mật khẩu và mã PIN 6 số.',
-          icon: <img src="/tiem-an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          icon: <img src="/bummi/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
           onClick: () => navigateToTab('security')
@@ -465,8 +465,8 @@ export const OwnerPortal: React.FC = () => {
       {(activeTab === 'dashboard' || activeTab === 'pricing') && (
         <ManagementOverviewHero
           tag="Thông Tin Quản Trị"
-          tagIcon={<img src="/tiem-an-vat/icons/icon-catalog-3d.png" alt="Món ăn" className="w-3.5 h-3.5 object-contain" />}
-          statusBadge={isCatalogue ? 'Chế độ Trưng bày (BCT Safe)' : 'Hệ thống vận hành ổn định'}
+          tagIcon={<img src="/bummi/icons/icon-catalog-3d.png" alt="Món ăn" className="w-3.5 h-3.5 object-contain" />}
+          statusBadge={isCatalogue ? 'Chế độ Trưng bày' : 'Hệ thống vận hành ổn định'}
           stats={isCatalogue || !featureFlags.canUseCart ? [
             {
               id: 'products',
@@ -497,9 +497,9 @@ export const OwnerPortal: React.FC = () => {
             },
             {
               id: 'compliance',
-              title: 'Chế Độ Website BCT',
+              title: 'Chế Độ Website',
               value: 'Trưng bày',
-              subtext: 'Đã ẩn Giỏ hàng/Sale (PIN 2FA)',
+              subtext: 'Đang ẩn Giỏ hàng/Sale (PIN 2FA)',
               icon: <ShieldCheck className="w-4 h-4 text-purple-700" />,
               color: 'purple',
               onClick: () => navigateToTab('compliance')
@@ -519,7 +519,7 @@ export const OwnerPortal: React.FC = () => {
               title: 'Đang Nấu Món',
               value: arrangingOrders.length,
               subtext: 'Bếp đang chế biến nóng',
-              icon: <img src="/tiem-an-vat/icons/icon-catalog-3d.png" alt="Nấu món" className="w-4 h-4 object-contain" />,
+              icon: <img src="/bummi/icons/icon-catalog-3d.png" alt="Nấu món" className="w-4 h-4 object-contain" />,
               color: 'emerald',
               onClick: () => navigateToTab('orders')
             },

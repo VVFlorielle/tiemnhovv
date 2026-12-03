@@ -15,7 +15,7 @@ const SNACK_CATEGORY_IDS = new Set([
   'combo-nhom'
 ]);
 const SNACK_ID_PREFIX_REGEX = /^(mc|mt|lm|av|du|cb|snack)-/i;
-const SNACK_ORDER_PREFIX_REGEX = /^AV-?/i;
+const SNACK_ORDER_PREFIX_REGEX = /^(BM|AV)-?/i;
 
 function normalizeExplicitStore(raw: unknown): StoreCode | null {
   if (raw === 'anvat' || raw === 'florielle') return raw;
@@ -238,7 +238,7 @@ export async function fetchNeonOrders(): Promise<Order[]> {
       const totalAmount = Number(item.totalAmount || item.totalPrice || 0);
 
       return {
-        id: item.id || `AV-${Math.floor(100000 + Math.random() * 900000)}`,
+        id: item.id || `BM-${Math.floor(100000 + Math.random() * 900000)}`,
         customerId: item.customerId,
         senderName,
         senderPhone,

@@ -84,7 +84,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               </div>
             </div>
 
-            {/* Card 4: Voucher Chào Mừng 30K */}
+            {/* Card 4: Chế độ Bán hàng = Voucher 30K | Chế độ Trưng bày = Bộ sưu tập mẫu hoa */}
+            {featureFlags.canUseVouchers ? (
             <div
               onClick={() => onOpenPopup && onOpenPopup('voucher')}
               className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
@@ -101,6 +102,31 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 </p>
               </div>
             </div>
+            ) : (
+            <div
+              onClick={() => {
+                if (featureFlags.canUseAccounts) {
+                  setCurrentView('customer');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (onOpenPopup) {
+                  onOpenPopup('guarantee');
+                }
+              }}
+              className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
+            >
+              <div className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-rose-50/90 text-rose-700 flex items-center justify-center shrink-0 border border-rose-200/80 shadow-2xs">
+                <img src="/tiem-hoa/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
+              </div>
+              <div className="min-w-0">
+                <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
+                  Bộ Sưu Tập Riêng
+                </h4>
+                <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
+                  Lưu mẫu hoa vào tài khoản.
+                </p>
+              </div>
+            </div>
+            )}
           </div>
 
           {/* 2. THREE CONTENT CARDS: Giữ nguyên cấu trúc 3 cột như desktop, thu nhỏ gọn gàng chuẩn Phototiinlove */}
@@ -340,23 +366,27 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 onClick={() => onOpenPopup && onOpenPopup('policy')}
                 className="hover:text-emerald-700 hover:underline cursor-pointer transition-colors"
               >
-                Chính sách bảo mật và chính sách mua hàng
+                {featureFlags.canUseCart ? 'Chính sách bảo mật và chính sách mua hàng' : 'Chính sách bảo mật thông tin'}
               </button>
-              <span className="text-slate-300">•</span>
-              <button
-                type="button"
-                onClick={() => onOpenPopup && onOpenPopup('shipping')}
-                className="hover:text-emerald-700 hover:underline cursor-pointer transition-colors"
-              >
-                Chính sách giao hàng
-              </button>
+              {featureFlags.canUseCart && (
+                <>
+                  <span className="text-slate-300">•</span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenPopup && onOpenPopup('shipping')}
+                    className="hover:text-emerald-700 hover:underline cursor-pointer transition-colors"
+                  >
+                    Chính sách giao hàng
+                  </button>
+                </>
+              )}
               <span className="text-slate-300">•</span>
               <button
                 type="button"
                 onClick={() => onOpenPopup && onOpenPopup('guarantee')}
                 className="hover:text-emerald-700 hover:underline cursor-pointer transition-colors"
               >
-                Bảo hành hoa tươi 2H
+                {featureFlags.canUseCart ? 'Bảo hành hoa tươi 2H' : 'Cam kết chất lượng mẫu hoa'}
               </button>
             </div>
           </div>

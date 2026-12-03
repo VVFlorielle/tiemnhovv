@@ -246,19 +246,19 @@ export const OwnerPortal: React.FC = () => {
   const ownerActionGroups: ManagementActionGroup[] = [
     {
       groupId: 'compliance',
-      groupTitle: 'Chế Độ Web & Pháp Lý Bộ Công Thương',
+      groupTitle: 'Chế Độ Web & Kho Mẫu',
       groupIcon: <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />,
       items: [
         {
           id: 'owner-compliance',
-          title: 'Quản lý Chế độ Web & Tuân thủ BCT',
+          title: 'Quản Lý Chế Độ Web',
           description: isCatalogue
-            ? 'Đang ở CHẾ ĐỘ TRƯNG BÀY AN TOÀN (ẩn Giỏ hàng, Sale, Voucher). Mở bằng PIN 2FA.'
-            : 'Đang ở CHẾ ĐỘ BÁN HÀNG ĐẦY ĐỦ (6 công tắc tùy chỉnh). Mở bằng PIN 2FA.',
+            ? 'Đang bật chế độ Trưng bày giới thiệu. Mở khóa bằng PIN 2FA để chuyển đổi tính năng.'
+            : 'Đang bật chế độ Bán hàng (6 công tắc tùy chỉnh). Mở khóa bằng PIN 2FA để điều chỉnh.',
           icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />,
           actionType: 'page',
           actionLabel: 'Mở (PIN 2FA)',
-          badge: isCatalogue ? 'Trưng Bày BCT' : 'Bán Hàng',
+          badge: isCatalogue ? 'Trưng bày' : 'Bán hàng',
           badgeColor: isCatalogue ? 'emerald' : 'purple',
           onClick: () => navigateToTab('compliance')
         },
@@ -487,7 +487,7 @@ export const OwnerPortal: React.FC = () => {
         <ManagementOverviewHero
           tag="Thông Tin Quản Trị"
           tagIcon={<img src="/tiem-hoa/icons/icon-catalog-3d.png" alt="Hoa" className="w-3.5 h-3.5 object-contain" />}
-          statusBadge={isCatalogue ? 'Chế độ Trưng bày (BCT Safe)' : 'Hệ thống vận hành ổn định'}
+          statusBadge={isCatalogue ? 'Chế độ Trưng bày' : 'Hệ thống vận hành ổn định'}
           stats={isCatalogue || !featureFlags.canUseCart ? [
             {
               id: 'products',
@@ -518,9 +518,9 @@ export const OwnerPortal: React.FC = () => {
             },
             {
               id: 'compliance',
-              title: 'Chế Độ Website BCT',
+              title: 'Chế Độ Website',
               value: 'Trưng bày',
-              subtext: 'Đã ẩn Giỏ hàng/Sale (PIN 2FA)',
+              subtext: 'Đang ẩn Giỏ hàng/Sale (PIN 2FA)',
               icon: <ShieldCheck className="w-4 h-4 text-purple-700" />,
               color: 'purple',
               onClick: () => navigateToTab('compliance')

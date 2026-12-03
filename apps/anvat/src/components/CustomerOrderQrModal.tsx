@@ -251,7 +251,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
   // Generate SVG QR code pattern based on Order ID
   const orderId = selectedOrder?.id || '849201';
   const qrDataUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(
-    `VVAV-ORDER-${orderId}`
+    `BUMMI-ORDER-${orderId}`
   )}&color=064e3b&bgcolor=ffffff&qzone=2`;
 
   return (

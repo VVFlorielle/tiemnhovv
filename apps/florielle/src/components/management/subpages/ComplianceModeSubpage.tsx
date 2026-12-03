@@ -138,7 +138,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
       setIsUnlocked(true);
       setPinError('');
       setPinInput('');
-      showToast('Đã mở khóa khu vực Quản lý Chế độ Web & Tuân thủ BCT.', 'success');
+      showToast('Đã mở khóa khu vực Quản Lý Chế Độ Web.', 'success');
     } else {
       setPinError('Mã PIN 2FA không chính xác. Vui lòng thử lại.');
     }
@@ -149,7 +149,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
       updateSettings({
         siteComplianceMode: 'CATALOGUE',
       });
-      showToast('Đã kích hoạt CHẾ ĐỘ TRƯNG BÀY (BCT Safe) — Toàn bộ chức năng mua bán đã được ẩn & tạm khóa.', 'success');
+      showToast('Đã kích hoạt CHẾ ĐỘ TRƯNG BÀY — Toàn bộ chức năng mua bán đã được ẩn & tạm khóa.', 'success');
     } else {
       updateSettings({
         siteComplianceMode: 'COMMERCE',
@@ -195,10 +195,10 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
               <KeyRound className="w-3.5 h-3.5" /> Bảo Mật 2FA Cấp Độ 2
             </span>
             <h2 className="text-xl font-bold text-slate-900 font-serif">
-              Quản Lý Chế Độ Web & Tuân Thủ BCT
+              Quản Lý Chế Độ Web
             </h2>
             <p className="text-sm text-slate-500 mt-2">
-              Khu vực này điều khiển việc bật/tắt Giỏ hàng, Sale, Voucher và tuân thủ pháp lý Bộ Công Thương trên toàn website. Vui lòng nhập mã PIN 2FA quản trị để mở khóa.
+              Điều chỉnh trạng thái Trưng bày giới thiệu sản phẩm hoặc Bán hàng trực tuyến cùng các tính năng trên website. Vui lòng nhập mã PIN 2FA quản trị để mở khóa.
             </p>
           </div>
 
@@ -263,7 +263,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
           >
             {isCatalogue ? (
               <>
-                <ShieldCheck className="w-4 h-4" /> Đang chạy: Chế Độ Trưng Bày (An toàn BCT)
+                <ShieldCheck className="w-4 h-4" /> Đang chạy: Chế Độ Trưng Bày
               </>
             ) : (
               <>
@@ -289,7 +289,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
             1. Chọn Chế Độ Hoạt Động Toàn Trang
           </h3>
           <p className="text-xs text-slate-500 mt-1">
-            Thiết lập này đồng bộ tức thì qua cơ sở dữ liệu cho mọi thiết bị và khách truy cập.
+            Chuyển đổi tức thì giữa chế độ giới thiệu mẫu và bán hàng trực tuyến. Thiết lập được đồng bộ cho mọi thiết bị truy cập.
           </p>
         </div>
 
@@ -320,10 +320,13 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
             </div>
             <div>
               <h4 className="font-bold text-base text-slate-900">
-                Chế Độ Trưng Bày (Chưa thông báo BCT)
+                Chế Độ Trưng Bày
               </h4>
               <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                Tự động <strong>ẩn hoàn toàn & đóng băng logic nền</strong> của Giỏ hàng, Đặt đơn, Thanh toán/Cọc VietQR, Sale/Giờ vàng, Voucher, Doanh thu cả trên Web và Trang quản trị. Giữ lại <strong>Bộ sưu tập trong Tài khoản</strong> & <strong>Tư vấn Zalo</strong>.
+                Tự động <strong>ẩn hoàn toàn & đóng băng logic nền</strong> của Giỏ hàng, Đặt đơn, Thanh toán/Cọc VietQR, Sale/Giờ vàng, Voucher, Doanh thu cả trên Web và Trang quản trị. Giữ lại <strong>Bộ sưu tập trong Tài khoản</strong> &amp; <strong>Tư vấn Zalo</strong>.
+              </p>
+              <p className="text-[11px] text-slate-400 mt-1.5 italic">
+                Ghi chú: Phù hợp khi website chỉ trưng bày mẫu mã giới thiệu, chưa phát sinh thủ tục thông báo BCT.
               </p>
             </div>
           </button>
@@ -354,10 +357,13 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
             </div>
             <div>
               <h4 className="font-bold text-base text-slate-900">
-                Chế Độ Bán Hàng Đầy Đủ (Đã thông báo BCT)
+                Chế Độ Bán Hàng Đầy Đủ
               </h4>
               <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                Mở lại toàn bộ chức năng Đơn hàng, Doanh thu, Giỏ hàng, Flash Sale & Voucher trong Quản trị và Storefront, đồng thời mở bảng <strong>tinh chỉnh riêng từng công tắc bên dưới</strong>.
+                Mở lại toàn bộ chức năng Đơn hàng, Doanh thu, Giỏ hàng, Flash Sale &amp; Voucher trong Quản trị và Storefront, đồng thời mở bảng <strong>tinh chỉnh riêng từng công tắc bên dưới</strong>.
+              </p>
+              <p className="text-[11px] text-slate-400 mt-1.5 italic">
+                Ghi chú: Khuyến nghị bật khi đã sẵn sàng bán hàng trực tuyến và hoàn tất thông báo BCT theo quy định.
               </p>
             </div>
           </button>
@@ -504,13 +510,13 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
             </div>
           </div>
 
-          {/* Hộp C: Thông tin Pháp Lý & Badge Bộ Công Thương */}
+          {/* Hộp C: Thông tin Doanh nghiệp & Badge Bộ Công Thương (nếu có) */}
           <form onSubmit={handleSaveLegalInfo} className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-700">Hộp C • Hồ Sơ Pháp Lý Footer</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-700">Hộp C • Thông Tin Chân Trang</span>
                 <h3 className="text-base font-bold text-slate-900 mt-0.5">
-                  Thông Tin Hộ Kinh Doanh / Công Ty & Link Đã Thông Báo BCT
+                  Thông Tin Hộ Kinh Doanh / Công Ty &amp; Link Xác Thực
                 </h3>
               </div>
               {bctVerifiedBadgeUrl && (
@@ -520,7 +526,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 hover:underline"
                 >
-                  Kiểm tra link BCT <ExternalLink className="w-3.5 h-3.5" />
+                  Kiểm tra liên kết <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
             </div>
@@ -528,20 +534,20 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Tên Hộ Kinh Doanh / MST / Người đại diện (hiển thị Footer)
+                  Tên Hộ Kinh Doanh / MST / Người đại diện (tùy chọn)
                 </label>
                 <input
                   type="text"
                   value={businessOwnerInfo}
                   onChange={(e) => setBusinessOwnerInfo(e.target.value)}
-                  placeholder="VD: HKD V&V Florielle • MST: 8xxxxxxxxx • Cấp ngày..."
+                  placeholder="VD: HKD V&V Florielle • MST: 8xxxxxxxxx"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-slate-800 outline-none"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Link hồ sơ "Đã Thông Báo Bộ Công Thương" (online.gov.vn)
+                  Link hồ sơ Bộ Công Thương (online.gov.vn — tùy chọn)
                 </label>
                 <input
                   type="url"
@@ -559,7 +565,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-colors"
               >
                 <Save className="w-4 h-4" />
-                Lưu Hồ Sơ Pháp Lý BCT
+                Lưu Thông Tin Footer
               </button>
             </div>
           </form>

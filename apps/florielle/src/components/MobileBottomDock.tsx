@@ -328,6 +328,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   <span className="text-[10.5px] font-bold">Liên Hệ</span>
                 </button>
 
+                {featureFlags.canUseVouchers && (
                 <button
                   type="button"
                   className="h-8 px-2.5 rounded-full hover:bg-white/70 text-slate-800 transition-colors shrink-0 cursor-pointer active:scale-95 flex items-center gap-1"
@@ -340,6 +341,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   <img src="/tiem-hoa/icons/icon-gift-3d.png" alt="Ưu đãi" className="w-4 h-4 object-contain shrink-0" />
                   <span className="text-[10.5px] font-bold">Ưu Đãi</span>
                 </button>
+                )}
               </nav>
             </div>
           </div>

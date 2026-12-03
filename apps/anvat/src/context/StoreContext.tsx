@@ -1379,8 +1379,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         }
         // Force reset old flower corner images to modern snack mascots (mascot-2 on left, mascot-3-flipped on right)
         const isOldFlower = (url?: string) => !url || url.includes('/floral/') || url.includes('rose-peony') || url.includes('peach-lisianthus') || url.includes('mascot-1');
-        const defaultLeftMascot = '/tiem-an-vat/images/mascot/mascot-2.webp';
-        const defaultRightMascot = '/tiem-an-vat/images/mascot/mascot-3-flipped.webp';
+        const defaultLeftMascot = '/bummi/images/mascot/mascot-2.webp';
+        const defaultRightMascot = '/bummi/images/mascot/mascot-3-flipped.webp';
 
         const merged: ShopSettings = {
           ...INITIAL_SHOP_SETTINGS,
@@ -1392,10 +1392,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           freeShipRadiusKm: parsed.freeShipRadiusKm || 3,
           pointValueVnd: parsed.pointValueVnd && parsed.pointValueVnd > 0 ? parsed.pointValueVnd : (INITIAL_SHOP_SETTINGS.pointValueVnd || 1000),
           deliveryTimeEstimate: parsed.deliveryTimeEstimate || INITIAL_SHOP_SETTINGS.deliveryTimeEstimate,
-          logoHorizontalUrl: parsed.logoHorizontalUrl || INITIAL_SHOP_SETTINGS.logoHorizontalUrl || '/tiem-an-vat/logo-vvflorielle-horizontal.webp',
-          logoVerticalUrl: parsed.logoVerticalUrl || INITIAL_SHOP_SETTINGS.logoVerticalUrl || '/tiem-an-vat/logo.png',
-          faviconUrl: parsed.faviconUrl || INITIAL_SHOP_SETTINGS.faviconUrl || '/tiem-an-vat/logo-vvflorielle-square.webp',
-          mascotImageUrl: (parsed.mascotImageUrl || INITIAL_SHOP_SETTINGS.mascotImageUrl || '/tiem-an-vat/images/mascot/mascot-1.webp').replace(/\.png$/i, '.webp'),
+          logoHorizontalUrl: parsed.logoHorizontalUrl || INITIAL_SHOP_SETTINGS.logoHorizontalUrl || '/bummi/logo-vvflorielle-horizontal.webp',
+          logoVerticalUrl: parsed.logoVerticalUrl || INITIAL_SHOP_SETTINGS.logoVerticalUrl || '/bummi/logo.png',
+          faviconUrl: parsed.faviconUrl || INITIAL_SHOP_SETTINGS.faviconUrl || '/bummi/logo-vvflorielle-square.webp',
+          mascotImageUrl: (parsed.mascotImageUrl || INITIAL_SHOP_SETTINGS.mascotImageUrl || '/bummi/images/mascot/mascot-1.webp').replace(/\.png$/i, '.webp'),
           floralCornerTopImage: defaultLeftMascot,
           floralCornerTopLeftImage: isOldFlower(parsed.floralCornerTopLeftImage) ? defaultLeftMascot : parsed.floralCornerTopLeftImage,
           floralCornerTopRightImage: isOldFlower(parsed.floralCornerTopRightImage) ? defaultRightMascot : parsed.floralCornerTopRightImage,
@@ -1495,7 +1495,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Automatically sync browser tab icon (Favicon) when settings.faviconUrl changes
   useEffect(() => {
-    const iconUrl = settings?.faviconUrl || '/tiem-an-vat/logo-vvflorielle-square.webp';
+    const iconUrl = settings?.faviconUrl || '/bummi/logo-vvflorielle-square.webp';
     if (typeof document !== 'undefined') {
       let link = document.querySelector("link[rel*='icon']") as HTMLLinkElement;
       if (!link) {
@@ -1553,7 +1553,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       surcharge: 0,
       label: 'Nắng ráo / Thời tiết đẹp',
       note: 'Thời tiết chuẩn, giao hàng nhanh chóng và an toàn.',
-      mascotIcon: '/tiem-an-vat/images/mascot/mascot-4.webp',
+      mascotIcon: '/bummi/images/mascot/mascot-4.webp',
       lastUpdated: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
       lastPromptTime: Date.now()
     };
@@ -2495,12 +2495,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return () => clearInterval(timer);
   }, [settings.autoApproveWaitMinutes, settings.enableAutoApproveDeposit]);
 
-  // Unique Order ID Generator for Bummi (AV-XXXXXX prefix để tách biệt với đơn V&V Florielle trên Neon)
+  // Unique Order ID Generator for Bummi (BM-XXXXXX prefix để tách biệt với đơn V&V Florielle trên Neon)
   const generateUniqueOrderId = (): string => {
     let newId = '';
     let isUnique = false;
     while (!isUnique) {
-      newId = `AV-${Math.floor(100000 + Math.random() * 900000)}`;
+      newId = `BM-${Math.floor(100000 + Math.random() * 900000)}`;
       if (!orders.some((o) => o.id === newId)) {
         isUnique = true;
       }
@@ -4271,7 +4271,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (target.includes('@') && settings.googleDriveWebhookUrl && settings.googleDriveWebhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/tiem-an-vat/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/bummi/logo-vvflorielle-square.png'}`;
 
       fetch(settings.googleDriveWebhookUrl.trim(), {
         method: 'POST',
@@ -4447,7 +4447,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (cleanValue.includes('@') && settings.googleDriveWebhookUrl && settings.googleDriveWebhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/tiem-an-vat/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/bummi/logo-vvflorielle-square.png'}`;
 
       fetch(settings.googleDriveWebhookUrl.trim(), {
         method: 'POST',
@@ -5546,7 +5546,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (webhookUrl && webhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/tiem-an-vat/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/bummi/logo-vvflorielle-square.png'}`;
 
       fetch(webhookUrl.trim(), {
         method: 'POST',
@@ -5616,7 +5616,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (webhookUrl && webhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/tiem-an-vat/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/bummi/logo-vvflorielle-square.png'}`;
 
       fetch(webhookUrl.trim(), {
         method: 'POST',

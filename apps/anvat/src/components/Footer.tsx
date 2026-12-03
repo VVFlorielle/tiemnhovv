@@ -36,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
               <div className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-orange-50/90 text-orange-700 flex items-center justify-center shrink-0 border border-orange-200/80 shadow-2xs">
-                <img src="/tiem-an-vat/icons/icon-truck-3d.png" alt="Giao hỏa tốc" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
+                <img src="/bummi/icons/icon-truck-3d.png" alt="Giao hỏa tốc" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
               <div className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-rose-50/90 text-rose-700 flex items-center justify-center shrink-0 border border-rose-200/80 shadow-2xs">
-                <img src="/tiem-an-vat/icons/icon-heart-3d.png" alt="Món ngon chuẩn vị" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
+                <img src="/bummi/icons/icon-heart-3d.png" alt="Món ngon chuẩn vị" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
               <div className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-amber-50/90 text-amber-700 flex items-center justify-center shrink-0 border border-amber-200/80 shadow-2xs">
-                <img src="/tiem-an-vat/icons/icon-truck-3d.png" alt="Ship nhanh 20-35P" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
+                <img src="/bummi/icons/icon-truck-3d.png" alt="Ship nhanh 20-35P" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
@@ -84,13 +84,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               </div>
             </div>
 
-            {/* Card 4: Voucher Chào Mừng 20K */}
+            {/* Card 4: Chế độ Bán hàng = Voucher 20K | Chế độ Trưng bày = Bộ sưu tập món */}
+            {featureFlags.canUseVouchers ? (
             <div
               onClick={() => onOpenPopup && onOpenPopup('voucher')}
               className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
               <div className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-purple-50/90 text-purple-700 flex items-center justify-center shrink-0 border border-purple-200/80 shadow-2xs">
-                <img src="/tiem-an-vat/icons/icon-gift-3d.png" alt="Voucher 20K" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
+                <img src="/bummi/icons/icon-gift-3d.png" alt="Voucher 20K" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
@@ -101,6 +102,31 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 </p>
               </div>
             </div>
+            ) : (
+            <div
+              onClick={() => {
+                if (featureFlags.canUseAccounts) {
+                  setCurrentView('customer');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (onOpenPopup) {
+                  onOpenPopup('guarantee');
+                }
+              }}
+              className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
+            >
+              <div className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-rose-50/90 text-rose-700 flex items-center justify-center shrink-0 border border-rose-200/80 shadow-2xs">
+                <img src="/bummi/icons/icon-heart-3d.png" alt="Bộ sưu tập" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
+              </div>
+              <div className="min-w-0">
+                <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
+                  Bộ Sưu Tập Riêng
+                </h4>
+                <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
+                  Lưu món yêu thích vào tài khoản.
+                </p>
+              </div>
+            </div>
+            )}
           </div>
 
           {/* 2. THREE CONTENT CARDS: Giữ nguyên cấu trúc 3 cột như desktop, thu nhỏ gọn gàng chuẩn Phototiinlove */}
@@ -109,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
             <div className="rounded-xl sm:rounded-2xl bg-white/60 hover:bg-white/75 backdrop-blur-md border border-white/80 p-2 sm:p-5 shadow-2xs space-y-1.5 sm:space-y-3 transition-colors flex flex-col justify-between">
               <div>
                 <img
-                  src={settings.logoVerticalUrl || settings.logoHorizontalUrl || '/tiem-an-vat/logo.png'}
+                  src={settings.logoVerticalUrl || settings.logoHorizontalUrl || '/bummi/logo.png'}
                   alt={settings.name || "Bummi"}
                   className="h-5 min-[375px]:h-6 sm:h-9 w-auto object-contain mb-1"
                 />
@@ -340,16 +366,20 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 onClick={() => onOpenPopup && onOpenPopup('policy')}
                 className="hover:text-orange-700 hover:underline cursor-pointer transition-colors"
               >
-                Chính sách bảo mật và chính sách đặt món
+                {featureFlags.canUseCart ? 'Chính sách bảo mật và chính sách đặt món' : 'Chính sách bảo mật thông tin'}
               </button>
-              <span className="text-slate-300">•</span>
-              <button
-                type="button"
-                onClick={() => onOpenPopup && onOpenPopup('shipping')}
-                className="hover:text-orange-700 hover:underline cursor-pointer transition-colors"
-              >
-                Chính sách giao hàng hỏa tốc
-              </button>
+              {featureFlags.canUseCart && (
+                <>
+                  <span className="text-slate-300">•</span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenPopup && onOpenPopup('shipping')}
+                    className="hover:text-orange-700 hover:underline cursor-pointer transition-colors"
+                  >
+                    Chính sách giao hàng hỏa tốc
+                  </button>
+                </>
+              )}
               <span className="text-slate-300">•</span>
               <button
                 type="button"

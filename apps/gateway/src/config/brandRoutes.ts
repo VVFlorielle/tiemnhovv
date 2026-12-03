@@ -25,13 +25,13 @@ function resolveStoreTargetUrls(): { floralUrl: string; snackUrl: string } {
   if (typeof window === 'undefined') {
     return {
       floralUrl: envFloral || '/tiem-hoa/',
-      snackUrl: envSnack || '/tiem-an-vat/',
+      snackUrl: envSnack || '/bummi/',
     };
   }
 
   return {
     floralUrl: envFloral || `${window.location.origin}/tiem-hoa/`,
-    snackUrl: envSnack || `${window.location.origin}/tiem-an-vat/`,
+    snackUrl: envSnack || `${window.location.origin}/bummi/`,
   };
 }
 
@@ -82,7 +82,7 @@ export function getStoreGatewayConfigs(): StoreGatewayConfig[] {
       subtitle: 'Lẩu, Mỳ Cay, Ăn Vặt Bummi',
       badge: 'LẨU • MỲ CAY • ĂN VẶT',
       ctaLabel: 'Vào Bummi',
-      displayUrl: `${displayHost}/tiem-an-vat`,
+      displayUrl: `${displayHost}/bummi`,
       targetUrl: snackUrl,
       accent: 'orange',
       hours: '09:00 – 23:00',

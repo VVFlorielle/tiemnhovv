@@ -242,11 +242,13 @@ export const AppContent: React.FC = () => {
       )}
 
       {/* Customer QR Delivery & Point Claim Modal */}
+      {featureFlags.canUseCart && (
       <CustomerOrderQrModal
         isOpen={isCustomerQrOpen}
         onClose={() => setIsCustomerQrOpen(false)}
         onOpenReviewModal={() => setIsReviewModalOpen(true)}
       />
+      )}
 
       {/* Global Scroll-to-top Floating Button (Storefront & Management) */}
       {!isEmbeddedInGateway && <ScrollToTopButton />}

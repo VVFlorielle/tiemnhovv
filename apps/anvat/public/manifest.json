@@ -2,21 +2,21 @@
   "name": "Bummi - Lẩu, Mỳ Cay, Ăn Vặt Bummi",
   "short_name": "Bummi",
   "description": "Bummi - Lẩu, Mỳ Cay, Ăn Vặt Bummi tại Hà Nội",
-  "start_url": "/tiem-an-vat/",
-  "scope": "/tiem-an-vat/",
+  "start_url": "/bummi/",
+  "scope": "/bummi/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#ea580c",
   "icons": [
     {
-      "src": "/tiem-an-vat/logo-vvflorielle-square.png",
+      "src": "/bummi/logo-vvflorielle-square.png",
       "sizes": "192x192 512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/tiem-an-vat/logo-vvflorielle-square.webp",
+      "src": "/bummi/logo-vvflorielle-square.webp",
       "sizes": "192x192 512x512",
       "type": "image/webp",
       "purpose": "any"

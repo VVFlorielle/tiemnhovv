@@ -32,7 +32,7 @@ function prefixStaticAssets(appDir, prefix, foldersRegex) {
     const orig = fs.readFileSync(file, 'utf8');
     // Skip lines mentioning customDomain fallback only? No: prefix only matches exact public assets!
     const next = orig.replace(regex, (m, q, rest) => {
-      if (rest.startsWith('tiem-hoa/') || rest.startsWith('tiem-an-vat/') || rest.startsWith('hoa/') || rest.startsWith('an-vat/')) return m;
+      if (rest.startsWith('tiem-hoa/') || rest.startsWith('bummi/') || rest.startsWith('tiem-an-vat/') || rest.startsWith('hoa/') || rest.startsWith('an-vat/')) return m;
       return `${q}${prefix}/${rest}`;
     });
     if (next !== orig) {
@@ -110,11 +110,11 @@ const florChanged = prefixStaticAssets(
 );
 const anvatChanged = prefixStaticAssets(
   path.join(rootDir, 'apps', 'anvat'),
-  '/tiem-an-vat',
+  '/bummi',
   'icons\\/|images\\/|logo-vvflorielle-|logo\\.png|manifest\\.json|og-banner\\.'
 );
 
 patchRouting(path.join(rootDir, 'apps', 'florielle'), '/tiem-hoa');
-patchRouting(path.join(rootDir, 'apps', 'anvat'), '/tiem-an-vat');
+patchRouting(path.join(rootDir, 'apps', 'anvat'), '/bummi');
 
 console.log(`Configured subpaths cleanly! Prefixed files: florielle=${florChanged}, anvat=${anvatChanged}`);

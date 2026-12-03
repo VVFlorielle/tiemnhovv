@@ -48,8 +48,8 @@ function doPost(e) {
       var storeName = data.storeName || "Bummi";
       var storeHotline = data.storeHotline || "0906.721.442";
       var storeAddress = data.storeAddress || "105 Doãn Kế Thiện, Cầu Giấy, Hà Nội";
-      var storeDomain = data.storeDomain || "https://tiemnhovv.pages.dev/tiem-an-vat/";
-      var storeLogo = data.storeLogo || "https://tiemnhovv.pages.dev/tiem-an-vat/logo.png";
+      var storeDomain = data.storeDomain || "https://tiemnhovv.pages.dev/bummi/";
+      var storeLogo = data.storeLogo || "https://tiemnhovv.pages.dev/bummi/logo.png";
       var cleanStoreName = (data.storeName || "Bummi").replace(/[\\u{1F300}-\\u{1F9FF}\\u{2600}-\\u{26FF}\\u{2700}-\\u{27BF}]/gu, '').trim() || "Quán Ăn Vặt VV";
 
       var htmlBody = ""
@@ -99,8 +99,8 @@ function doPost(e) {
       var sName = data.storeName || "Bummi";
       var sHotline = data.storeHotline || "0906.721.442";
       var sAddress = data.storeAddress || "105 Doãn Kế Thiện, Cầu Giấy, Hà Nội";
-      var sDomain = data.storeDomain || "https://tiemnhovv.pages.dev/tiem-an-vat/";
-      var sLogo = data.storeLogo || "https://tiemnhovv.pages.dev/tiem-an-vat/logo.png";
+      var sDomain = data.storeDomain || "https://tiemnhovv.pages.dev/bummi/";
+      var sLogo = data.storeLogo || "https://tiemnhovv.pages.dev/bummi/logo.png";
 
       var isExpired = reminderType === "EXPIRED_AUTO_CANCEL";
       var mailSubject = isExpired

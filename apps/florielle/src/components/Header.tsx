@@ -877,7 +877,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     <div
                       onClick={() => {
                         setIsServiceMenuOpen(false);
-                        if (onOpenPopup) onOpenPopup('custom-design');
+                        if (!featureFlags.canUseCart) {
+                          window.open(`https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`, '_blank');
+                        } else if (onOpenPopup) {
+                          onOpenPopup('custom-design');
+                        }
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >

@@ -287,7 +287,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
     const found = orders.find(
       (o) =>
         o.id.toLowerCase() === cleanId ||
-        o.id.replace(/^av-/i, '').toLowerCase() === cleanId ||
+        o.id.replace(/^(bm|av)-/i, '').toLowerCase() === cleanId ||
         o.senderPhone === cleanId ||
         o.recipientPhone === cleanId
     );

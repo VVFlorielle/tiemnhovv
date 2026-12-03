@@ -44,13 +44,19 @@ const server = http.createServer((req, res) => {
     res.end();
     return;
   }
-  if (reqPath === '/an-vat' || reqPath.startsWith('/an-vat/')) {
-    const rest = reqPath.replace(/^\/an-vat/, '');
-    res.writeHead(301, { Location: `/tiem-an-vat${rest || '/'}${urlObj.search}` });
+  if (reqPath === '/tiem-an-vat' || reqPath.startsWith('/tiem-an-vat/')) {
+    const rest = reqPath.replace(/^\/tiem-an-vat/, '');
+    res.writeHead(301, { Location: `/bummi${rest || '/'}${urlObj.search}` });
     res.end();
     return;
   }
-  if (reqPath === '/tiem-hoa' || reqPath === '/tiem-an-vat') {
+  if (reqPath === '/an-vat' || reqPath.startsWith('/an-vat/')) {
+    const rest = reqPath.replace(/^\/an-vat/, '');
+    res.writeHead(301, { Location: `/bummi${rest || '/'}${urlObj.search}` });
+    res.end();
+    return;
+  }
+  if (reqPath === '/tiem-hoa' || reqPath === '/bummi') {
     res.writeHead(301, { Location: `${reqPath}/${urlObj.search}` });
     res.end();
     return;
@@ -74,8 +80,8 @@ const server = http.createServer((req, res) => {
     sendFile(res, path.join(distDir, 'tiem-hoa', 'index.html'));
     return;
   }
-  if (reqPath.startsWith('/tiem-an-vat/')) {
-    sendFile(res, path.join(distDir, 'tiem-an-vat', 'index.html'));
+  if (reqPath.startsWith('/bummi/')) {
+    sendFile(res, path.join(distDir, 'bummi', 'index.html'));
     return;
   }
 
@@ -85,5 +91,5 @@ const server = http.createServer((req, res) => {
 server.listen(port, '0.0.0.0', () => {
   console.log(`  ➜  Unified Gateway:     http://localhost:${port}/`);
   console.log(`  ➜  V&V Florielle:       http://localhost:${port}/tiem-hoa/`);
-  console.log(`  ➜  Quán Ăn Vặt VV:      http://localhost:${port}/tiem-an-vat/`);
+  console.log(`  ➜  Bummi:               http://localhost:${port}/bummi/`);
 });

@@ -7,13 +7,13 @@ function resolvePeerUrls(): { snackUrl: string; gatewayUrl: string } {
 
   if (typeof window === 'undefined') {
     return {
-      snackUrl: envSnack || '/tiem-an-vat/',
+      snackUrl: envSnack || '/bummi/',
       gatewayUrl: envGateway || '/',
     };
   }
 
   return {
-    snackUrl: envSnack || `${window.location.origin}/tiem-an-vat/`,
+    snackUrl: envSnack || `${window.location.origin}/bummi/`,
     gatewayUrl: envGateway || `${window.location.origin}/`,
   };
 }

@@ -30,7 +30,7 @@ export function resolveAppAssetUrl(url: string | undefined | null): string {
   if (!url.startsWith('/') || url.startsWith('//') || !APP_BASE_PATH) return url;
   const lowerBase = APP_BASE_PATH.toLowerCase();
   let normalized = url;
-  for (const legacyPrefix of ['/tiem-hoa', '/tiem-an-vat', '/hoa', '/an-vat']) {
+  for (const legacyPrefix of ['/tiem-hoa', '/tiem-an-vat', '/bummi', '/hoa', '/an-vat']) {
     if (normalized.toLowerCase().startsWith(`${legacyPrefix}/`) && legacyPrefix !== lowerBase) {
       normalized = normalized.slice(legacyPrefix.length);
       break;

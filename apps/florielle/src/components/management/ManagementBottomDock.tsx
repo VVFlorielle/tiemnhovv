@@ -399,12 +399,12 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                 ? 'bg-white/70 backdrop-blur-md border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                 : ''
             }`}
-            title={isOwner ? (featureFlags.canUseCart ? 'Quản lý đơn hàng hoa & tiến độ cắm' : 'Quản lý Chế độ Web & Tuân thủ BCT') : 'Quản lý giao diện, banner & CMS'}
+            title={isOwner ? (featureFlags.canUseCart ? 'Quản lý đơn hàng hoa & tiến độ cắm' : 'Quản Lý Chế Độ Web') : 'Quản lý giao diện, banner & CMS'}
           >
             <div className="relative">
               <img
                 src={isOwner ? (featureFlags.canUseCart ? '/tiem-hoa/icons/icon-orders-3d.png' : '/tiem-hoa/icons/icon-shield-3d.png') : '/tiem-hoa/icons/icon-cms-3d.png'}
-                alt={isOwner ? (featureFlags.canUseCart ? 'Đơn hàng' : 'Chế độ BCT') : 'Giao diện'}
+                alt={isOwner ? (featureFlags.canUseCart ? 'Đơn hàng' : 'Chế độ Web') : 'Giao diện'}
                 className="w-6 h-6 object-contain drop-shadow-xs"
               />
               {isOwner && featureFlags.canUseCart && pendingOrdersCount > 0 && (
@@ -414,7 +414,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
               )}
             </div>
             <span className="text-[10px] md:text-[10.5px] font-bold text-slate-700 mt-0.5 leading-snug whitespace-nowrap">
-              {isOwner ? (featureFlags.canUseCart ? 'Đơn hàng' : 'Chế độ BCT') : 'Giao diện'}
+              {isOwner ? (featureFlags.canUseCart ? 'Đơn hàng' : 'Chế độ Web') : 'Giao diện'}
             </span>
           </button>
         </nav>

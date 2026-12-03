@@ -21,8 +21,11 @@ interface StorePolicyModalProps {
 }
 
 export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) => {
-  const { settings } = useStore();
-  const [activeTab, setActiveTab] = useState<'purchase' | 'privacy'>('purchase');
+  const { settings, featureFlags } = useStore();
+  const [activeTab, setActiveTab] = useState<'purchase' | 'privacy'>(
+    featureFlags.canUseCart ? 'purchase' : 'privacy'
+  );
+  const currentTab = featureFlags.canUseCart ? activeTab : 'privacy';
 
   return (
     <div className="space-y-4 max-h-[85vh] overflow-y-auto pr-1 no-scrollbar text-slate-700">
@@ -38,7 +41,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
           <span>Áp dụng từ 2026</span>
         </div>
         <h3 className="font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight">
-          Chính Sách Bảo Mật Và Chính Sách Mua Hàng
+          {featureFlags.canUseCart ? 'Chính Sách Bảo Mật Và Chính Sách Mua Hàng' : 'Chính Sách Bảo Mật Thông Tin Khách Hàng'}
         </h3>
         <p className="text-xs text-slate-500 max-w-lg mx-auto">
           Quy định chính thức nhằm đảm bảo quyền lợi minh bạch và bảo mật thông tin giữa khách hàng và tiệm hoa nghệ thuật{' '}
@@ -46,13 +49,14 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
         </p>
       </div>
 
-      {/* 2 Tabs Switcher */}
+      {/* 2 Tabs Switcher (Khi ở Trưng bày chỉ hiển thị tab Bảo mật) */}
+      {featureFlags.canUseCart && (
       <div className="flex items-center justify-center gap-2 p-1 bg-slate-100/80 rounded-2xl border border-slate-200/80 max-w-md mx-auto">
         <button
           type="button"
           onClick={() => setActiveTab('purchase')}
           className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-            activeTab === 'purchase'
+            currentTab === 'purchase'
               ? 'bg-white text-emerald-800 shadow-xs border border-white'
               : 'text-slate-500 hover:text-slate-800'
           }`}
@@ -64,7 +68,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
           type="button"
           onClick={() => setActiveTab('privacy')}
           className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-            activeTab === 'privacy'
+            currentTab === 'privacy'
               ? 'bg-white text-emerald-800 shadow-xs border border-white'
               : 'text-slate-500 hover:text-slate-800'
           }`}
@@ -73,9 +77,10 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
           <span>Chính Sách Bảo Mật Thông Tin</span>
         </button>
       </div>
+      )}
 
       {/* TAB 1: CHÍNH SÁCH MUA HÀNG & CỌC */}
-      {activeTab === 'purchase' && (
+      {currentTab === 'purchase' && (
         <div className="space-y-3.5 animate-in fade-in duration-200">
           {/* Điều 1: Quy định đặt cọc 50% */}
           <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/50 border border-emerald-200/80 shadow-xs space-y-2">
@@ -199,7 +204,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
       )}
 
       {/* TAB 2: CHÍNH SÁCH BẢO MẬT THÔNG TIN */}
-      {activeTab === 'privacy' && (
+      {currentTab === 'privacy' && (
         <div className="space-y-3.5 animate-in fade-in duration-200">
           {/* Mục 1: Mục đích thu thập */}
           <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-sky-50/70 via-white to-indigo-50/50 border border-sky-200/80 shadow-xs space-y-2">

@@ -22,10 +22,10 @@ const STORE_META = {
   },
   anvat: {
     name: 'Bummi',
-    domain: 'https://tiemnhovv.pages.dev/tiem-an-vat/',
+    domain: 'https://tiemnhovv.pages.dev/bummi/',
     hotline: '0906.721.442',
     address: '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
-    logo: 'https://tiemnhovv.pages.dev/tiem-an-vat/logo.png',
+    logo: 'https://tiemnhovv.pages.dev/bummi/logo.png',
     webhookUrl:
       'https://script.google.com/macros/s/AKfycbzVo0owiW1urYaeteIS2KarnoBPbE2Mfo_4gOctR3Ur5ZzlO_yUlQAHH4yO5IrhZIpKvA/exec'
   }
@@ -91,7 +91,7 @@ function inferStoreCodeFromPayload(item, fallback = 'florielle') {
   if (explicit) return explicit;
 
   const id = String(item?.id || '').trim();
-  if (/^AV-?/i.test(id) || /^(mc|mt|lm|av|du|cb|snack)-/i.test(id)) return 'anvat';
+  if (/^(BM|AV)-?/i.test(id) || /^(mc|mt|lm|av|bm|du|cb|snack)-/i.test(id)) return 'anvat';
 
   const cat = String(item?.categoryId || item?.category || '').trim();
   if (['my-cay', 'my-tron', 'lau-mini', 'an-vat-chien', 'tra-tra-sua', 'combo-nhom'].includes(cat)) {
