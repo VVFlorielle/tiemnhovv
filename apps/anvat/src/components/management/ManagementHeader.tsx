@@ -661,7 +661,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
             title="Bummi - Bấm để quay về trang đầu Quản trị"
           >
             <img
-              src={settings?.logoHorizontalUrl || '/bummi/logo.png'}
+              src={settings?.logoHorizontalUrl || '/bummi/bummi-logo.svg'}
               alt={settings?.name || "Bummi"}
               className="h-10 min-[375px]:h-11 sm:h-14 md:h-16 w-auto max-w-[170px] sm:max-w-[240px] md:max-w-[280px] object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.12)] transition-transform duration-300"
             />

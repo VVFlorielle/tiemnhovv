@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 72" width="280" height="72" fill="none">
+  <defs>
+    <linearGradient id="bummiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="55%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="steamGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <!-- Badge Icon -->
+  <rect x="4" y="6" width="60" height="60" rx="18" fill="url(#bummiGrad)"/>
+  <rect x="6" y="8" width="56" height="56" rx="16" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Steam waves -->
+  <path d="M24 22c-1.5-2.5 1.5-4.5 0-7" stroke="#fef3c7" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M34 20c-1.5-2.5 1.5-4.5 0-7" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M44 22c-1.5-2.5 1.5-4.5 0-7" stroke="#fef3c7" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Chopsticks -->
+  <path d="M36 27l18-10" stroke="#fef3c7" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M39 30l17-8" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round"/>
+  <!-- Hot Bowl -->
+  <path d="M16 34h36c0 11.5-8 19-18 19s-18-7.5-18-19z" fill="#ffffff"/>
+  <path d="M23 54h22" stroke="#fed7aa" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="28" cy="41" r="2.2" fill="#ef4444"/>
+  <circle cx="38" cy="40" r="2.5" fill="#f59e0b"/>
+  <!-- Brand Typography -->
+  <text x="76" y="39" font-family="'Montserrat', 'Segoe UI', system-ui, sans-serif" font-weight="900" font-size="30" letter-spacing="-0.8" fill="#1e293b">
+    Bummi
+  </text>
+  <circle cx="195" cy="18" r="4" fill="#ea580c"/>
+  <text x="77" y="57" font-family="'Montserrat', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="10.2" letter-spacing="1.4" fill="#ea580c">
+    LẨU • MỲ CAY • ĂN VẶT
+  </text>
+</svg>

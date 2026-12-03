@@ -25,7 +25,7 @@ const STORE_META = {
     domain: 'https://tiemnhovv.pages.dev/bummi/',
     hotline: '0906.721.442',
     address: '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
-    logo: 'https://tiemnhovv.pages.dev/bummi/logo.png',
+    logo: 'https://tiemnhovv.pages.dev/bummi/bummi-icon.svg',
     webhookUrl:
       'https://script.google.com/macros/s/AKfycbzVo0owiW1urYaeteIS2KarnoBPbE2Mfo_4gOctR3Ur5ZzlO_yUlQAHH4yO5IrhZIpKvA/exec'
   }

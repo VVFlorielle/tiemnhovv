@@ -135,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
             <div className="rounded-xl sm:rounded-2xl bg-white/60 hover:bg-white/75 backdrop-blur-md border border-white/80 p-2 sm:p-5 shadow-2xs space-y-1.5 sm:space-y-3 transition-colors flex flex-col justify-between">
               <div>
                 <img
-                  src={settings.logoVerticalUrl || settings.logoHorizontalUrl || '/bummi/logo.png'}
+                  src={settings.logoVerticalUrl || settings.logoHorizontalUrl || '/bummi/bummi-logo.svg'}
                   alt={settings.name || "Bummi"}
                   className="h-5 min-[375px]:h-6 sm:h-9 w-auto object-contain mb-1"
                 />

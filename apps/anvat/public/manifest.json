@@ -10,16 +10,10 @@
   "theme_color": "#ea580c",
   "icons": [
     {
-      "src": "/bummi/logo-vvflorielle-square.png",
-      "sizes": "192x192 512x512",
-      "type": "image/png",
+      "src": "/bummi/bummi-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
-    },
-    {
-      "src": "/bummi/logo-vvflorielle-square.webp",
-      "sizes": "192x192 512x512",
-      "type": "image/webp",
-      "purpose": "any"
     }
   ]
 }

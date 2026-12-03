@@ -457,7 +457,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 title={`${settings.name || 'Bummi'} - Món ngon giới trẻ, mỳ cay & lẩu mini ship nóng`}
               >
                 <img
-                  src={settings.logoHorizontalUrl || '/bummi/logo.png'}
+                  src={settings.logoHorizontalUrl || '/bummi/bummi-logo.svg'}
                   alt={settings.name || "Bummi"}
                   className="h-10 min-[375px]:h-11 sm:h-14 w-auto max-w-[170px] sm:max-w-[240px] object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.12)] transition-transform duration-300"
                 />
@@ -680,7 +680,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               title={`${settings.name || 'Bummi'} - Món ngon giới trẻ, mỳ cay & lẩu mini ship nóng`}
             >
               <img
-                src={settings.logoHorizontalUrl || '/bummi/logo.png'}
+                src={settings.logoHorizontalUrl || '/bummi/bummi-logo.svg'}
                 alt={settings.name || "Bummi"}
                 className="h-9 md:h-10 lg:h-16 xl:h-20 w-auto object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)] transition-transform duration-300"
               />

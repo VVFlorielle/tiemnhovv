@@ -1377,6 +1377,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (parsed.bankHolder === 'QUAN AN VAT VV') {
           parsed.bankHolder = 'BUMMI';
         }
+        // Force reset old Florielle template logos to Bummi SVG brand mark
+        const isLegacyFlowerLogo = (u?: string) => !u || u.includes('logo-vvflorielle') || /\/logo\.png$/i.test(u);
         // Force reset old flower corner images to modern snack mascots (mascot-2 on left, mascot-3-flipped on right)
         const isOldFlower = (url?: string) => !url || url.includes('/floral/') || url.includes('rose-peony') || url.includes('peach-lisianthus') || url.includes('mascot-1');
         const defaultLeftMascot = '/bummi/images/mascot/mascot-2.webp';
@@ -1392,9 +1394,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           freeShipRadiusKm: parsed.freeShipRadiusKm || 3,
           pointValueVnd: parsed.pointValueVnd && parsed.pointValueVnd > 0 ? parsed.pointValueVnd : (INITIAL_SHOP_SETTINGS.pointValueVnd || 1000),
           deliveryTimeEstimate: parsed.deliveryTimeEstimate || INITIAL_SHOP_SETTINGS.deliveryTimeEstimate,
-          logoHorizontalUrl: parsed.logoHorizontalUrl || INITIAL_SHOP_SETTINGS.logoHorizontalUrl || '/bummi/logo-vvflorielle-horizontal.webp',
-          logoVerticalUrl: parsed.logoVerticalUrl || INITIAL_SHOP_SETTINGS.logoVerticalUrl || '/bummi/logo.png',
-          faviconUrl: parsed.faviconUrl || INITIAL_SHOP_SETTINGS.faviconUrl || '/bummi/logo-vvflorielle-square.webp',
+          logoHorizontalUrl: isLegacyFlowerLogo(parsed.logoHorizontalUrl) ? '/bummi/bummi-logo.svg' : parsed.logoHorizontalUrl,
+          logoVerticalUrl: isLegacyFlowerLogo(parsed.logoVerticalUrl) ? '/bummi/bummi-logo.svg' : parsed.logoVerticalUrl,
+          faviconUrl: isLegacyFlowerLogo(parsed.faviconUrl) ? '/bummi/bummi-icon.svg' : parsed.faviconUrl,
           mascotImageUrl: (parsed.mascotImageUrl || INITIAL_SHOP_SETTINGS.mascotImageUrl || '/bummi/images/mascot/mascot-1.webp').replace(/\.png$/i, '.webp'),
           floralCornerTopImage: defaultLeftMascot,
           floralCornerTopLeftImage: isOldFlower(parsed.floralCornerTopLeftImage) ? defaultLeftMascot : parsed.floralCornerTopLeftImage,
@@ -1495,7 +1497,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Automatically sync browser tab icon (Favicon) when settings.faviconUrl changes
   useEffect(() => {
-    const iconUrl = settings?.faviconUrl || '/bummi/logo-vvflorielle-square.webp';
+    const iconUrl = settings?.faviconUrl || '/bummi/bummi-icon.svg';
     if (typeof document !== 'undefined') {
       let link = document.querySelector("link[rel*='icon']") as HTMLLinkElement;
       if (!link) {
@@ -1517,6 +1519,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           const migrated = parsed.map((m: MarqueeItem) => {
             if (m.id === 'marq-01' && m.text.includes('60-90')) {
               return { ...m, text: INITIAL_MARQUEE_ANNOUNCEMENTS[0].text };
+            }
+            if (/Quán Ăn Vặt VV/i.test(m.text)) {
+              return { ...m, text: m.text.replace(/Quán Ăn Vặt VV/gi, 'Bummi') };
             }
             return m;
           });
