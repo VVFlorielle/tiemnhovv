@@ -23,7 +23,7 @@ import {
 type FilterType = 'ALL' | '5_STAR' | '4_STAR' | '3_STAR' | '2_STAR' | '1_STAR' | 'HAS_PHOTO' | 'PINNED';
 
 export const CustomerReviewsSection: React.FC = () => {
-  const { reviews, openReviewModalForCustomer } = useStore();
+  const { reviews, openReviewModalForCustomer, featureFlags } = useStore();
 
   const [activeFilter, setActiveFilter] = useState<FilterType>('ALL');
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
@@ -48,10 +48,15 @@ export const CustomerReviewsSection: React.FC = () => {
 
   // 1. Tất cả đánh giá ĐÃ DUYỆT VÀ CÓ PHẢN HỒI (dùng làm nguồn dữ liệu chuẩn cho toàn bộ hệ thống)
   const allApprovedReviews = useMemo(() => {
-    return reviews.filter(
-      (r) => r.status === 'APPROVED' && Boolean(r.adminReply && r.adminReply.trim())
-    );
-  }, [reviews]);
+    return reviews.filter((r) => {
+      if (r.status !== 'APPROVED' || !r.adminReply || !r.adminReply.trim()) return false;
+      if (!featureFlags.canUseCart) {
+        const text = `${r.title || ''} ${r.comment || ''} ${r.adminReply || ''}`.toLowerCase();
+        if (/vietqr|duyệt cọc|bill cọc|chuyển khoản/.test(text)) return false;
+      }
+      return true;
+    });
+  }, [reviews, featureFlags.canUseCart]);
 
   // 2. Thống kê toàn bộ cửa hàng (Dùng hiển thị số lượng ở cả hàng nút lọc bên ngoài trang chủ VÀ trong Popup)
   // USER REQUIREMENT (Ảnh 1): Thông số trên hàng nút lọc bên ngoài là thông số của TỔNG toàn bộ đánh giá, không phải của riêng 4 cái ghim!

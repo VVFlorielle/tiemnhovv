@@ -9,9 +9,23 @@ interface MarqueeBannerProps {
 }
 
 export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ onOpenPopup, isScrolled }) => {
-  const { marqueeAnnouncements } = useStore();
+  const { marqueeAnnouncements, featureFlags } = useStore();
 
-  const activeItems = marqueeAnnouncements.filter((item) => item.isEnabled);
+  const activeItems = marqueeAnnouncements.filter((item) => {
+    if (!item.isEnabled) return false;
+    const text = (item.text || '').toLowerCase();
+    const tag = (item.tag || '').toLowerCase();
+    if (!featureFlags.canUseCart && /vietqr|bill cọc|thanh toán|chuyển khoản|đặt đơn/.test(text + ' ' + tag)) {
+      return false;
+    }
+    if (!featureFlags.canUseVouchers && /voucher|freeship30k|freeship15k|mã giảm/.test(text + ' ' + tag)) {
+      return false;
+    }
+    if (!featureFlags.canUseFlashSale && /flash sale|giảm giá|khuyến mãi|ưu đãi/.test(tag)) {
+      return false;
+    }
+    return true;
+  });
 
   if (activeItems.length === 0) return null;
 
@@ -22,14 +36,14 @@ export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ onOpenPopup, isScr
           ? 'bg-white/40 backdrop-blur-md border border-white/45 shadow-none'
           : 'glass-nav-luminous'
       }`}>
-        {/* Left Indicator Pill (Màu đỏ cam thương mại điện tử nổi bật chuẩn V&V Florielle) */}
+        {/* Left Indicator Pill */}
         <div
-          onClick={() => onOpenPopup && onOpenPopup('promotions')}
+          onClick={() => onOpenPopup && onOpenPopup(featureFlags.canUseFlashSale ? 'promotions' : 'guarantee')}
           className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-gradient-to-r from-[#ee4d2d] to-[#f97316] text-white text-[11px] font-bold shadow-md shadow-orange-500/25 shrink-0 cursor-pointer hover:scale-105 transition-transform"
-          title="Xem chi tiết các chương trình khuyến mãi"
+          title={featureFlags.canUseFlashSale ? 'Xem chi tiết các chương trình khuyến mãi' : 'Xem thông tin và cam kết chất lượng'}
         >
           <Megaphone className="w-3.5 h-3.5 animate-pulse text-amber-200" />
-          <span className="hidden sm:inline">ƯU ĐÃI &amp; TIN NỔI BẬT</span>
+          <span className="hidden sm:inline">{featureFlags.canUseFlashSale ? 'ƯU ĐÃI & TIN NỔI BẬT' : 'TIN NỔI BẬT'}</span>
           <span className="sm:hidden">TIN MỚI</span>
         </div>
 
@@ -40,10 +54,10 @@ export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ onOpenPopup, isScr
               <div
                 key={`${item.id}-${idx}`}
                 onClick={() => {
-                  if (item.text.includes('FREESHIP30K') || item.text.includes('Voucher')) {
+                  if (featureFlags.canUseVouchers && (item.text.includes('FREESHIP30K') || item.text.includes('Voucher'))) {
                     if (onOpenPopup) onOpenPopup('voucher');
                   } else if (onOpenPopup) {
-                    onOpenPopup('promotions');
+                    onOpenPopup(featureFlags.canUseFlashSale ? 'promotions' : 'guarantee');
                   }
                 }}
                 className="inline-flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer hover:text-[#ee4d2d] transition-colors group/item"

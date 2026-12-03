@@ -45,7 +45,8 @@ export const AuthModal: React.FC = () => {
     showToast,
     settings,
     adminEmail,
-    logSecurityEvent
+    logSecurityEvent,
+    featureFlags
   } = useStore();
 
   useBodyScrollLock(isAuthModalOpen);
@@ -506,7 +507,11 @@ export const AuthModal: React.FC = () => {
               <h3 className="font-bold text-base text-slate-900">Đăng Ký Thành Viên V&V</h3>
               <div className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Tặng 10 điểm khởi đầu & Voucher FREESHIP30K</span>
+                <span>
+                  {featureFlags.canUseVouchers
+                    ? 'Tặng 10 điểm khởi đầu & Voucher FREESHIP30K'
+                    : 'Lưu bộ sưu tập hoa yêu thích & ưu đãi thành viên'}
+                </span>
               </div>
             </div>
 
