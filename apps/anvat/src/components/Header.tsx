@@ -73,6 +73,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
     dismissBannerNotification,
     pointsCelebrationModal,
     dismissPointsCelebrationModal,
+    featureFlags,
     testCuteVoice
   } = useStore();
 
@@ -384,6 +385,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                           </div>
                         ) : (
                           <div className="p-3 text-left space-y-2.5">
+                            {featureFlags.canUseVouchers && (
                             <div className="p-3 rounded-2xl bg-gradient-to-tr from-amber-50 via-orange-50 to-yellow-100/60 border border-amber-200/90 shadow-xs">
                               <div className="flex items-center gap-1.5 font-bold text-xs text-amber-950">
                                 <Gift className="w-4 h-4 text-orange-600 shrink-0" />
@@ -393,9 +395,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                                 Nhập mã <strong className="font-black text-amber-950 bg-amber-200/80 px-1 py-0.2 rounded">ANVATNEW</strong> giảm 20.000đ cho đơn đầu tiên hoặc <strong className="font-black text-amber-950 bg-amber-200/80 px-1 py-0.2 rounded">FREESHIP15K</strong> hôm nay!
                               </p>
                             </div>
+                            )}
                             <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-slate-500 text-[10.5px] leading-snug flex items-center gap-2">
                               <Sparkles className="w-4 h-4 text-orange-600 shrink-0" />
-                              <span>Tiến độ nấu món &amp; giao hàng sẽ được cập nhật liên tục tại đây sau khi bạn đặt món.</span>
+                              <span>
+                                {featureFlags.canUseCart
+                                  ? 'Tiến độ nấu món & giao hàng sẽ được cập nhật liên tục tại đây sau khi bạn đặt món.'
+                                  : 'Chào mừng bạn khám phá thực đơn Lẩu, Mỳ Cay, Ăn Vặt Bummi! Lưu món yêu thích vào Tài khoản hoặc nhắn Zalo để được tư vấn!'}
+                              </span>
                             </div>
                           </div>
                         )
@@ -447,11 +454,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="flex items-center justify-center cursor-pointer select-none group transition-transform hover:scale-105 active:scale-95 p-1"
-                title={`${settings.name || 'Quán Ăn Vặt VV'} - Món ngon giới trẻ, mỳ cay & lẩu mini ship nóng`}
+                title={`${settings.name || 'Bummi'} - Món ngon giới trẻ, mỳ cay & lẩu mini ship nóng`}
               >
                 <img
                   src={settings.logoHorizontalUrl || '/tiem-an-vat/logo.png'}
-                  alt={settings.name || "Quán Ăn Vặt VV"}
+                  alt={settings.name || "Bummi"}
                   className="h-10 min-[375px]:h-11 sm:h-14 w-auto max-w-[170px] sm:max-w-[240px] object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.12)] transition-transform duration-300"
                 />
               </button>
@@ -459,7 +466,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
 
             {/* Cụm 3 (Bên phải): Cụm tài khoản & Admin (Kích thước bằng đúng Cụm 1 bên trái để cân đối tuyệt đối) */}
             <div className="flex items-center justify-end shrink-0 z-10">
-              {customer && (
+              {customer && featureFlags.canUseAccounts && (
                 <div className={`h-10 min-[375px]:h-11 w-[76px] min-[375px]:w-[86px] px-1 min-[375px]:px-1.5 rounded-full shrink-0 flex items-center justify-between ${clusterGlassClass}`}>
                   <button
                     type="button"
@@ -546,7 +553,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 </div>
               )}
 
-              {!customer && !isAdmin && (
+              {!customer && !isAdmin && featureFlags.canUseAccounts && (
                 <button
                   onClick={() => {
                     setAuthModalMode('customer');
@@ -670,11 +677,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="flex items-center shrink-0 cursor-pointer select-none group py-0.5 px-0.5 transition-transform hover:scale-[1.03] active:scale-95"
-              title={`${settings.name || 'Quán Ăn Vặt VV'} - Món ngon giới trẻ, mỳ cay & lẩu mini ship nóng`}
+              title={`${settings.name || 'Bummi'} - Món ngon giới trẻ, mỳ cay & lẩu mini ship nóng`}
             >
               <img
                 src={settings.logoHorizontalUrl || '/tiem-an-vat/logo.png'}
-                alt={settings.name || "Quán Ăn Vặt VV"}
+                alt={settings.name || "Bummi"}
                 className="h-9 md:h-10 lg:h-16 xl:h-20 w-auto object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)] transition-transform duration-300"
               />
             </div>
@@ -697,7 +704,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   ? 'text-orange-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                   : 'text-slate-700 hover:text-orange-700 hover:bg-white/40'
               }`}
-              title="Về trang chủ Quán Ăn Vặt VV"
+              title="Về trang chủ Bummi"
             >
               <img src="/tiem-an-vat/icons/icon-home-3d.png" alt="Trang chủ" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden xl:inline">Trang Chủ</span>
@@ -925,7 +932,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   ? 'text-emerald-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                   : 'text-slate-700 hover:text-emerald-700 hover:bg-white/40'
               }`}
-              title="Về thương hiệu Quán Ăn Vặt VV"
+              title="Về thương hiệu Bummi"
             >
               <img src="/tiem-an-vat/icons/icon-store-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden lg:inline">Giới Thiệu</span>
@@ -1090,6 +1097,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                             </div>
                           ) : (
                             <div className="p-3 text-left space-y-2.5">
+                              {featureFlags.canUseVouchers && (
                               <div className="p-3 rounded-2xl bg-gradient-to-tr from-orange-50 via-amber-50 to-orange-100/60 border border-orange-200/90 shadow-xs">
                                 <div className="flex items-center gap-1.5 font-bold text-xs text-orange-950">
                                   <Gift className="w-4 h-4 text-orange-600 shrink-0" />
@@ -1099,9 +1107,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                                   Nhập mã <strong className="font-black text-orange-950 bg-orange-200/80 px-1 py-0.2 rounded">ANVATNEW</strong> giảm 20.000đ cho đơn đầu tiên hôm nay!
                                 </p>
                               </div>
+                              )}
                               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-slate-500 text-[10.5px] leading-snug flex items-center gap-2">
                                 <UtensilsCrossed className="w-4 h-4 text-orange-600 shrink-0" />
-                                <span>Tiến độ nấu món &amp; giao hỏa tốc sẽ được cập nhật liên tục tại đây sau khi bạn đặt món.</span>
+                                <span>
+                                  {featureFlags.canUseCart
+                                    ? 'Tiến độ nấu món & giao hỏa tốc sẽ được cập nhật liên tục tại đây sau khi bạn đặt món.'
+                                    : 'Chào mừng bạn khám phá thực đơn Lẩu, Mỳ Cay, Ăn Vặt Bummi! Lưu món yêu thích vào Tài khoản hoặc nhắn Zalo để được tư vấn!'}
+                                </span>
                               </div>
                             </div>
                           )
@@ -1145,7 +1158,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               </div>
 
               {/* Customer Account Button (Shown when Customer is logged in) */}
-              {customer && (
+              {customer && featureFlags.canUseAccounts && (
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     onClick={() => setCurrentView('customer')}
@@ -1172,7 +1185,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               )}
 
               {/* Guest Login (When neither Customer nor Admin is logged in - Admin login is kept discreet like phototiinlove) */}
-              {!customer && !isAdmin && (
+              {!customer && !isAdmin && featureFlags.canUseAccounts && (
                 <button
                   onClick={() => {
                     setAuthModalMode('customer');

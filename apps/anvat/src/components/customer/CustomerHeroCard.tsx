@@ -17,7 +17,8 @@ import {
   Edit2,
   Cake,
   Eye,
-  EyeOff
+  EyeOff,
+  Heart
 } from 'lucide-react';
 
 interface CustomerHeroCardProps {
@@ -28,8 +29,8 @@ interface CustomerHeroCardProps {
   onOpenChangePass: () => void;
   onStartOtpVerification: () => void;
   onOpenChangeIdentity: (mode: 'phone' | 'email') => void;
-  onSwitchTab: (tab: 'orders' | 'rewards' | 'privacy') => void;
-  activeTab: 'orders' | 'rewards' | 'privacy';
+  onSwitchTab: (tab: 'orders' | 'collection' | 'rewards' | 'privacy') => void;
+  activeTab: 'orders' | 'collection' | 'rewards' | 'privacy';
 }
 
 export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
@@ -43,7 +44,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
   onSwitchTab,
   activeTab
 }) => {
-  const { settings } = useStore();
+  const { settings, featureFlags, savedCollectionProducts } = useStore();
   const pointValueVnd = Math.max(1, settings?.pointValueVnd || 1000);
   const [showFullContact, setShowFullContact] = useState(false);
 
@@ -209,17 +210,40 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
           </div>
 
           <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-slate-500">Đổi voucher giảm món &amp; freeship</span>
-            <button
-              onClick={() => onSwitchTab('rewards')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'rewards'
-                  ? 'bg-orange-600 text-white shadow-sm'
-                  : 'bg-orange-100 text-orange-800 hover:bg-orange-200'
-              }`}
-            >
-              Đổi Mã Ngay →
-            </button>
+            {featureFlags.canUseVouchers ? (
+              <>
+                <span className="text-[11px] text-slate-500">Đổi voucher giảm món &amp; freeship</span>
+                <button
+                  onClick={() => onSwitchTab('rewards')}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    activeTab === 'rewards'
+                      ? 'bg-orange-600 text-white shadow-sm'
+                      : 'bg-orange-100 text-orange-800 hover:bg-orange-200'
+                  }`}
+                >
+                  Đổi Mã Ngay →
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="text-[11px] text-slate-500 flex items-center gap-1">
+                  <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
+                  <span>Đã lưu <strong>{savedCollectionProducts.length}</strong> món Bummi vào Bộ sưu tập</span>
+                </span>
+                {featureFlags.canUseCollection && (
+                  <button
+                    onClick={() => onSwitchTab('collection')}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      activeTab === 'collection'
+                        ? 'bg-rose-600 text-white shadow-sm'
+                        : 'bg-rose-50 text-rose-700 hover:bg-rose-100'
+                    }`}
+                  >
+                    Xem Bộ Sưu Tập →
+                  </button>
+                )}
+              </>
+            )}
           </div>
         </div>
       </div>

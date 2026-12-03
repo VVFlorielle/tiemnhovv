@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Order } from '../../types';
+import { useStore } from '../../context/StoreContext';
 
 interface ManagementRecentOrdersProps {
   orders: Order[];
@@ -19,6 +20,8 @@ export const ManagementRecentOrders: React.FC<ManagementRecentOrdersProps> = ({
   onApproveDeposit,
   formatPrice
 }) => {
+  const { featureFlags } = useStore();
+  if (featureFlags.isCatalogueMode || !featureFlags.canUseCart) return null;
   return (
     <div className="p-5 sm:p-6 rounded-[28px] bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">

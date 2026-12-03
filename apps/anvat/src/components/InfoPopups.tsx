@@ -17,6 +17,7 @@ import {
   AppDownloadModalContent
 } from './popups/PromotionsAndAppModals';
 import { useBodyScrollLock } from '../utils/scrollLock';
+import { useStore } from '../context/StoreContext';
 
 export type PopupType =
   | 'guarantee'
@@ -39,6 +40,7 @@ interface InfoPopupsProps {
 }
 
 export const InfoPopups: React.FC<InfoPopupsProps> = ({ activePopup, onClose }) => {
+  const { featureFlags } = useStore();
   useBodyScrollLock(Boolean(activePopup));
   if (!activePopup) return null;
 
@@ -85,8 +87,8 @@ export const InfoPopups: React.FC<InfoPopupsProps> = ({ activePopup, onClose }) 
           {activePopup === 'locations' && <LocationsModalContent onClose={onClose} />}
           {activePopup === 'services' && <ServicesModalContent onClose={onClose} />}
           {activePopup === 'about' && <AboutUsModalContent onClose={onClose} />}
-          {activePopup === 'voucher' && <VouchersModalContent onClose={onClose} />}
-          {activePopup === 'promotions' && <PromotionsModalContent onClose={onClose} />}
+          {activePopup === 'voucher' && featureFlags.canUseVouchers && <VouchersModalContent onClose={onClose} />}
+          {activePopup === 'promotions' && (featureFlags.canUseFlashSale || featureFlags.canUseVouchers) && <PromotionsModalContent onClose={onClose} />}
           {activePopup === 'app-download' && <AppDownloadModalContent onClose={onClose} />}
         </div>
       </div>

@@ -163,7 +163,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
 
   const [draftAbout, setDraftAbout] = useState({
     badge: 'CÂU CHUYỆN THƯƠNG HIỆU',
-    title: 'Quán Ăn Vặt VV - Hương Vị Đậm Đà Khó Quên',
+    title: 'Bummi - Hương Vị Đậm Đà Khó Quên',
     subtitle: 'Từng món ăn được chế biến nóng hổi, nguyên liệu tươi sạch, trọn vẹn hương vị ăn vặt giới trẻ',
     floristBadge: 'ĐỘI NGŨ ĐẦU BẾP',
     floristTitle: 'Bếp Trưởng Tâm Huyết',
@@ -171,7 +171,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
   });
 
   const [draftContact, setDraftContact] = useState({
-    badge: 'KẾT NỐI VỚI QUÁN ĂN VẶT VV',
+    badge: 'KẾT NỐI VỚI BUMMI',
     title: 'Cửa Hàng Ăn Vặt & Bếp Giao Nóng Hỏa Tốc',
     hotline: '0906.721.442',
     address: '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội',
@@ -180,18 +180,18 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
   });
 
   const [draftFooter, setDraftFooter] = useState({
-    brandName: 'Quán Ăn Vặt VV - Món Ngon Nóng Hổi',
+    brandName: 'Bummi - Món Ngon Nóng Hổi',
     slogan: 'Mỳ cay, mỳ trộn, lẩu mini, trà trái cây - Giao hỏa tốc 15 - 35 phút',
     hotlineText: 'Hotline CSKH: 0906.721.442',
-    copyright: '© 2026 Quán Ăn Vặt VV. Bản quyền thuộc về Quán Ăn Vặt VV.'
+    copyright: '© 2026 Bummi. Bản quyền thuộc về Bummi.'
   });
 
   const [draftBranding, setDraftBranding] = useState({
-    brandName: 'Quán Ăn Vặt VV',
+    brandName: 'Bummi',
     brandSlogan: 'Ăn vặt thả ga - Đậm đà chuẩn vị',
     primaryColor: '#ea580c',
     accentColor: '#f59e0b',
-    mascotName: 'Bé Bếp VV 🍜'
+    mascotName: 'Bé Bếp Bummi 🍜'
   });
 
   // Section Visibility Map
@@ -257,7 +257,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
       key: 'about',
       label: 'Giới Thiệu Quán Ăn (About)',
       icon: '🏮',
-      description: 'Câu chuyện thương hiệu Quán Ăn Vặt VV, tâm huyết đầu bếp và tiêu chuẩn nguyên liệu sạch',
+      description: 'Câu chuyện thương hiệu Bummi, tâm huyết đầu bếp và tiêu chuẩn nguyên liệu sạch',
       itemCount: 2
     },
     {
@@ -278,7 +278,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
       key: 'branding',
       label: 'Nhận Diện Thương Hiệu (Branding)',
       icon: '🎨',
-      description: 'Tên thương hiệu, slogan quán ăn, màu sắc nhận diện và linh vật Bé Bếp VV 🍜',
+      description: 'Tên thương hiệu, slogan quán ăn, màu sắc nhận diện và linh vật Bé Bếp Bummi 🍜',
       itemCount: 2
     }
   ];
@@ -306,7 +306,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
       { id: 'articlesList', label: 'Danh Sách Bài Viết Ẩm Thực', icon: '📖' }
     ],
     about: [
-      { id: 'aboutStory', label: 'Câu Chuyện Quán Ăn Vặt VV', icon: '🏮' },
+      { id: 'aboutStory', label: 'Câu Chuyện Bummi', icon: '🏮' },
       { id: 'aboutFlorist', label: 'Đội Ngũ Bếp Trưởng Tâm Huyết', icon: '🍳' }
     ],
     contact: [
@@ -319,7 +319,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
     ],
     branding: [
       { id: 'brandIdentity', label: 'Tên Thương Hiệu & Slogan Quán', icon: '🏷️' },
-      { id: 'brandMascot', label: 'Linh Vật Bé Bếp VV 🍜', icon: '🍳' }
+      { id: 'brandMascot', label: 'Linh Vật Bé Bếp Bummi 🍜', icon: '🍳' }
     ]
   };
 
@@ -436,7 +436,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                 <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-900 text-white p-6 sm:p-10 shadow-md">
                   <div className="relative z-10 max-w-xl space-y-3">
                     <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-500/20 text-orange-300 border border-orange-400/30">
-                      {draftHero.badge || 'Quán Ăn Vặt VV - Hà Nội'}
+                      {draftHero.badge || 'Bummi - Hà Nội'}
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight text-white">
                       {draftHero.title || 'Món Ngon Đậm Vị - Ăn Vặt Cực Mê'}
@@ -726,7 +726,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                   Bí Quyết Thưởng Thức Món Ăn Chuẩn Vị &amp; Review Món Hot
                 </h3>
                 <p className="text-xs text-slate-600">
-                  Chia sẻ từ đầu bếp và đội ngũ Quán Ăn Vặt VV Hà Nội.
+                  Chia sẻ từ đầu bếp và đội ngũ Bummi Hà Nội.
                 </p>
               </div>
             </CmsPreviewTarget>
@@ -919,7 +919,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                 value={draftHero.badge || ''}
                 onChange={(e) => setDraftHero({ ...draftHero, badge: e.target.value })}
                 className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-emerald-600"
-                placeholder="Quán Ăn Vặt VV..."
+                placeholder="Bummi..."
               />
             </div>
             <div>
@@ -1150,7 +1150,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               Khu vực 4 cam kết chất lượng món ăn (Giao nóng 15-35p, nguyên liệu tươi sạch, đóng gói hộp giữ nhiệt, đổi trả bù món 15p).
             </p>
             <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
-              <p className="font-bold">✅ Tiêu chuẩn cam kết Quán Ăn Vặt VV</p>
+              <p className="font-bold">✅ Tiêu chuẩn cam kết Bummi</p>
               <p className="text-[11px] text-emerald-800">
                 Hiển thị nổi bật giúp tăng 45% tỷ lệ chốt đơn và sự tin cậy của khách hàng đặt món online.
               </p>

@@ -199,7 +199,7 @@ export const CustomerReviewsSection: React.FC = () => {
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight leading-tight">
             Khách Hàng Nói Gì Về{' '}
             <span className="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 bg-clip-text text-transparent">
-              Quán Ăn Vặt VV
+              Bummi
             </span>
             ?
           </h2>
@@ -809,7 +809,7 @@ export const CustomerReviewsSection: React.FC = () => {
                 <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/90 to-teal-50/70 border border-emerald-200 text-xs text-slate-700 space-y-1.5 shadow-2xs">
                   <div className="flex items-center gap-2 font-bold text-emerald-900 text-xs sm:text-sm">
                     <Store className="w-4 h-4 text-orange-600 shrink-0" />
-                    <span>Phản hồi từ Quán Ăn Vặt VV:</span>
+                    <span>Phản hồi từ Bummi:</span>
                   </div>
                   <p className="text-slate-700 text-xs sm:text-[13px] leading-relaxed italic pl-6">
                     "{selectedReviewDetail.adminReply}"
@@ -845,7 +845,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     </span>
                   </h4>
                   <p className="text-[10px] sm:text-xs text-slate-500 truncate hidden sm:block">
-                    🍜 Đánh giá có tâm từ thực khách đã đặt món và có phản hồi chính thức từ Quán Ăn Vặt VV
+                    🍜 Đánh giá có tâm từ thực khách đã đặt món và có phản hồi chính thức từ Bummi
                   </p>
                 </div>
               </div>

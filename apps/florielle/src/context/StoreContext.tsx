@@ -31,7 +31,8 @@ import {
   CustomerReview,
   ReviewStatus,
   FlowerFulfillmentType,
-  CustomerCancelledOrderSummary
+  CustomerCancelledOrderSummary,
+  StoreFeatureFlags
 } from '../types';
 import {
   INITIAL_CATEGORIES,
@@ -98,6 +99,8 @@ import {
   deleteProductFromNeon,
   postAdminAlertToNeon,
   fetchAdminAlertsFromNeon,
+  fetchStoreFeatureFlagsFromNeon,
+  pushStoreFeatureFlagsToNeon,
   checkNeonHealth,
   triggerSmartWakeup,
   isStoreOperatingHours,
@@ -401,9 +404,13 @@ interface StoreContextType {
     expiryDays?: number;
   }) => { success: boolean; code?: string; message: string; grantedCount: number };
 
-  // Shop Settings
+  // Shop Settings & BCT Compliance Feature Flags
   settings: ShopSettings;
   updateSettings: (newSettings: Partial<ShopSettings>) => void;
+  featureFlags: StoreFeatureFlags;
+  savedCollectionProducts: FlowerProduct[];
+  isProductInCollection: (productId: string) => boolean;
+  toggleProductInCollection: (productId: string) => boolean;
 
   // Weather Assistant & Admin Mascot Surcharges & Shift Hours
   weatherState: WeatherState;
@@ -801,6 +808,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const setIsCartOpen = (open: boolean) => {
+    if (open && !featureFlags.canUseCart) {
+      _setIsCartOpen(false);
+      showToast('Website đang ở Chế độ Trưng bày. Bạn có thể lưu mẫu vào Bộ sưu tập hoặc nhắn Zalo tư vấn!', 'info');
+      return;
+    }
     _setIsCartOpen(open);
     if (open) {
       syncBrowserUrl(currentView, selectedCategory, selectedProduct, true, activeAdminTab, 'push');
@@ -1192,7 +1204,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       // 1. Cart
       if (cleanPath === '/gio-hang' || hash === '#cart' || hash === '#gio-hang') {
-        _setIsCartOpen(true);
+        _setIsCartOpen((settings.siteComplianceMode || 'CATALOGUE') !== 'CATALOGUE' && settings.enableCartAndOrdering !== false);
         _setSelectedProduct(null);
         setTimeout(() => { isPopStateRef.current = false; }, 50);
         return;
@@ -1388,6 +1400,63 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       fontFamily: settings?.fontFamily
     });
   }, [settings?.primaryColor, settings?.secondaryColor, settings?.fontFamily]);
+
+  // Compute runtime feature flags (locked cleanly when in CATALOGUE safe mode)
+  const featureFlags = useMemo<StoreFeatureFlags>(() => {
+    const isCatalogueMode = (settings.siteComplianceMode || 'CATALOGUE') === 'CATALOGUE';
+    const canUseAccounts = settings.enableCustomerAccounts !== false;
+    return {
+      isCatalogueMode,
+      canUseCart: !isCatalogueMode && settings.enableCartAndOrdering !== false,
+      canUseCollection: canUseAccounts && settings.enableWishlistCollection !== false,
+      canUseFlashSale: !isCatalogueMode && settings.enableFlashSaleCampaigns !== false,
+      canUseVouchers: !isCatalogueMode && settings.enableVoucherSystem !== false,
+      canUseAccounts,
+      canUseAiAssistant: settings.enableAiAssistant !== false
+    };
+  }, [
+    settings.siteComplianceMode,
+    settings.enableCartAndOrdering,
+    settings.enableWishlistCollection,
+    settings.enableFlashSaleCampaigns,
+    settings.enableVoucherSystem,
+    settings.enableCustomerAccounts,
+    settings.enableAiAssistant
+  ]);
+
+  // Force close CartDrawer immediately if cart is disabled
+  useEffect(() => {
+    if (!featureFlags.canUseCart && isCartOpen) {
+      _setIsCartOpen(false);
+    }
+  }, [featureFlags.canUseCart, isCartOpen]);
+
+  // Sync Store Compliance Mode & Feature Flags across devices via Neon
+  useEffect(() => {
+    let active = true;
+    fetchStoreFeatureFlagsFromNeon().then((remoteCfg) => {
+      if (!active || !remoteCfg) return;
+      setSettings((prev) => {
+        const next: ShopSettings = {
+          ...prev,
+          ...(remoteCfg.siteComplianceMode ? { siteComplianceMode: remoteCfg.siteComplianceMode } : {}),
+          ...(typeof remoteCfg.enableCartAndOrdering === 'boolean' ? { enableCartAndOrdering: remoteCfg.enableCartAndOrdering } : {}),
+          ...(typeof remoteCfg.enableWishlistCollection === 'boolean' ? { enableWishlistCollection: remoteCfg.enableWishlistCollection } : {}),
+          ...(typeof remoteCfg.enableFlashSaleCampaigns === 'boolean' ? { enableFlashSaleCampaigns: remoteCfg.enableFlashSaleCampaigns } : {}),
+          ...(typeof remoteCfg.enableVoucherSystem === 'boolean' ? { enableVoucherSystem: remoteCfg.enableVoucherSystem } : {}),
+          ...(typeof remoteCfg.enableCustomerAccounts === 'boolean' ? { enableCustomerAccounts: remoteCfg.enableCustomerAccounts } : {}),
+          ...(typeof remoteCfg.enableAiAssistant === 'boolean' ? { enableAiAssistant: remoteCfg.enableAiAssistant } : {}),
+          ...(typeof remoteCfg.bctVerifiedBadgeUrl === 'string' ? { bctVerifiedBadgeUrl: remoteCfg.bctVerifiedBadgeUrl } : {}),
+          ...(typeof remoteCfg.businessOwnerInfo === 'string' ? { businessOwnerInfo: remoteCfg.businessOwnerInfo } : {})
+        };
+        localStorage.setItem('vvf_settings', JSON.stringify(next));
+        return next;
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Automatically sync browser tab icon (Favicon) when settings.faviconUrl changes
   useEffect(() => {
@@ -2060,6 +2129,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Draft expiry watcher (24h / 23:59 campaign end), single latest 6h web/PWA reminder, & 7d/30d auto-cleanup
   useEffect(() => {
+    if (!featureFlags.canUseCart && !featureFlags.canUseVouchers && !featureFlags.canUseFlashSale) {
+      return;
+    }
+
     const runOrderLifecycleSweep = () => {
       const now = Date.now();
       let changed = false;
@@ -2069,7 +2142,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       const simConfig = { isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated };
 
-      const nextOrders = orders
+      const nextOrders = !featureFlags.canUseCart ? orders : orders
         .map((ord) => {
           const isUnpaidFull =
             Boolean(ord.isUnpaidFullDraft) &&
@@ -2154,7 +2227,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         .filter(Boolean) as Order[];
 
       // Also sync active flash/special voucher cleanup in customer wallet when window closes
-      if (customer?.userVouchers?.length) {
+      if ((featureFlags.canUseVouchers || featureFlags.canUseFlashSale) && customer?.userVouchers?.length) {
         const cleanedVouchers = customer.userVouchers.filter((v) => {
           if (v.isUsed) return true; // Keep locked/history records synced cleanly
           return isVoucherCurrentlyActive(v, simConfig, now);
@@ -2196,7 +2269,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     runOrderLifecycleSweep();
     const timer = setInterval(runOrderLifecycleSweep, 15000);
     return () => clearInterval(timer);
-  }, [orders, customer?.id, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
+  }, [
+    orders,
+    customer?.id,
+    isDoubleDaySimulated,
+    isFlashSaleSimulated,
+    isHolidaySimulated,
+    featureFlags.canUseCart,
+    featureFlags.canUseVouchers,
+    featureFlags.canUseFlashSale
+  ]);
 
   const testCuteVoice = () => {
     playNotificationChime();
@@ -2409,6 +2491,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     openDrawer = false,
     isFlashDeal = false
   ) => {
+    if (!featureFlags.canUseCart) {
+      showToast('Website đang ở Chế độ Trưng bày. Bạn có thể lưu mẫu vào Bộ sưu tập hoặc nhắn Zalo để được tư vấn!', 'info');
+      return;
+    }
     setCart((prev) => {
       const idx = prev.findIndex((item) => item.product.id === product.id);
       if (idx > -1) {
@@ -3850,6 +3936,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const reorderFullOrder = (items: Order['items'], cardMessage = '') => {
+    if (!featureFlags.canUseCart) {
+      showToast('Chức năng đặt lại đơn tạm ẩn ở Chế độ Trưng bày.', 'info');
+      return;
+    }
     if (!items || items.length === 0) return;
     let addedCount = 0;
     const skippedNames: string[] = [];
@@ -4564,6 +4654,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const saveCustomerVoucher = (newVoucher: UserVoucher): boolean => {
+    if (!featureFlags.canUseVouchers) return false;
     if (!customer) {
       showToast('🌸 Vui lòng đăng nhập số điện thoại để lưu ưu đãi vào ví hội viên nha!', 'info');
       setIsAuthModalOpen(true);
@@ -4734,6 +4825,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const redeemVoucherWithPoints = (promotionId: string): boolean => {
+    if (!featureFlags.canUseVouchers) return false;
     const promo = promotions.find((p) => p.id === promotionId);
     if (!promo || !promo.pointsToRedeem) return false;
 
@@ -4795,6 +4887,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     voucherScope: 'FLOWER' | 'SHIPPING';
     promo?: PromotionItem;
   } => {
+    if (!featureFlags.canUseVouchers) {
+      return { valid: false, reason: 'Chức năng Voucher đang tạm tắt.', discountAmount: 0, voucherScope: 'FLOWER' };
+    }
     const code = voucherCode.trim().toUpperCase();
     const promo = promotions.find((p) => p.code.toUpperCase() === code);
 
@@ -5763,8 +5858,70 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const updateSettings = (newSettings: Partial<ShopSettings>) => {
-    setSettings((prev) => ({ ...prev, ...newSettings }));
+    setSettings((prev) => {
+      const next = { ...prev, ...newSettings };
+      localStorage.setItem('vvf_settings', JSON.stringify(next));
+      const complianceKeys = [
+        'siteComplianceMode',
+        'enableCartAndOrdering',
+        'enableWishlistCollection',
+        'enableFlashSaleCampaigns',
+        'enableVoucherSystem',
+        'enableCustomerAccounts',
+        'enableAiAssistant',
+        'bctVerifiedBadgeUrl',
+        'businessOwnerInfo'
+      ];
+      if (complianceKeys.some((k) => k in newSettings)) {
+        pushStoreFeatureFlagsToNeon({
+          siteComplianceMode: next.siteComplianceMode || 'CATALOGUE',
+          enableCartAndOrdering: next.enableCartAndOrdering !== false,
+          enableWishlistCollection: next.enableWishlistCollection !== false,
+          enableFlashSaleCampaigns: next.enableFlashSaleCampaigns !== false,
+          enableVoucherSystem: next.enableVoucherSystem !== false,
+          enableCustomerAccounts: next.enableCustomerAccounts !== false,
+          enableAiAssistant: next.enableAiAssistant !== false,
+          bctVerifiedBadgeUrl: next.bctVerifiedBadgeUrl || '',
+          businessOwnerInfo: next.businessOwnerInfo || ''
+        }).catch(() => {});
+      }
+      return next;
+    });
     showToast('Đã lưu cấu hình cửa hàng!', 'success');
+  };
+
+  const savedCollectionProducts = useMemo(() => {
+    if (!featureFlags.canUseCollection || !customer?.savedCollectionProductIds?.length) return [];
+    const idSet = new Set(customer.savedCollectionProductIds);
+    return products.filter((p) => idSet.has(p.id));
+  }, [featureFlags.canUseCollection, customer?.savedCollectionProductIds, products]);
+
+  const isProductInCollection = (productId: string): boolean => {
+    if (!featureFlags.canUseCollection || !customer?.savedCollectionProductIds) return false;
+    return customer.savedCollectionProductIds.includes(productId);
+  };
+
+  const toggleProductInCollection = (productId: string): boolean => {
+    if (!featureFlags.canUseCollection) {
+      showToast('Tính năng Bộ sưu tập hiện đang tạm tắt.', 'info');
+      return false;
+    }
+    if (!customer) {
+      showToast('🌸 Vui lòng đăng nhập Tài khoản hội viên để lưu & xem Bộ sưu tập mẫu yêu thích nhé!', 'info');
+      setAuthModalMode('customer');
+      setIsAuthModalOpen(true);
+      return false;
+    }
+    const existing = customer.savedCollectionProductIds || [];
+    const alreadySaved = existing.includes(productId);
+    const nextIds = alreadySaved ? existing.filter((id) => id !== productId) : [productId, ...existing];
+    setCustomer((prev) => (prev ? { ...prev, savedCollectionProductIds: nextIds } : null));
+    setCustomers((prev) => prev.map((c) => (c.id === customer.id ? { ...c, savedCollectionProductIds: nextIds } : c)));
+    showToast(
+      alreadySaved ? 'Đã xóa mẫu khỏi Bộ sưu tập cá nhân.' : '❤️ Đã lưu vào Bộ sưu tập (Xem trong Tài khoản của tôi)!',
+      alreadySaved ? 'info' : 'success'
+    );
+    return !alreadySaved;
   };
 
   const updateHeroConfig = (cfg: Partial<HeroBannerConfig>) => {
@@ -5942,6 +6099,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         grantPrivilegeVoucher,
         settings,
         updateSettings,
+        featureFlags,
+        savedCollectionProducts,
+        isProductInCollection,
+        toggleProductInCollection,
         weatherState,
         updateWeatherState,
         updateAdminWeatherMascotIcon,

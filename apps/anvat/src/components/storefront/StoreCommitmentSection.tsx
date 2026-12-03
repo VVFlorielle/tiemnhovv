@@ -6,7 +6,7 @@ export const StoreCommitmentSection: React.FC = () => {
       <div className="glass-panel p-8 bg-gradient-to-r from-amber-50/70 via-white/80 to-orange-50/70 rounded-[32px] border border-white/80">
         <div className="text-center max-w-xl mx-auto mb-8">
           <h3 className="text-lg font-bold text-slate-900">
-            Quy Trình Phục Vụ Tại Quán Ăn Vặt VV
+            Quy Trình Phục Vụ Tại Bummi
           </h3>
           <p className="text-xs text-slate-500 mt-1">
             Nóng hổi, siêu tốc và cam kết chuẩn vệ sinh an toàn thực phẩm

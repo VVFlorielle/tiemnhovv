@@ -473,3 +473,30 @@ export async function fetchAdminAlertsFromNeon(): Promise<AdminAlertItem[]> {
     return [];
   }
 }
+
+export async function fetchStoreFeatureFlagsFromNeon(): Promise<Record<string, any> | null> {
+  try {
+    const res = await fetch(`${NEON_API_BASE}/store-config?storeCode=${CURRENT_STORE_CODE}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' }
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.config && typeof data.config === 'object' ? data.config : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function pushStoreFeatureFlagsToNeon(config: Record<string, any>): Promise<boolean> {
+  try {
+    const res = await fetch(`${NEON_API_BASE}/store-config`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ storeCode: CURRENT_STORE_CODE, config })
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}

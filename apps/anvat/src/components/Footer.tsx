@@ -19,7 +19,8 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
-  const { settings, setSelectedCategory, setCurrentView } = useStore();
+  const { settings, setSelectedCategory, setCurrentView, featureFlags } = useStore();
+  const zaloHref = `https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`;
 
   return (
     <footer className="mt-4 pb-24 md:pb-10 text-slate-600 select-none">
@@ -109,7 +110,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               <div>
                 <img
                   src={settings.logoVerticalUrl || settings.logoHorizontalUrl || '/tiem-an-vat/logo.png'}
-                  alt={settings.name || "Quán Ăn Vặt VV"}
+                  alt={settings.name || "Bummi"}
                   className="h-5 min-[375px]:h-6 sm:h-9 w-auto object-contain mb-1"
                 />
                 <div className="font-black text-[10px] min-[375px]:text-[11.5px] sm:text-base text-slate-900 tracking-tight flex items-center gap-1">
@@ -207,7 +208,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               </div>
             </div>
 
-            {/* Card 3: Khung Thông Tin Thanh Toán Quét QR */}
+            {/* Card 3: Chế độ Bán hàng = Quét VietQR | Chế độ Trưng bày = Thời gian mở cửa & Tư vấn */}
+            {featureFlags.canUseCart ? (
             <div className="rounded-xl sm:rounded-2xl bg-white/60 hover:bg-white/75 backdrop-blur-md border border-white/80 p-2 sm:p-5 shadow-2xs space-y-1.5 sm:space-y-3 transition-colors flex flex-col justify-between">
               <div>
                 <div className="font-bold text-[10px] min-[375px]:text-[11.5px] sm:text-sm text-slate-900 flex items-center justify-between gap-1">
@@ -239,7 +241,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 <div className="flex items-center justify-between gap-1">
                   <span className="shrink-0">Cú pháp:</span>
                   <span className="font-mono bg-white px-1 sm:px-2 py-0.5 rounded border border-slate-200 text-orange-800 font-bold truncate text-[7.5px] min-[375px]:text-[8.5px] sm:text-xs">
-                    VVAV [Mã]
+                    BUMMI [Mã]
                   </span>
                 </div>
                 <button
@@ -252,6 +254,52 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 </button>
               </div>
             </div>
+            ) : (
+            <div className="rounded-xl sm:rounded-2xl bg-white/60 hover:bg-white/75 backdrop-blur-md border border-white/80 p-2 sm:p-5 shadow-2xs space-y-1.5 sm:space-y-3 transition-colors flex flex-col justify-between">
+              <div>
+                <div className="font-bold text-[10px] min-[375px]:text-[11.5px] sm:text-sm text-slate-900 flex items-center justify-between gap-1">
+                  <span className="flex items-center gap-1 truncate">
+                    <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-orange-600 shrink-0" />
+                    <span className="truncate">Tư Vấn &amp; Quán Bummi</span>
+                  </span>
+                  <span className="text-[7.5px] min-[375px]:text-[8.5px] sm:text-[10px] bg-orange-100 text-orange-800 font-bold px-1 sm:px-1.5 py-0.5 rounded-full shrink-0">
+                    Giới thiệu
+                  </span>
+                </div>
+                <div className="space-y-1 sm:space-y-1.5 text-[8px] min-[375px]:text-[9px] sm:text-xs mt-1 sm:mt-2">
+                  <div className="truncate">
+                    Giờ phục vụ: <strong className="text-slate-800">{settings.openingHours || '08:00 - 23:00'}</strong>
+                  </div>
+                  <div className="truncate">
+                    Hotline / Zalo: <strong className="text-orange-700 font-mono font-bold">{settings.hotline}</strong>
+                  </div>
+                  <div className="truncate text-slate-500">
+                    Xem thực đơn &amp; lưu vào Bộ sưu tập cá nhân
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-[7.5px] min-[375px]:text-[8.5px] sm:text-[11px] text-slate-500 pt-1 border-t border-slate-100/80 flex flex-col gap-1">
+                <a
+                  href={zaloHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-left text-[7.5px] min-[375px]:text-[8.5px] sm:text-[10.5px] text-sky-700 hover:text-sky-900 font-bold flex items-center gap-1 hover:underline transition-colors"
+                >
+                  <PhoneCall className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
+                  <span className="truncate">Liên hệ tư vấn qua Zalo ↗</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onOpenPopup && onOpenPopup('policy')}
+                  className="text-left text-[7.5px] min-[375px]:text-[8.5px] sm:text-[10.5px] text-orange-700 hover:text-orange-900 font-bold flex items-center gap-1 cursor-pointer hover:underline transition-colors"
+                >
+                  <FileText className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
+                  <span className="truncate">Chính sách bảo mật NĐ 13 ↗</span>
+                </button>
+              </div>
+            </div>
+            )}
           </div>
 
           {/* 3. BOTTOM COPYRIGHT & POLICIES */}
@@ -261,10 +309,27 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 © {new Date().getFullYear()} {settings.name}. All rights reserved.
               </div>
               <span className="hidden sm:inline">•</span>
-              <div className="flex items-center gap-2 text-[8px] min-[375px]:text-[9px] sm:text-[11px] text-slate-500 font-medium shrink-0">
-                <span>Quán Ăn Vặt Giới Trẻ</span>
+              <div className="flex items-center flex-wrap gap-2 text-[8px] min-[375px]:text-[9px] sm:text-[11px] text-slate-500 font-medium shrink-0">
+                <span>Bummi</span>
                 <span>•</span>
-                <span>Mỳ Cay • Mỳ Trộn • Lẩu Mini</span>
+                <span>Lẩu, Mỳ Cay, Ăn Vặt Bummi</span>
+                {settings.businessOwnerInfo && (
+                  <>
+                    <span>•</span>
+                    <span className="text-slate-600 font-semibold">{settings.businessOwnerInfo}</span>
+                  </>
+                )}
+                {!featureFlags.isCatalogueMode && settings.bctVerifiedBadgeUrl && (
+                  <a
+                    href={settings.bctVerifiedBadgeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-600 text-white text-[9px] font-bold shadow-xs hover:bg-sky-700 transition-colors"
+                  >
+                    <ShieldCheck className="w-3 h-3" />
+                    <span>Đã Thông Báo Bộ Công Thương</span>
+                  </a>
+                )}
               </div>
             </div>
 

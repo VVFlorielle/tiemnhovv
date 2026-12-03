@@ -42,15 +42,15 @@ function doPost(e) {
     // =========================================================================
     if (data.action === "SEND_EMAIL_OTP") {
       var recipient = data.recipient || "traivuho@gmail.com";
-      var subject = data.subject || "🍜 [Quán Ăn Vặt VV] Mã OTP Xác Thực Quản Trị Cấp 2";
+      var subject = data.subject || "🍜 [Bummi] Mã OTP Xác Thực Quản Trị Cấp 2";
       var otpCode = data.otpCode || "";
       var purpose = data.purpose || "Xác thực bảo mật tài khoản quán";
-      var storeName = data.storeName || "Quán Ăn Vặt VV";
+      var storeName = data.storeName || "Bummi";
       var storeHotline = data.storeHotline || "0906.721.442";
       var storeAddress = data.storeAddress || "105 Doãn Kế Thiện, Cầu Giấy, Hà Nội";
       var storeDomain = data.storeDomain || "https://tiemnhovv.pages.dev/tiem-an-vat/";
       var storeLogo = data.storeLogo || "https://tiemnhovv.pages.dev/tiem-an-vat/logo.png";
-      var cleanStoreName = (data.storeName || "Quán Ăn Vặt VV").replace(/[\\u{1F300}-\\u{1F9FF}\\u{2600}-\\u{26FF}\\u{2700}-\\u{27BF}]/gu, '').trim() || "Quán Ăn Vặt VV";
+      var cleanStoreName = (data.storeName || "Bummi").replace(/[\\u{1F300}-\\u{1F9FF}\\u{2600}-\\u{26FF}\\u{2700}-\\u{27BF}]/gu, '').trim() || "Quán Ăn Vặt VV";
 
       var htmlBody = ""
         + "<div style='font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;'>"
@@ -96,7 +96,7 @@ function doPost(e) {
       var reminderType = data.reminderType || "REMINDER_6H";
       var totalText = formatVndSimple(data.totalAmount);
       var remainingText = data.remainingText || "ít phút nữa";
-      var sName = data.storeName || "Quán Ăn Vặt VV";
+      var sName = data.storeName || "Bummi";
       var sHotline = data.storeHotline || "0906.721.442";
       var sAddress = data.storeAddress || "105 Doãn Kế Thiện, Cầu Giấy, Hà Nội";
       var sDomain = data.storeDomain || "https://tiemnhovv.pages.dev/tiem-an-vat/";
@@ -452,7 +452,7 @@ export function archiveExpiredBills(
  */
 export function exportBillsBackupJson(orders: Order[]): void {
   const exportData = {
-    appName: 'Quán Ăn Vặt VV',
+    appName: 'Bummi',
     exportedAt: new Date().toLocaleString('vi-VN'),
     ordersCount: orders.length,
     orders: orders.map((o) => ({

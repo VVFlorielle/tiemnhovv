@@ -31,7 +31,8 @@ import {
   CustomerReview,
   ReviewStatus,
   FlowerFulfillmentType,
-  CustomerCancelledOrderSummary
+  CustomerCancelledOrderSummary,
+  StoreFeatureFlags
 } from '../types';
 import {
   INITIAL_CATEGORIES,
@@ -98,6 +99,8 @@ import {
   deleteProductFromNeon,
   postAdminAlertToNeon,
   fetchAdminAlertsFromNeon,
+  fetchStoreFeatureFlagsFromNeon,
+  pushStoreFeatureFlagsToNeon,
   checkNeonHealth,
   triggerSmartWakeup,
   isStoreOperatingHours,
@@ -401,9 +404,13 @@ interface StoreContextType {
     expiryDays?: number;
   }) => { success: boolean; code?: string; message: string; grantedCount: number };
 
-  // Shop Settings
+  // Shop Settings & BCT Compliance Feature Flags
   settings: ShopSettings;
   updateSettings: (newSettings: Partial<ShopSettings>) => void;
+  featureFlags: StoreFeatureFlags;
+  savedCollectionProducts: FlowerProduct[];
+  isProductInCollection: (productId: string) => boolean;
+  toggleProductInCollection: (productId: string) => boolean;
 
   // Weather Assistant & Admin Mascot Surcharges & Shift Hours
   weatherState: WeatherState;
@@ -680,54 +687,54 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (typeof window === 'undefined' || isPopStateRef.current) return;
 
     let targetPath = '/';
-    let docTitle = 'Quán Ăn Vặt VV - Món Ngon Giới Trẻ, Mỳ Cay & Lẩu Mini Ship Nóng';
+    let docTitle = 'Bummi - Món Ngon Giới Trẻ, Mỳ Cay & Lẩu Mini Ship Nóng';
 
     if (cart) {
       targetPath = '/gio-hang';
-      docTitle = 'Giỏ Hàng | Quán Ăn Vặt VV';
+      docTitle = 'Giỏ Hàng | Bummi';
     } else if (prod) {
       targetPath = `/san-pham/${prod.id}`;
-      docTitle = `${prod.name} | Quán Ăn Vặt VV`;
+      docTitle = `${prod.name} | Bummi`;
     } else {
       switch (view) {
         case 'catalog':
           if (cat && cat !== 'all') {
             targetPath = `/danh-muc/${cat}`;
             const cObj = INITIAL_CATEGORIES.find((c) => c.id === cat);
-            docTitle = `${cObj?.name || 'Món Ngon'} | Quán Ăn Vặt VV`;
+            docTitle = `${cObj?.name || 'Món Ngon'} | Bummi`;
           } else {
             targetPath = '/thuc-don';
-            docTitle = 'Thực Đơn Món Ngon Nóng Hổi | Quán Ăn Vặt VV';
+            docTitle = 'Thực Đơn Món Ngon Nóng Hổi | Bummi';
           }
           break;
         case 'about':
           targetPath = '/gioi-thieu';
-          docTitle = 'Giới Thiệu Quán Ăn | Quán Ăn Vặt VV';
+          docTitle = 'Giới Thiệu Quán Ăn | Bummi';
           break;
         case 'contact':
           targetPath = '/lien-he';
-          docTitle = 'Liên Hệ & Ghé Tiệm | Quán Ăn Vặt VV';
+          docTitle = 'Liên Hệ & Ghé Tiệm | Bummi';
           break;
         case 'care':
           targetPath = '/cam-nang';
-          docTitle = 'Cẩm Nang Bí Quyết Ăn Ngon | Quán Ăn Vặt VV';
+          docTitle = 'Cẩm Nang Bí Quyết Ăn Ngon | Bummi';
           break;
         case 'customer':
           targetPath = '/hoi-vien';
-          docTitle = 'Cổng Hội Viên & Tra Cứu Đơn Món | Quán Ăn Vặt VV';
+          docTitle = 'Cổng Hội Viên & Tra Cứu Đơn Món | Bummi';
           break;
         case 'admin':
           targetPath = adminTab && adminTab !== 'dashboard' ? `/admin/${adminTab}` : '/admin';
-          docTitle = 'Bảng Quản Trị Hệ Thống | Quán Ăn Vặt VV';
+          docTitle = 'Bảng Quản Trị Hệ Thống | Bummi';
           break;
         case 'owner':
           targetPath = adminTab && adminTab !== 'dashboard' ? `/owner/${adminTab}` : '/owner';
-          docTitle = 'Bảng Chủ Tiệm Florist | Quán Ăn Vặt VV';
+          docTitle = 'Bảng Chủ Tiệm Florist | Bummi';
           break;
         case 'store':
         default:
           targetPath = '/';
-          docTitle = 'Quán Ăn Vặt VV - Món Ngon Giới Trẻ, Mỳ Cay & Lẩu Mini Ship Nóng';
+          docTitle = 'Bummi - Món Ngon Giới Trẻ, Mỳ Cay & Lẩu Mini Ship Nóng';
           break;
       }
     }
@@ -801,6 +808,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const setIsCartOpen = (open: boolean) => {
+    if (open && !featureFlags.canUseCart) {
+      _setIsCartOpen(false);
+      showToast('Website đang ở Chế độ Trưng bày. Bạn có thể lưu món vào Bộ sưu tập hoặc nhắn Zalo để được tư vấn!', 'info');
+      return;
+    }
     _setIsCartOpen(open);
     if (open) {
       syncBrowserUrl(currentView, selectedCategory, selectedProduct, true, activeAdminTab, 'push');
@@ -1205,7 +1217,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       // 1. Cart
       if (cleanPath === '/gio-hang' || hash === '#cart' || hash === '#gio-hang') {
-        _setIsCartOpen(true);
+        _setIsCartOpen((settings.siteComplianceMode || 'CATALOGUE') !== 'CATALOGUE' && settings.enableCartAndOrdering !== false);
         _setSelectedProduct(null);
         setTimeout(() => { isPopStateRef.current = false; }, 50);
         return;
@@ -1333,7 +1345,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         actor: 'SYSTEM',
         eventType: 'SETTINGS_CHANGE',
         severity: 'INFO',
-        description: 'Hệ thống an ninh Bảo Mật Cấp 2 Quán Ăn Vặt VV đã được khởi tạo và kích hoạt thành công.'
+        description: 'Hệ thống an ninh Bảo Mật Cấp 2 Bummi đã được khởi tạo và kích hoạt thành công.'
       }
     ];
   });
@@ -1358,6 +1370,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const parsed = JSON.parse(saved);
         if (parsed.address && parsed.address.includes('Đồng Nai')) {
           parsed.address = INITIAL_SHOP_SETTINGS.address;
+        }
+        if (!parsed.name || parsed.name === 'Quán Ăn Vặt VV') {
+          parsed.name = 'Bummi';
+        }
+        if (parsed.bankHolder === 'QUAN AN VAT VV') {
+          parsed.bankHolder = 'BUMMI';
         }
         // Force reset old flower corner images to modern snack mascots (mascot-2 on left, mascot-3-flipped on right)
         const isOldFlower = (url?: string) => !url || url.includes('/floral/') || url.includes('rose-peony') || url.includes('peach-lisianthus') || url.includes('mascot-1');
@@ -1417,6 +1435,63 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       fontFamily: settings?.fontFamily
     });
   }, [settings?.primaryColor, settings?.secondaryColor, settings?.fontFamily]);
+
+  // Compute runtime feature flags (locked cleanly when in CATALOGUE safe mode)
+  const featureFlags = useMemo<StoreFeatureFlags>(() => {
+    const isCatalogueMode = (settings.siteComplianceMode || 'CATALOGUE') === 'CATALOGUE';
+    const canUseAccounts = settings.enableCustomerAccounts !== false;
+    return {
+      isCatalogueMode,
+      canUseCart: !isCatalogueMode && settings.enableCartAndOrdering !== false,
+      canUseCollection: canUseAccounts && settings.enableWishlistCollection !== false,
+      canUseFlashSale: !isCatalogueMode && settings.enableFlashSaleCampaigns !== false,
+      canUseVouchers: !isCatalogueMode && settings.enableVoucherSystem !== false,
+      canUseAccounts,
+      canUseAiAssistant: settings.enableAiAssistant !== false
+    };
+  }, [
+    settings.siteComplianceMode,
+    settings.enableCartAndOrdering,
+    settings.enableWishlistCollection,
+    settings.enableFlashSaleCampaigns,
+    settings.enableVoucherSystem,
+    settings.enableCustomerAccounts,
+    settings.enableAiAssistant
+  ]);
+
+  // Force close CartDrawer immediately if cart is disabled
+  useEffect(() => {
+    if (!featureFlags.canUseCart && isCartOpen) {
+      _setIsCartOpen(false);
+    }
+  }, [featureFlags.canUseCart, isCartOpen]);
+
+  // Sync Store Compliance Mode & Feature Flags across devices via Neon
+  useEffect(() => {
+    let active = true;
+    fetchStoreFeatureFlagsFromNeon().then((remoteCfg) => {
+      if (!active || !remoteCfg) return;
+      setSettings((prev) => {
+        const next: ShopSettings = {
+          ...prev,
+          ...(remoteCfg.siteComplianceMode ? { siteComplianceMode: remoteCfg.siteComplianceMode } : {}),
+          ...(typeof remoteCfg.enableCartAndOrdering === 'boolean' ? { enableCartAndOrdering: remoteCfg.enableCartAndOrdering } : {}),
+          ...(typeof remoteCfg.enableWishlistCollection === 'boolean' ? { enableWishlistCollection: remoteCfg.enableWishlistCollection } : {}),
+          ...(typeof remoteCfg.enableFlashSaleCampaigns === 'boolean' ? { enableFlashSaleCampaigns: remoteCfg.enableFlashSaleCampaigns } : {}),
+          ...(typeof remoteCfg.enableVoucherSystem === 'boolean' ? { enableVoucherSystem: remoteCfg.enableVoucherSystem } : {}),
+          ...(typeof remoteCfg.enableCustomerAccounts === 'boolean' ? { enableCustomerAccounts: remoteCfg.enableCustomerAccounts } : {}),
+          ...(typeof remoteCfg.enableAiAssistant === 'boolean' ? { enableAiAssistant: remoteCfg.enableAiAssistant } : {}),
+          ...(typeof remoteCfg.bctVerifiedBadgeUrl === 'string' ? { bctVerifiedBadgeUrl: remoteCfg.bctVerifiedBadgeUrl } : {}),
+          ...(typeof remoteCfg.businessOwnerInfo === 'string' ? { businessOwnerInfo: remoteCfg.businessOwnerInfo } : {})
+        };
+        localStorage.setItem('vv_anvat_settings', JSON.stringify(next));
+        return next;
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Automatically sync browser tab icon (Favicon) when settings.faviconUrl changes
   useEffect(() => {
@@ -2084,6 +2159,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   useEffect(() => {
+    if (!featureFlags.canUseCart && !featureFlags.canUseVouchers && !featureFlags.canUseFlashSale) {
+      return;
+    }
+
     const runOrderLifecycleSweep = () => {
       const now = Date.now();
       let changed = false;
@@ -2093,7 +2172,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       const simConfig = { isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated };
 
-      const nextOrders = orders
+      const nextOrders = !featureFlags.canUseCart ? orders : orders
         .map((ord) => {
           const isUnpaidFull =
             Boolean(ord.isUnpaidFullDraft) &&
@@ -2174,7 +2253,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         })
         .filter(Boolean) as Order[];
 
-      if (customer?.userVouchers?.length) {
+      if ((featureFlags.canUseVouchers || featureFlags.canUseFlashSale) && customer?.userVouchers?.length) {
         const cleanedVouchers = customer.userVouchers.filter((v) => {
           if (v.isUsed) return true;
           return isVoucherCurrentlyActive(v, simConfig, now);
@@ -2216,7 +2295,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     runOrderLifecycleSweep();
     const timer = setInterval(runOrderLifecycleSweep, 15000);
     return () => clearInterval(timer);
-  }, [orders, customer?.id, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
+  }, [
+    orders,
+    customer?.id,
+    isDoubleDaySimulated,
+    isFlashSaleSimulated,
+    isHolidaySimulated,
+    featureFlags.canUseCart,
+    featureFlags.canUseVouchers,
+    featureFlags.canUseFlashSale
+  ]);
 
   const testCuteVoice = () => {
     playNotificationChime();
@@ -2407,7 +2495,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return () => clearInterval(timer);
   }, [settings.autoApproveWaitMinutes, settings.enableAutoApproveDeposit]);
 
-  // Unique Order ID Generator for Quán Ăn Vặt VV (AV-XXXXXX prefix để tách biệt với đơn V&V Florielle trên Neon)
+  // Unique Order ID Generator for Bummi (AV-XXXXXX prefix để tách biệt với đơn V&V Florielle trên Neon)
   const generateUniqueOrderId = (): string => {
     let newId = '';
     let isUnique = false;
@@ -2429,6 +2517,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     openDrawer = false,
     isFlashDeal = false
   ) => {
+    if (!featureFlags.canUseCart) {
+      showToast('Website đang ở Chế độ Trưng bày. Bạn có thể lưu món vào Bộ sưu tập hoặc nhắn Zalo để được tư vấn!', 'info');
+      return;
+    }
     setCart((prev) => {
       const idx = prev.findIndex((item) => item.product.id === product.id);
       if (idx > -1) {
@@ -3213,7 +3305,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         senderName: currentOrder.senderName,
         expectedBankName: settings.bankName || 'Vietcombank',
         expectedBankAccount: settings.bankAccount || '1909203',
-        expectedBankOwner: settings.bankHolder || 'QUAN AN VAT VV'
+        expectedBankOwner: settings.bankHolder || 'BUMMI'
       });
 
       const isFull = currentOrder.paymentType === 'VIETQR_FULL';
@@ -3327,7 +3419,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       orderId
     });
 
-    showToast('Đã gửi ảnh biên lai thanh toán! Quán Ăn Vặt VV sẽ xác nhận cọc ngay.', 'success');
+    showToast('Đã gửi ảnh biên lai thanh toán! Bummi sẽ xác nhận cọc ngay.', 'success');
 
     // Run AI Multimodal Vision Inspection if Gemini API Key is configured
     if (settings.geminiApiKey && target) {
@@ -3384,7 +3476,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       recipientRole: 'CUSTOMER',
       recipientId: target.senderPhone,
       title: `🍜 Đơn món #${orderId} đã duyệt cọc thành công!`,
-      message: `Quán Ăn Vặt VV đã xác nhận tiền cọc. Bếp đang chuẩn bị nguyên liệu tươi ngon để lên món cho bạn!`,
+      message: `Bummi đã xác nhận tiền cọc. Bếp đang chuẩn bị nguyên liệu tươi ngon để lên món cho bạn!`,
       type: 'ORDER_STATUS',
       orderId
     });
@@ -3563,7 +3655,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           recipientRole: 'CUSTOMER',
           recipientId: target.senderPhone,
           title: `🚀 Đơn món #${orderId} đang được giao đến bạn!`,
-          message: `Shipper của Quán Ăn Vặt VV đã nhận phần món nóng hổi và đang trên đường giao tới bạn. Hãy chú ý điện thoại nhé!`,
+          message: `Shipper của Bummi đã nhận phần món nóng hổi và đang trên đường giao tới bạn. Hãy chú ý điện thoại nhé!`,
           type: 'ORDER_STATUS',
           orderId
         });
@@ -3870,6 +3962,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const reorderFullOrder = (items: Order['items'], cardMessage = '') => {
+    if (!featureFlags.canUseCart) {
+      showToast('Chức năng đặt lại đơn tạm ẩn ở Chế độ Trưng bày.', 'info');
+      return;
+    }
     if (!items || items.length === 0) return;
     let addedCount = 0;
     const skippedNames: string[] = [];
@@ -4054,7 +4150,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       recipientRole: 'CUSTOMER',
       recipientId: newCust.phone,
       title: `🎟️ Chào bạn mới ${newCust.fullName}!`,
-      message: `Chào mừng bạn đến với Quán Ăn Vặt VV! Bạn nhận được 10 điểm thưởng và voucher FREESHIP30K. Hãy xác thực OTP để mở khóa 100% điểm nhé!`,
+      message: `Chào mừng bạn đến với Bummi! Bạn nhận được 10 điểm thưởng và voucher FREESHIP30K. Hãy xác thực OTP để mở khóa 100% điểm nhé!`,
       type: 'PROMO'
     });
 
@@ -4183,10 +4279,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         body: JSON.stringify({
           action: 'SEND_EMAIL_OTP',
           recipient: target.trim(),
-          subject: '✿ [Quán Ăn Vặt VV] Mã OTP Xác Thực Hội Viên',
+          subject: '✿ [Bummi] Mã OTP Xác Thực Hội Viên',
           otpCode: otp,
-          purpose: 'Xác thực tài khoản hội viên Quán Ăn Vặt VV',
-          storeName: settings.name || 'Quán Ăn Vặt VV',
+          purpose: 'Xác thực tài khoản hội viên Bummi',
+          storeName: settings.name || 'Bummi',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
           storeDomain: settings.customDomain || 'https://quananvatvv.pages.dev',
@@ -4359,10 +4455,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         body: JSON.stringify({
           action: 'SEND_EMAIL_OTP',
           recipient: cleanValue.trim(),
-          subject: '✿ [Quán Ăn Vặt VV] Mã OTP Xác Nhận Thay Đổi Thông Tin Cá Nhân',
+          subject: '✿ [Bummi] Mã OTP Xác Nhận Thay Đổi Thông Tin Cá Nhân',
           otpCode: otp,
           purpose: 'Xác nhận liên kết địa chỉ Gmail mới',
-          storeName: settings.name || 'Quán Ăn Vặt VV',
+          storeName: settings.name || 'Bummi',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
           storeDomain: settings.customDomain || 'https://quananvatvv.pages.dev',
@@ -4491,7 +4587,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const dataPayload = {
       compliance: 'Nghị định 13/2023/NĐ-CP về Bảo vệ Dữ liệu Cá nhân',
       exportTimestamp: new Date().toISOString(),
-      store: 'Quán Ăn Vặt VV - Món Ngon Giới Trẻ Hà Nội',
+      store: 'Bummi - Món Ngon Giới Trẻ Hà Nội',
       profile: {
         accountCode: customer.accountCode,
         fullName: customer.fullName,
@@ -4584,6 +4680,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const saveCustomerVoucher = (newVoucher: UserVoucher): boolean => {
+    if (!featureFlags.canUseVouchers) return false;
     if (!customer) {
       showToast('🌸 Vui lòng đăng nhập số điện thoại để lưu ưu đãi vào ví hội viên nha!', 'info');
       setIsAuthModalOpen(true);
@@ -4754,6 +4851,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const redeemVoucherWithPoints = (promotionId: string): boolean => {
+    if (!featureFlags.canUseVouchers) return false;
     const promo = promotions.find((p) => p.id === promotionId);
     if (!promo || !promo.pointsToRedeem) return false;
 
@@ -4815,6 +4913,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     voucherScope: 'FLOWER' | 'SHIPPING';
     promo?: PromotionItem;
   } => {
+    if (!featureFlags.canUseVouchers) {
+      return { valid: false, reason: 'Chức năng Voucher đang tạm tắt.', discountAmount: 0, voucherScope: 'FLOWER' };
+    }
     const code = voucherCode.trim().toUpperCase();
     const promo = promotions.find((p) => p.code.toUpperCase() === code);
 
@@ -5193,7 +5294,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           const defaultReply =
             r.adminReply ||
             autoReply ||
-            `Dạ Quán Ăn Vặt VV xin chân thành cảm ơn bạn ${r.customerName} đã ủng hộ món ngon của quán! Chúc bạn có những bữa ăn thật ngon miệng và vui vẻ! 🍜`;
+            `Dạ Bummi xin chân thành cảm ơn bạn ${r.customerName} đã ủng hộ món ngon của quán! Chúc bạn có những bữa ăn thật ngon miệng và vui vẻ! 🍜`;
           return {
             ...r,
             status: 'APPROVED',
@@ -5453,10 +5554,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         body: JSON.stringify({
           action: 'SEND_EMAIL_OTP',
           recipient: target,
-          subject: '✿ [Quán Ăn Vặt VV] Mã OTP Khôi Phục Mã PIN Quản Trị Cấp 2',
+          subject: '✿ [Bummi] Mã OTP Khôi Phục Mã PIN Quản Trị Cấp 2',
           otpCode: code,
           purpose: 'Khôi phục mã PIN bảo mật quản trị cấp 2',
-          storeName: settings.name || 'Quán Ăn Vặt VV',
+          storeName: settings.name || 'Bummi',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
           storeDomain: settings.customDomain || 'https://quananvatvv.pages.dev',
@@ -5523,10 +5624,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         body: JSON.stringify({
           action: 'SEND_EMAIL_OTP',
           recipient: target,
-          subject: '✿ [Quán Ăn Vặt VV] CẢNH BÁO AN NINH: Mã OTP Thay Đổi STK VietQR',
+          subject: '✿ [Bummi] CẢNH BÁO AN NINH: Mã OTP Thay Đổi STK VietQR',
           otpCode: code,
           purpose: 'Xác thực 2FA thay đổi tài khoản ngân hàng thụ hưởng VietQR',
-          storeName: settings.name || 'Quán Ăn Vặt VV',
+          storeName: settings.name || 'Bummi',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
           storeDomain: settings.customDomain || 'https://quananvatvv.pages.dev',
@@ -5783,8 +5884,70 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const updateSettings = (newSettings: Partial<ShopSettings>) => {
-    setSettings((prev) => ({ ...prev, ...newSettings }));
-    showToast('Đã lưu cấu hình cửa hàng!', 'success');
+    setSettings((prev) => {
+      const next = { ...prev, ...newSettings };
+      localStorage.setItem('vv_anvat_settings', JSON.stringify(next));
+      const complianceKeys = [
+        'siteComplianceMode',
+        'enableCartAndOrdering',
+        'enableWishlistCollection',
+        'enableFlashSaleCampaigns',
+        'enableVoucherSystem',
+        'enableCustomerAccounts',
+        'enableAiAssistant',
+        'bctVerifiedBadgeUrl',
+        'businessOwnerInfo'
+      ];
+      if (complianceKeys.some((k) => k in newSettings)) {
+        pushStoreFeatureFlagsToNeon({
+          siteComplianceMode: next.siteComplianceMode || 'CATALOGUE',
+          enableCartAndOrdering: next.enableCartAndOrdering !== false,
+          enableWishlistCollection: next.enableWishlistCollection !== false,
+          enableFlashSaleCampaigns: next.enableFlashSaleCampaigns !== false,
+          enableVoucherSystem: next.enableVoucherSystem !== false,
+          enableCustomerAccounts: next.enableCustomerAccounts !== false,
+          enableAiAssistant: next.enableAiAssistant !== false,
+          bctVerifiedBadgeUrl: next.bctVerifiedBadgeUrl || '',
+          businessOwnerInfo: next.businessOwnerInfo || ''
+        }).catch(() => {});
+      }
+      return next;
+    });
+    showToast('Đã lưu cấu hình quán!', 'success');
+  };
+
+  const savedCollectionProducts = useMemo(() => {
+    if (!featureFlags.canUseCollection || !customer?.savedCollectionProductIds?.length) return [];
+    const idSet = new Set(customer.savedCollectionProductIds);
+    return products.filter((p) => idSet.has(p.id));
+  }, [featureFlags.canUseCollection, customer?.savedCollectionProductIds, products]);
+
+  const isProductInCollection = (productId: string): boolean => {
+    if (!featureFlags.canUseCollection || !customer?.savedCollectionProductIds) return false;
+    return customer.savedCollectionProductIds.includes(productId);
+  };
+
+  const toggleProductInCollection = (productId: string): boolean => {
+    if (!featureFlags.canUseCollection) {
+      showToast('Tính năng Bộ sưu tập hiện đang tạm tắt.', 'info');
+      return false;
+    }
+    if (!customer) {
+      showToast('🍜 Vui lòng đăng nhập Tài khoản thành viên để lưu & xem Bộ sưu tập món yêu thích nhé!', 'info');
+      setAuthModalMode('customer');
+      setIsAuthModalOpen(true);
+      return false;
+    }
+    const existing = customer.savedCollectionProductIds || [];
+    const alreadySaved = existing.includes(productId);
+    const nextIds = alreadySaved ? existing.filter((id) => id !== productId) : [productId, ...existing];
+    setCustomer((prev) => (prev ? { ...prev, savedCollectionProductIds: nextIds } : null));
+    setCustomers((prev) => prev.map((c) => (c.id === customer.id ? { ...c, savedCollectionProductIds: nextIds } : c)));
+    showToast(
+      alreadySaved ? 'Đã xóa món khỏi Bộ sưu tập cá nhân.' : '❤️ Đã lưu vào Bộ sưu tập (Xem trong Tài khoản của tôi)!',
+      alreadySaved ? 'info' : 'success'
+    );
+    return !alreadySaved;
   };
 
   const updateHeroConfig = (cfg: Partial<HeroBannerConfig>) => {
@@ -5962,6 +6125,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         grantPrivilegeVoucher,
         settings,
         updateSettings,
+        featureFlags,
+        savedCollectionProducts,
+        isProductInCollection,
+        toggleProductInCollection,
         weatherState,
         updateWeatherState,
         updateAdminWeatherMascotIcon,

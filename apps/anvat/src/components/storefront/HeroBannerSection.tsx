@@ -39,7 +39,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
             </div>
 
             <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-normal leading-normal sm:leading-tight text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-600 to-yellow-600 inline-block drop-shadow-xs px-2 py-1">
-              Quán Ăn Vặt VV
+              Bummi
             </h1>
 
             {/* Subtitle / Slogan */}
@@ -53,7 +53,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
           {/* Badge Centered - Nhỏ gọn, đặt bên dưới tiêu đề hạ thấp tránh đè vào 2 góc trang */}
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/90 text-amber-900 text-[11px] sm:text-xs font-bold border border-amber-300/70 shadow-2xs mx-auto">
             <Sparkles className="w-3 h-3 text-orange-600 animate-pulse shrink-0" />
-            <span className="truncate max-w-[280px] sm:max-w-md">{heroConfig.badge || 'Quán Ăn Vặt VV • Món Ngon Giới Trẻ'}</span>
+            <span className="truncate max-w-[280px] sm:max-w-md">{heroConfig.badge || 'Bummi • Món Ngon Giới Trẻ'}</span>
           </div>
 
           {/* Subtitle Centered */}

@@ -498,7 +498,7 @@ export const ReviewsSubpage: React.FC = () => {
                       <div className="space-y-1">
                         <div className="font-bold text-emerald-800 flex items-center gap-1.5">
                           <Store className="w-3.5 h-3.5 text-emerald-600" />
-                          <span>Phản hồi từ Quán Ăn Vặt VV:</span>
+                          <span>Phản hồi từ Bummi:</span>
                           {review.adminRepliedAt && (
                             <span className="text-[10px] text-slate-400 font-normal">
                               ({review.adminRepliedAt})
@@ -524,7 +524,7 @@ export const ReviewsSubpage: React.FC = () => {
                       <textarea
                         value={replyText}
                         onChange={(e) => setReplyText(e.target.value)}
-                        placeholder="Ví dụ: Quán Ăn Vặt VV xin cảm ơn quý khách đã tin tưởng và ủng hộ quán ạ! Chúc quý khách ăn ngon miệng nha! 🍜"
+                        placeholder="Ví dụ: Bummi xin cảm ơn quý khách đã tin tưởng và ủng hộ quán ạ! Chúc quý khách ăn ngon miệng nha! 🍜"
                         rows={2}
                         className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                       />

@@ -922,7 +922,7 @@ export const CartDrawer: React.FC = () => {
   const bankCode = settings.bankId || 'VCB';
   const autoVietQrUrl = `https://img.vietqr.io/image/${bankCode}-${settings.bankAccount || '1029384756'}-compact2.png?amount=${depositVal}&addInfo=${encodeURIComponent(
     memoText
-  )}&accountName=${encodeURIComponent(settings.bankHolder || 'QUAN AN VAT VV')}`;
+  )}&accountName=${encodeURIComponent(settings.bankHolder || 'BUMMI')}`;
 
   const displayedQrUrl = !settings.useAutoVietQr && settings.bankQrImageUrl ? settings.bankQrImageUrl : autoVietQrUrl;
 
@@ -1763,7 +1763,7 @@ export const CartDrawer: React.FC = () => {
               <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-left space-y-2">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
                   <Clock className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>Quy trình phục vụ Quán Ăn Vặt VV:</span>
+                  <span>Quy trình phục vụ Bummi:</span>
                 </div>
                 <div className="space-y-1.5 text-[11px] text-amber-950 font-medium">
                   <div className="flex items-start gap-2">
@@ -2045,7 +2045,7 @@ export const CartDrawer: React.FC = () => {
                     <Ticket className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-slate-900 text-sm">Kho Voucher Quán Ăn Vặt VV</h3>
+                    <h3 className="font-extrabold text-slate-900 text-sm">Kho Voucher Bummi</h3>
                     <p className="text-[11px] text-slate-500">Áp dụng song song 1 mã món + 1 mã vận chuyển</p>
                   </div>
                 </div>

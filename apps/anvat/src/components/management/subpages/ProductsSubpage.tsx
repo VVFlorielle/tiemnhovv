@@ -75,7 +75,7 @@ const ProductThumbnail: React.FC<{
             <Flower2 className="w-5 h-5 animate-pulse" />
           </div>
           <span className="text-[10px] font-bold text-emerald-950 line-clamp-1">{name}</span>
-          <span className="text-[9px] text-orange-700/80">Quán Ăn Vặt VV Studio</span>
+          <span className="text-[9px] text-orange-700/80">Bummi Studio</span>
         </div>
       )}
 

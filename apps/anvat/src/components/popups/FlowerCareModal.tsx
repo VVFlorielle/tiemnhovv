@@ -28,7 +28,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           Cẩm Nang Thưởng Thức Món Ngon Quán VV
         </h3>
         <p className="text-xs text-slate-500 max-w-md mx-auto">
-          Bí quyết ăn ngon chuẩn vị từ Bếp Quán Ăn Vặt VV Cầu Giấy
+          Bí quyết ăn ngon chuẩn vị từ Bếp Bummi Cầu Giấy
         </p>
       </div>
 

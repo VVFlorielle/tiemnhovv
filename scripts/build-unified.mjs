@@ -30,7 +30,7 @@ function copyDir(src, dest) {
 
 runBuild(path.join(rootDir, 'apps', 'gateway'), 'Gateway (/)');
 runBuild(path.join(rootDir, 'apps', 'florielle'), 'V&V Florielle (/tiem-hoa/)');
-runBuild(path.join(rootDir, 'apps', 'anvat'), 'Quán Ăn Vặt VV (/tiem-an-vat/)');
+runBuild(path.join(rootDir, 'apps', 'anvat'), 'Bummi (/tiem-an-vat/)');
 
 fs.rmSync(unifiedDist, { recursive: true, force: true });
 fs.mkdirSync(unifiedDist, { recursive: true });

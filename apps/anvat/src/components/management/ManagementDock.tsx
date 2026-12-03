@@ -55,7 +55,7 @@ export const ManagementDock: React.FC<ManagementDockProps> = ({ role }) => {
             <div>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className="font-sans font-black text-xs sm:text-base tracking-wide text-slate-900">
-                  Quán Ăn Vặt VV
+                  Bummi
                 </span>
                 <span className="text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-orange-50 text-orange-800 border border-orange-200/80">
                   {isOwner ? 'Bếp Quán' : 'Admin'}

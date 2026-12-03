@@ -25,7 +25,8 @@ export const PublicStore: React.FC = () => {
     selectedArticle,
     setSelectedArticle,
     showToast,
-    setCurrentView
+    setCurrentView,
+    featureFlags
   } = useStore();
 
   const [sortOption, setSortOption] = useState<'popular' | 'price-asc' | 'price-desc' | 'newest'>('popular');
@@ -122,11 +123,13 @@ export const PublicStore: React.FC = () => {
       />
 
       {/* 5. Promotions Section */}
+      {(featureFlags.canUseFlashSale || featureFlags.canUseVouchers) && (
       <PromotionsTickerSection
         promotions={promotions}
         onCopyCode={handleCopyCode}
         copiedCode={copiedCode}
       />
+      )}
 
       {/* 6. Customer Reviews & Star Ratings Showcase (Social Proof Phototiinlove) */}
       <CustomerReviewsSection />

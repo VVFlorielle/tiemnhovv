@@ -647,7 +647,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
               required
               value={bankHolder}
               onChange={(e) => setBankHolder(e.target.value.toUpperCase())}
-              placeholder="Ví dụ: QUAN AN VAT VV"
+              placeholder="Ví dụ: BUMMI"
               className="glass-input w-full text-xs py-2 uppercase font-bold rounded-xl text-slate-900 bg-white"
             />
           </div>
@@ -851,7 +851,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
             <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 text-xs space-y-1">
               <p className="font-bold flex items-center gap-1.5">
                 <Lock className="w-4 h-4 text-amber-700" />
-                <span>Bảo Vệ Tử Huyệt Dòng Tiền Quán Ăn Vặt VV</span>
+                <span>Bảo Vệ Tử Huyệt Dòng Tiền Bummi</span>
               </p>
               <p className="text-[11px] text-amber-800 leading-relaxed">
                 Để bảo vệ an toàn tuyệt đối cho số tài khoản thụ hưởng nhận cọc của tiệm, thao tác này bắt buộc xác thực qua <strong>Mã PIN Quản Trị</strong> và <strong>Mã OTP gửi về Gmail an ninh</strong> (traivuho@gmail.com).
@@ -1251,7 +1251,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
               </button>
             </div>
             <span className="text-[10px] text-slate-400 mt-1 block">
-              Khóa này được dùng chung cho cả 2 tính năng: <strong>AI đọc biên lai tự duyệt cọc</strong> và <strong>Trợ lý Bé Bếp VV tư vấn món ăn thông minh</strong> (Hạn mức miễn phí: 1.500 lượt/ngày).
+              Khóa này được dùng chung cho cả 2 tính năng: <strong>AI đọc biên lai tự duyệt cọc</strong> và <strong>Trợ lý Bé Bếp Bummi tư vấn món ăn thông minh</strong> (Hạn mức miễn phí: 1.500 lượt/ngày).
             </span>
           </div>
 

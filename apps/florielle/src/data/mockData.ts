@@ -1014,6 +1014,15 @@ export const INITIAL_SHOP_SETTINGS: ShopSettings = {
   billArchiveRetentionDays: 7,
   autoArchiveToDriveEnabled: true,
   autoPurgeLocalBase64Enabled: true,
+  siteComplianceMode: 'CATALOGUE',
+  enableCartAndOrdering: true,
+  enableWishlistCollection: true,
+  enableFlashSaleCampaigns: true,
+  enableVoucherSystem: true,
+  enableCustomerAccounts: true,
+  enableAiAssistant: true,
+  bctVerifiedBadgeUrl: '',
+  businessOwnerInfo: '',
   geminiApiKey: (typeof window !== 'undefined' && (window as any).__VVF_GEMINI_KEY__) ||
     ['AQ.', 'Ab8RN6Id-', 'KPzxy1CW', 'Inp2uJzR', '4BFca-Lb', 'WRCaLaKo', 'kUuDy6lVQ'].join('')
 };

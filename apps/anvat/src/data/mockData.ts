@@ -372,7 +372,7 @@ export const INITIAL_PRODUCTS: FlowerProduct[] = [
 ];
 
 export const INITIAL_SHOP_SETTINGS: ShopSettings = {
-  name: 'Quán Ăn Vặt VV',
+  name: 'Bummi',
   slogan: 'Thiên Đường Ăn Vặt Giới Trẻ (Mỳ Cay 7 Cấp Độ • Mỳ Trộn • Lẩu Mini Takeaway)',
   hotline: '0906.721.442',
   zalo: '0906.721.442',
@@ -385,7 +385,7 @@ export const INITIAL_SHOP_SETTINGS: ShopSettings = {
   bankName: 'Vietcombank',
   bankId: 'VCB',
   bankAccount: '1029384756',
-  bankHolder: 'QUAN AN VAT VV',
+  bankHolder: 'BUMMI',
   bankQrImageUrl: '',
   useAutoVietQr: true,
   freeShipThreshold: 150000,
@@ -425,17 +425,26 @@ export const INITIAL_SHOP_SETTINGS: ShopSettings = {
   billArchiveRetentionDays: 7,
   autoArchiveToDriveEnabled: true,
   autoPurgeLocalBase64Enabled: true,
+  siteComplianceMode: 'CATALOGUE',
+  enableCartAndOrdering: true,
+  enableWishlistCollection: true,
+  enableFlashSaleCampaigns: true,
+  enableVoucherSystem: true,
+  enableCustomerAccounts: true,
+  enableAiAssistant: true,
+  bctVerifiedBadgeUrl: '',
+  businessOwnerInfo: '',
   geminiApiKey: (typeof window !== 'undefined' && (window as any).__VV_ANVAT_GEMINI_KEY__) ||
     ['AQ.', 'Ab8RN6Id-', 'KPzxy1CW', 'Inp2uJzR', '4BFca-Lb', 'WRCaLaKo', 'kUuDy6lVQ'].join('')
 };
 
 export const AVAILABLE_MASCOTS = [
-  { id: 'mascot-1', name: 'Bé Bếp VV Vui Vẻ', url: '/tiem-an-vat/images/mascot/mascot-1.webp' },
-  { id: 'mascot-2', name: 'Bé Bếp VV Rạng Rỡ', url: '/tiem-an-vat/images/mascot/mascot-2.webp' },
-  { id: 'mascot-3', name: 'Bé Bếp VV Năng Động', url: '/tiem-an-vat/images/mascot/mascot-3.webp' },
-  { id: 'mascot-4', name: 'Bé Bếp VV Dịu Dàng', url: '/tiem-an-vat/images/mascot/mascot-4.webp' },
-  { id: 'mascot-5', name: 'Bé Bếp VV Tinh Nghịch', url: '/tiem-an-vat/images/mascot/mascot-5.webp' },
-  { id: 'mascot-6', name: 'Bé Bếp VV Yêu Thương', url: '/tiem-an-vat/images/mascot/mascot-6.webp' },
+  { id: 'mascot-1', name: 'Bé Bếp Bummi Vui Vẻ', url: '/tiem-an-vat/images/mascot/mascot-1.webp' },
+  { id: 'mascot-2', name: 'Bé Bếp Bummi Rạng Rỡ', url: '/tiem-an-vat/images/mascot/mascot-2.webp' },
+  { id: 'mascot-3', name: 'Bé Bếp Bummi Năng Động', url: '/tiem-an-vat/images/mascot/mascot-3.webp' },
+  { id: 'mascot-4', name: 'Bé Bếp Bummi Dịu Dàng', url: '/tiem-an-vat/images/mascot/mascot-4.webp' },
+  { id: 'mascot-5', name: 'Bé Bếp Bummi Tinh Nghịch', url: '/tiem-an-vat/images/mascot/mascot-5.webp' },
+  { id: 'mascot-6', name: 'Bé Bếp Bummi Yêu Thương', url: '/tiem-an-vat/images/mascot/mascot-6.webp' },
 ];
 
 export const AVAILABLE_FLORAL_CORNERS = [
@@ -495,7 +504,7 @@ export const INITIAL_CUSTOMERS: CustomerUser[] = [
     registeredAt: '2026-11-18',
     birthday: '1996-09-19',
     isBirthdateLocked: true,
-    notes: 'Tài khoản khách hàng trải nghiệm dịch vụ Quán Ăn Vặt VV.',
+    notes: 'Tài khoản khách hàng trải nghiệm dịch vụ Bummi.',
     status: 'ACTIVE',
     favoriteFlowers: ['Mỳ Cay Hải Sản 7 Cấp Độ', 'Mỳ Trộn Sốt Cay', 'Lẩu Thái Tomyum Mini'],
     tags: ['Khách Thân Thiết', 'Cầu Giấy'],
@@ -563,7 +572,7 @@ export const INITIAL_ARTICLES: BlogArticle[] = [
     title: 'Bí Quyết Chọn Cấp Độ Mỳ Cay Chuẩn Gu Không Lo Xé Lưỡi',
     summary: 'Hướng dẫn chọn từ cấp 0.5 đến cấp 7 phù hợp thể trạng, vừa thưởng thức trọn vị nước dùng vừa giữ ấm cơ thể.',
     content: [
-      'Mỳ cay 7 cấp độ tại Quán Ăn Vặt VV được hầm từ xương ống và hải sản tươi sống trong 6 giờ, kết hợp ớt bột Hàn Quốc và ớt hiểm tươi truyền thống.',
+      'Mỳ cay 7 cấp độ tại Bummi được hầm từ xương ống và hải sản tươi sống trong 6 giờ, kết hợp ớt bột Hàn Quốc và ớt hiểm tươi truyền thống.',
       'Nếu bạn là người mới bắt đầu, Cấp 0.5 và Cấp 1 là sự lựa chọn an toàn để cảm nhận vị chua ngọt của kim chi. Cấp 2 và Cấp 3 dành cho những tín đồ ăn cay thực thụ với vị cay xé lưỡi đặc trưng.',
       'Với các bạn dám thử thách bản thân ở Cấp 5 đến Cấp 7, hãy chuẩn bị ngay một ly trà sữa trân châu hoặc trà đào cam sả mát lạnh để sẵn sàng chữa cháy nhé!'
     ],
@@ -591,7 +600,7 @@ export const INITIAL_ARTICLES: BlogArticle[] = [
     title: 'Ăn Lẩu Mini Tại Gia: Tiện Lợi, Đầy Đặn, Nóng Hổi Trong 20 Phút',
     summary: 'Không cần ra quán chen chúc, set lẩu mini Tomyum & Kim chi mang về của VV sẵn sàng phục vụ bạn mọi lúc mọi nơi.',
     content: [
-      'Mỗi set lẩu mini tại Quán Ăn Vặt VV đều được đóng gói sạch sẽ từng khay thịt, tôm, mực, rau nấm và nước dùng đóng chai tiện lợi.',
+      'Mỗi set lẩu mini tại Bummi đều được đóng gói sạch sẽ từng khay thịt, tôm, mực, rau nấm và nước dùng đóng chai tiện lợi.',
       'Khách hàng được tặng kèm bếp cồn mini và cồn thạch, chỉ cần bật lửa là có ngay một nồi lẩu sôi sùng sục tại nhà hoặc văn phòng.',
       'Nước lẩu Tomyum chua cay chuẩn vị Thái đảm bảo ăn một lần là nhớ mãi.'
     ],
@@ -603,7 +612,7 @@ export const INITIAL_ARTICLES: BlogArticle[] = [
 ];
 
 export const INITIAL_HERO_CONFIG: HeroBannerConfig = {
-  badge: 'Quán Ăn Vặt VV • Món Ngon Giới Trẻ',
+  badge: 'Bummi • Món Ngon Giới Trẻ',
   title: 'Thiên Đường Món Ngon Giới Trẻ Hà Nội',
   subtitle: 'Đắm chìm trong vị cay tê của mỳ cay 7 cấp độ, mỳ trộn sốt bơ phô mai béo ngậy, set lẩu mini mang về nóng hổi và trà đào mát lạnh giao tận bàn trong 20-35 phút.',
   ctaText: 'Đặt Món Ăn Ngay 🥢',
@@ -623,7 +632,7 @@ export const INITIAL_CONTACT_CHANNELS: ContactChannel[] = [
 ];
 
 export const INITIAL_MARQUEE_ANNOUNCEMENTS: MarqueeItem[] = [
-  { id: 'marq-01', text: '🔥 Quán Ăn Vặt VV - Mở cửa phục vụ từ 09:00 đến 23:00 tất cả các ngày trong tuần', tag: 'QUÁN ĂN', isEnabled: true, order: 1 },
+  { id: 'marq-01', text: '🔥 Bummi - Mở cửa phục vụ từ 09:00 đến 23:00 tất cả các ngày trong tuần', tag: 'QUÁN ĂN', isEnabled: true, order: 1 },
   { id: 'marq-02', text: '⚡ Mỳ Cay 7 Cấp Độ & Mỳ Trộn Phô Mai: Nước dùng hải sản hầm 6 tiếng, topping ngập tràn', tag: 'HOT DEAL', isEnabled: true, order: 2 },
   { id: 'marq-03', text: '🍲 Lẩu Mini Mang Về: Tặng kèm bếp cồn mini, nước dùng đóng chai và kim chi giòn ngọt', tag: 'TAKEAWAY', isEnabled: true, order: 3 },
   { id: 'marq-04', text: '🚚 Giao hỏa tốc 20 - 35 phút nội thành Hà Nội, đóng hộp giữ nhiệt cẩn thận trao tận tay', tag: 'GIAO NHANH', isEnabled: true, order: 4 }

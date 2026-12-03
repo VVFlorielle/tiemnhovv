@@ -71,7 +71,7 @@ export const AdminLoginForm: React.FC = () => {
       webhookUrl: settings?.googleDriveWebhookUrl,
       recipient: targetEmail,
       otpCode: code,
-      storeName: settings?.name || 'Quán Ăn Vặt VV',
+      storeName: settings?.name || 'Bummi',
       storeHotline: settings?.hotline || '0906.721.442',
       storeAddress: settings?.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
       defaultDomain: typeof window !== 'undefined' ? window.location.origin : 'https://tiemnhovv.pages.dev',
@@ -235,7 +235,7 @@ export const AdminLoginForm: React.FC = () => {
         </div>
 
         <div>
-          <h2 className="text-xl font-bold text-slate-800 tracking-tight">Cổng Quản Trị Quán Ăn Vặt VV</h2>
+          <h2 className="text-xl font-bold text-slate-800 tracking-tight">Cổng Quản Trị Bummi</h2>
           <p className="text-xs text-slate-500 mt-1">
             Đăng nhập quản trị cửa hàng
           </p>

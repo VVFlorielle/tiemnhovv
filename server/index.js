@@ -21,7 +21,7 @@ const STORE_META = {
       'https://script.google.com/macros/s/AKfycbyVgQBIRrzEZPu0tOZfY6gZNbeYJLaiLSgPL3pT29zRCsMJEeEqWcays4ZROZFphsGw/exec'
   },
   anvat: {
-    name: 'Quán Ăn Vặt VV',
+    name: 'Bummi',
     domain: 'https://tiemnhovv.pages.dev/tiem-an-vat/',
     hotline: '0906.721.442',
     address: '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
@@ -146,6 +146,13 @@ async function ensureSchema() {
   await pool.query(`
     CREATE INDEX IF NOT EXISTS idx_vv_admin_alerts_store_created
       ON vv_admin_alerts (store_code, created_at DESC);
+  `);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS vv_store_config (
+      store_code TEXT PRIMARY KEY,
+      payload JSONB NOT NULL,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
   `);
   dbReady = true;
 }
@@ -668,6 +675,48 @@ const handleCronHousekeeping = async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 };
+
+app.get('/api/store-config', requireDb, async (req, res) => {
+  try {
+    const storeCode = normalizeStoreCode(req.query.store || req.query.storeCode) || DEFAULT_STORE_CODE || 'florielle';
+    const result = await pool.query(
+      'SELECT payload, updated_at FROM vv_store_config WHERE store_code = $1',
+      [storeCode]
+    );
+    if (result.rows.length === 0) {
+      return res.json({ success: true, storeCode, config: null });
+    }
+    return res.json({
+      success: true,
+      storeCode,
+      config: result.rows[0].payload,
+      updatedAt: result.rows[0].updated_at
+    });
+  } catch (err) {
+    console.error('[API] GET /api/store-config error:', err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.post('/api/store-config', requireDb, async (req, res) => {
+  try {
+    const body = req.body || {};
+    const storeCode = normalizeStoreCode(body.storeCode || req.query.store) || DEFAULT_STORE_CODE || 'florielle';
+    const config = body.config && typeof body.config === 'object' ? body.config : {};
+    await pool.query(
+      `INSERT INTO vv_store_config (store_code, payload, updated_at)
+       VALUES ($1, $2::jsonb, NOW())
+       ON CONFLICT (store_code) DO UPDATE SET
+         payload = EXCLUDED.payload,
+         updated_at = NOW()`,
+      [storeCode, JSON.stringify(config)]
+    );
+    return res.json({ success: true, storeCode });
+  } catch (err) {
+    console.error('[API] POST /api/store-config error:', err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
 
 app.get('/api/cron/housekeeping', requireDb, handleCronHousekeeping);
 app.post('/api/cron/housekeeping', requireDb, handleCronHousekeeping);

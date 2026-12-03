@@ -64,6 +64,7 @@ import { CmsLiveviewSubpage } from '../components/management/subpages/CmsLivevie
 import { MarqueeSubpage } from '../components/management/subpages/MarqueeSubpage';
 import { RevenueSubpage } from '../components/management/subpages/RevenueSubpage';
 import { ReviewsSubpage } from '../components/management/subpages/ReviewsSubpage';
+import { ComplianceModeSubpage } from '../components/management/subpages/ComplianceModeSubpage';
 
 export const AdminPortal: React.FC = () => {
   const {
@@ -123,6 +124,7 @@ export const AdminPortal: React.FC = () => {
     activeBannerNotification,
     reviews,
     isSessionLocked,
+    featureFlags,
     showToast
   } = useStore();
 
@@ -229,7 +231,37 @@ export const AdminPortal: React.FC = () => {
   }
 
   // 4 ACTION GROUPS CHUẨN HÓA THEO CẤU TRÚC VẬN HÀNH QUÁN ĂN VẶT
+  const isCatalogue = featureFlags.isCatalogueMode;
   const adminActionGroups: ManagementActionGroup[] = [
+    {
+      groupId: 'compliance',
+      groupTitle: 'Chế Độ Web & Pháp Lý Bộ Công Thương',
+      groupIcon: <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />,
+      items: [
+        {
+          id: 'action-compliance',
+          title: 'Quản lý Chế độ Web & Tuân thủ BCT',
+          description: isCatalogue
+            ? 'Đang ở CHẾ ĐỘ TRƯNG BÀY AN TOÀN (ẩn Giỏ hàng, Sale, Voucher). Mở bằng PIN 2FA.'
+            : 'Đang ở CHẾ ĐỘ BÁN HÀNG ĐẦY ĐỦ (6 công tắc tùy chỉnh). Mở bằng PIN 2FA.',
+          icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />,
+          actionType: 'page',
+          actionLabel: 'Mở (PIN 2FA)',
+          badge: isCatalogue ? 'Trưng Bày BCT' : 'Bán Hàng',
+          badgeColor: isCatalogue ? 'emerald' : 'purple',
+          onClick: () => navigateToTab('compliance')
+        },
+        {
+          id: 'action-products-catalog',
+          title: 'Kho Thực Đơn Bummi Trưng Bày',
+          description: 'Thêm, sửa, phân loại hình ảnh và thông tin mô tả thực đơn món ăn.',
+          icon: <img src="/tiem-an-vat/icons/icon-catalog-3d.png" alt="Thực đơn" className="w-4 h-4 object-contain drop-shadow-xs" />,
+          actionType: 'page',
+          actionLabel: 'Truy cập',
+          onClick: () => navigateToTab('products')
+        }
+      ]
+    },
     {
       groupId: 'operations',
       groupTitle: 'Vận Hành & Doanh Thu',
@@ -440,8 +472,45 @@ export const AdminPortal: React.FC = () => {
         <ManagementOverviewHero
           tag="Thông Tin Quản Trị"
           tagIcon={<img src="/tiem-an-vat/icons/icon-shield-3d.png" alt="Bảo mật" className="w-3.5 h-3.5 object-contain" />}
-          statusBadge="Hệ thống vận hành ổn định"
-          stats={[
+          statusBadge={isCatalogue ? 'Chế độ Trưng bày (BCT Safe)' : 'Hệ thống vận hành ổn định'}
+          stats={isCatalogue || !featureFlags.canUseCart ? [
+            {
+              id: 'products',
+              title: 'Thực Đơn Trưng Bày',
+              value: products.length,
+              subtext: 'Món ăn giới thiệu',
+              icon: <Gift className="w-3.5 h-3.5" />,
+              color: 'amber',
+              onClick: () => navigateToTab('products')
+            },
+            ...(featureFlags.canUseAccounts ? [{
+              id: 'customers',
+              title: 'Hội Viên Đã Đăng Ký',
+              value: customers.length,
+              subtext: 'Lưu Bộ sưu tập',
+              icon: <Users className="w-3.5 h-3.5" />,
+              color: 'sky' as const,
+              onClick: () => navigateToTab('customers')
+            }] : []),
+            {
+              id: 'reviews',
+              title: 'Đánh Giá Khách Hàng',
+              value: (reviews || []).length,
+              subtext: pendingReviewsCount > 0 ? `${pendingReviewsCount} Chờ duyệt` : 'Đã kiểm duyệt',
+              icon: <Star className="w-3.5 h-3.5 text-amber-600" />,
+              color: 'emerald',
+              onClick: () => navigateToTab('reviews')
+            },
+            {
+              id: 'compliance',
+              title: 'Chế Độ Website BCT',
+              value: 'Trưng bày',
+              subtext: 'Đã ẩn Giỏ hàng/Sale (PIN 2FA)',
+              icon: <ShieldCheck className="w-3.5 h-3.5 text-purple-700" />,
+              color: 'purple',
+              onClick: () => navigateToTab('compliance')
+            }
+          ] : [
             {
               id: 'revenue',
               title: 'Doanh Thu Hoàn Tất',
@@ -503,12 +572,30 @@ export const AdminPortal: React.FC = () => {
           <ManagementFunctionalGrid
             title="Danh Mục Chức Năng Quản Trị Hệ Thống"
             subtitle="Phân nhóm quản trị chuẩn hóa theo quy trình vận hành quán ăn vặt"
-            groups={adminActionGroups}
+            groups={adminActionGroups
+              .filter((g) => !isCatalogue || g.groupId !== 'operations')
+              .map((g) => ({
+                ...g,
+                items: g.items.filter((item) => {
+                  if (isCatalogue && item.id.includes('storage-manager')) return false;
+                  if (!featureFlags.canUseCart && (item.id.includes('orders') || item.id.includes('revenue') || item.id.includes('shipping') || item.id.includes('storage-manager'))) return false;
+                  if (!featureFlags.canUseFlashSale && item.id.includes('pricing')) return false;
+                  if (!featureFlags.canUseVouchers && item.id.includes('voucher')) return false;
+                  if (!featureFlags.canUseAccounts && item.id.includes('customers')) return false;
+                  if (!featureFlags.canUseAiAssistant && item.id.includes('mascot')) return false;
+                  return true;
+                })
+              }))
+              .filter((g) => g.items.length > 0)}
           />
         </div>
       )}
 
-      {activeTab === 'orders' && (
+      {activeTab === 'compliance' && (
+        <ComplianceModeSubpage onBackToDashboard={handleBackToDashboard} />
+      )}
+
+      {activeTab === 'orders' && (!isCatalogue && featureFlags.canUseCart) && (
         <OrdersSubpage
           orders={orders}
           onBackToDashboard={handleBackToDashboard}
@@ -540,13 +627,19 @@ export const AdminPortal: React.FC = () => {
             setEditingProduct(prod);
             setIsProductFormOpen(true);
           }}
-          onOpenBulkDiscount={() => setIsBulkDiscountOpen(true)}
+          onOpenBulkDiscount={() => {
+            if (!featureFlags.canUseFlashSale) {
+              showToast('Chức năng Giảm giá hàng loạt đang khóa ở Chế độ Trưng bày.', 'info');
+              return;
+            }
+            setIsBulkDiscountOpen(true);
+          }}
           deleteProduct={deleteProduct}
           formatPrice={formatPrice}
         />
       )}
 
-      {activeTab === 'revenue' && (
+      {activeTab === 'revenue' && (!isCatalogue && featureFlags.canUseCart) && (
         <RevenueSubpage
           orders={orders}
           customers={customers}
@@ -556,7 +649,7 @@ export const AdminPortal: React.FC = () => {
         />
       )}
 
-      {activeTab === 'customers' && (
+      {activeTab === 'customers' && featureFlags.canUseAccounts && (
         <CustomersSubpage
           customers={customers}
           onBackToDashboard={handleBackToDashboard}
@@ -606,7 +699,7 @@ export const AdminPortal: React.FC = () => {
         </div>
       )}
 
-      {(activeTab === 'vouchers' || activeTab === 'promotions') && (
+      {(activeTab === 'vouchers' || activeTab === 'promotions') && (!isCatalogue && (featureFlags.canUseVouchers || featureFlags.canUseFlashSale)) && (
         <PromotionsSubpage
           promotions={promotions}
           onBackToDashboard={handleBackToDashboard}

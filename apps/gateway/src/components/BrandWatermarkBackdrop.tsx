@@ -36,7 +36,7 @@ export const BrandWatermarkBackdrop: React.FC = () => {
         <Leaf strokeWidth={1.5} className="absolute top-[15%] left-[14%] w-8 h-8 text-emerald-600 opacity-15 -rotate-45" />
         <Sprout strokeWidth={1.5} className="absolute bottom-[4%] left-[34%] w-9 h-9 text-teal-600 opacity-15 -rotate-12" />
 
-        {/* Bên Phải: Họa tiết Ẩm Thực & Đồ Ăn Vặt (Quán Ăn Vặt VV) */}
+        {/* Bên Phải: Họa tiết Ẩm Thực & Đồ Ăn Vặt (Bummi) */}
         <Flame strokeWidth={1.5} className="absolute top-[13%] right-[2.5%] w-12 h-12 text-orange-500 opacity-20 rotate-12" />
         <Soup strokeWidth={1.5} className="absolute top-[25%] right-[5%] w-11 h-11 text-amber-600 opacity-20 -rotate-12" />
         <CupSoda strokeWidth={1.5} className="absolute top-[39%] right-[1.8%] w-12 h-12 text-orange-500 opacity-20 rotate-12" />
@@ -57,7 +57,7 @@ export const BrandWatermarkBackdrop: React.FC = () => {
         <Sprout strokeWidth={1.5} className="absolute top-[34%] right-[2%] w-9 h-9 sm:w-11 sm:h-11 text-teal-600 opacity-20 -rotate-12" />
         <Heart strokeWidth={1.5} className="absolute top-[45%] left-[3%] w-7 h-7 sm:w-9 sm:h-9 text-rose-400 opacity-20 -rotate-12" />
 
-        {/* Khu vực dưới (quanh thẻ Quán Ăn Vặt VV) */}
+        {/* Khu vực dưới (quanh thẻ Bummi) */}
         <Flame strokeWidth={1.5} className="absolute top-[56%] right-[2%] w-9 h-9 sm:w-12 sm:h-12 text-orange-500 opacity-20 rotate-12" />
         <Soup strokeWidth={1.5} className="absolute top-[64%] left-[2%] w-9 h-9 sm:w-12 sm:h-12 text-amber-600 opacity-20 -rotate-12" />
         <CupSoda strokeWidth={1.5} className="absolute top-[75%] right-[2%] w-9 h-9 sm:w-12 sm:h-12 text-orange-500 opacity-20 -rotate-12" />

@@ -375,7 +375,7 @@ export const AdminWeatherAssistant: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-extrabold text-sm sm:text-base text-slate-900 flex items-center gap-1.5">
-                    <span>Trợ Lý Vận Hành &amp; Thời Tiết Quán Ăn Vặt VV</span>
+                    <span>Trợ Lý Vận Hành &amp; Thời Tiết Bummi</span>
                   </h3>
                   <p className="text-[11px] sm:text-xs text-slate-500 line-clamp-1">
                     Cấu hình giờ mở cửa quán, phụ phí thời tiết &amp; phụ phí ngoài giờ giao hàng

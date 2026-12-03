@@ -5,7 +5,7 @@ import { Search, UtensilsCrossed, Home, PhoneCall, Flame } from 'lucide-react';
 import { CategoryId } from '../types';
 
 export const CatalogPage: React.FC = () => {
-  const { products, categories, selectedCategory, setSelectedCategory, setCurrentView, settings } = useStore();
+  const { products, categories, selectedCategory, setSelectedCategory, setCurrentView, settings, featureFlags } = useStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [priceSort, setPriceSort] = useState<'default' | 'asc' | 'desc'>('default');
   const [priceRange, setPriceRange] = useState<'all' | 'under50' | '50to100' | 'over100'>('all');
@@ -245,9 +245,11 @@ export const CatalogPage: React.FC = () => {
       {/* Custom Snack Banner CTA */}
       <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
         <div className="space-y-1 text-center sm:text-left">
-          <h3 className="text-lg sm:text-xl font-bold">Đặt Combo Tiệc / Nhóm Bạn Thân?</h3>
+          <h3 className="text-lg sm:text-xl font-bold">
+            {featureFlags.canUseCart ? 'Đặt Combo Tiệc / Nhóm Bạn Thân?' : 'Tư Vấn Thực Đơn Combo & Tiệc Nhóm Bummi?'}
+          </h3>
           <p className="text-xs text-orange-100 max-w-md leading-relaxed">
-            Bếp Quán Ăn Vặt VV nhận lên set món theo yêu cầu, giảm giá theo combo và ship nóng tận nơi cho các buổi liên hoan, sinh nhật hoặc xem bóng đá.
+            Bếp Bummi nhận lên set món theo yêu cầu, giảm giá theo combo và ship nóng tận nơi cho các buổi liên hoan, sinh nhật hoặc xem bóng đá.
           </p>
         </div>
         <a

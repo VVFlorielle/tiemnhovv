@@ -1669,12 +1669,12 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                 <div className="flex items-center justify-center gap-3">
                   <img
                     src={settings.logoVerticalUrl || settings.faviconUrl || '/tiem-an-vat/logo.png'}
-                    alt={settings.name || 'Quán Ăn Vặt VV'}
+                    alt={settings.name || 'Bummi'}
                     className="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl border border-slate-200/80 p-1 bg-white print:border-none shadow-xs shrink-0"
                   />
                   <div className="text-left space-y-0.5">
                     <h3 className="font-black text-sm tracking-wider uppercase text-slate-900">
-                      {settings.name || 'QUÁN ĂN VẶT VV'}
+                      {settings.name || 'BUMMI'}
                     </h3>
                     <p className="text-[10.5px] text-slate-600 font-medium">Mỳ Cay 7 Cấp Độ • Mỳ Trộn • Lẩu Mini Mang Về</p>
                     <p className="text-[10px] text-slate-500">{settings.address || '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội'}</p>

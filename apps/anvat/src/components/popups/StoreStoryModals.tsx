@@ -26,7 +26,7 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
       </div>
       <div className="text-center">
         <h3 className="font-bold text-base text-slate-900 tracking-tight">Cam Kết Món Ngon Nóng Hổi 100%</h3>
-        <p className="text-xs text-slate-500 mt-1">Đặc quyền phục vụ &amp; bảo hành tại Quán Ăn Vặt VV Hà Nội</p>
+        <p className="text-xs text-slate-500 mt-1">Đặc quyền phục vụ &amp; bảo hành tại Bummi Hà Nội</p>
       </div>
       <div className="space-y-3 text-xs text-slate-600 bg-slate-50/90 p-4 rounded-2xl border border-slate-200/60 leading-relaxed">
         <div className="flex items-start gap-2.5">
@@ -66,7 +66,7 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
       </div>
       <div className="text-center">
         <h3 className="font-bold text-base text-slate-900 tracking-tight">Cơ Sở Quán &amp; Hotline Đặt Món</h3>
-        <p className="text-xs text-slate-500 mt-1">Quán Ăn Vặt VV hân hạnh được phục vụ giới trẻ Hà Nội</p>
+        <p className="text-xs text-slate-500 mt-1">Bummi hân hạnh được phục vụ giới trẻ Hà Nội</p>
       </div>
       <div className="space-y-3 text-xs text-slate-700 bg-slate-50/90 p-4 rounded-2xl border border-slate-200/60">
         <div className="space-y-1 pb-2 border-b border-slate-200">
@@ -106,7 +106,7 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
     <div className="space-y-5">
       <div className="text-center space-y-1">
         <span className="text-[10px] font-black uppercase tracking-widest text-orange-700 bg-orange-100 px-3 py-0.5 rounded-full">
-          Quán Ăn Vặt VV Cầu Giấy
+          Bummi Cầu Giấy
         </span>
         <h3 className="font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight">
           Dịch Vụ Ăn Vặt &amp; Món Hot Trend Chuyên Nghiệp
@@ -229,11 +229,11 @@ export const AboutUsModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
         <Flame className="w-6 h-6" />
       </div>
       <div className="text-center">
-        <h3 className="font-bold text-base text-slate-900 tracking-tight">Về Quán Ăn Vặt VV</h3>
+        <h3 className="font-bold text-base text-slate-900 tracking-tight">Về Bummi</h3>
         <p className="text-xs text-slate-500 mt-1">{settings.address}</p>
       </div>
       <p className="text-xs text-slate-600 leading-relaxed text-center">
-        Quán Ăn Vặt VV tự hào là điểm hẹn ẩm thực đường phố hot trend dành cho giới trẻ Hà Nội. Chuyên phục vụ mỳ cay 7 cấp độ, mỳ trộn phô mai, lẩu mini mang về và đồ ăn vặt chiên giòn, chế biến nóng hổi ngay khi nhận đơn!
+        Bummi tự hào là điểm hẹn ẩm thực đường phố hot trend dành cho giới trẻ Hà Nội. Chuyên phục vụ mỳ cay 7 cấp độ, mỳ trộn phô mai, lẩu mini mang về và đồ ăn vặt chiên giòn, chế biến nóng hổi ngay khi nhận đơn!
       </p>
       <button
         type="button"

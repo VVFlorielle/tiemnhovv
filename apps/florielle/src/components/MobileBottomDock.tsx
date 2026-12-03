@@ -24,7 +24,8 @@ import {
   X,
   Settings,
   ScanLine,
-  QrCode
+  QrCode,
+  Heart
 } from 'lucide-react';
 import { PopupType } from './InfoPopups';
 import { CategoryId } from '../types';
@@ -60,10 +61,12 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     navigateToCatalog,
     categories,
     settings,
+    featureFlags,
   } = useStore();
 
   const totalCartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
-  const isLoggedIn = Boolean(customer || isAdmin);
+  const isLoggedIn = Boolean((customer && featureFlags.canUseAccounts) || isAdmin);
+  const zaloHref = `https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`;
 
   // Unfurl Dock 1 expanded state (when logged in)
   const [isExpanded, setIsExpanded] = useState(false);
@@ -193,6 +196,13 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
       const targetAdminView = (activeAdminUser === 'vvflorielle' || activeAdminUser === 'chuquan') ? 'owner' : 'admin';
       setCurrentView(targetAdminView);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (!featureFlags.canUseCart) {
+      if (customer && featureFlags.canUseAccounts) {
+        setCurrentView('customer');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        window.open(zaloHref, '_blank');
+      }
     } else if (customer) {
       setCurrentView('customer');
       setTimeout(() => {
@@ -414,7 +424,11 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 <div
                   onClick={() => {
                     setIsCategorySheetOpen(false);
-                    if (onOpenPopup) onOpenPopup('custom-design');
+                    if (!featureFlags.canUseCart) {
+                      window.open(zaloHref, '_blank');
+                    } else if (onOpenPopup) {
+                      onOpenPopup('custom-design');
+                    }
                   }}
                   className="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
                 >
@@ -422,10 +436,14 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                     <Palette className="w-4 h-4 text-rose-600 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-800">Hoa Thiết Kế Riêng Theo Yêu Cầu</div>
-                      <div className="text-[10px] text-slate-400">Gửi ảnh mẫu, chọn ngân sách &amp; duyệt mẫu</div>
+                      <div className="text-[10px] text-slate-400">
+                        {featureFlags.canUseCart ? 'Gửi ảnh mẫu, chọn ngân sách & duyệt mẫu' : 'Nhắn Zalo trực tiếp để Florist tư vấn chi tiết'}
+                      </div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-700 shrink-0">Mở mẫu →</span>
+                  <span className="text-[10px] font-bold text-emerald-700 shrink-0">
+                    {featureFlags.canUseCart ? 'Mở mẫu →' : 'Nhắn Zalo →'}
+                  </span>
                 </div>
 
                 <div
@@ -558,6 +576,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
             </div>
 
             {/* 4. Tra Cứu Đơn Hàng & VietQR */}
+            {featureFlags.canUseCart && (
             <div
               onClick={() => {
                 setIsUtilityMenuOpen(false);
@@ -576,6 +595,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
             </div>
+            )}
 
             {/* 5. Cài Đặt & Tải App APK */}
             <div
@@ -659,7 +679,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 >
                   <ScanLine className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
                 </button>
-              ) : (
+              ) : featureFlags.canUseCart ? (
                 <button
                   type="button"
                   onClick={() => {
@@ -675,10 +695,21 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 >
                   <QrCode className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
                 </button>
+              ) : (
+                <a
+                  href={zaloHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleUserInteract}
+                  className="w-13 h-13 md:w-14 md:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-sky-500 via-blue-600 to-sky-600 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(2,132,199,0.45)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                  title="Tư vấn mẫu hoa qua Zalo"
+                >
+                  <PhoneCall className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
+                </a>
               )}
             </div>
 
-            {/* 4. Đơn hàng */}
+            {/* 4. Đơn hàng / Bộ sưu tập */}
             <button
               type="button"
               onClick={handleOrdersClick}
@@ -687,10 +718,21 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   ? 'bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_2px_8px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] text-emerald-950 font-extrabold'
                   : 'text-slate-600 hover:text-emerald-800'
               }`}
-              title="Quản lý & Theo dõi đơn hàng"
+              title={featureFlags.canUseCart || isAdmin ? 'Quản lý & Theo dõi đơn hàng' : 'Xem Bộ sưu tập mẫu đã lưu'}
             >
-              <img src="/tiem-hoa/icons/icon-orders-3d.png" alt="Đơn hàng" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
-              <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Đơn Hàng</span>
+              {!isAdmin && !featureFlags.canUseCart && featureFlags.canUseCollection ? (
+                <>
+                  <Heart className="w-5.5 h-5.5 text-rose-500 fill-rose-500 mb-0.5 shrink-0" />
+                  <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Bộ Sưu Tập</span>
+                </>
+              ) : (
+                <>
+                  <img src="/tiem-hoa/icons/icon-orders-3d.png" alt="Đơn hàng" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+                  <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">
+                    {isAdmin && !featureFlags.canUseCart ? 'Quản Lý' : 'Đơn Hàng'}
+                  </span>
+                </>
+              )}
             </button>
 
             {/* 5. Tài khoản / Quản trị */}
@@ -770,8 +812,9 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Mẫu Hoa</span>
             </button>
 
-            {/* 3. NÚT TRA CỨU ĐƠN HÀNG FAB TRUNG TÂM NỔI LÊN (GUEST) */}
+            {/* 3. NÚT TRUNG TÂM NỔI LÊN (GUEST: Tra cứu đơn khi mở Giỏ hàng / Tư vấn Zalo khi Trưng bày) */}
             <div className="min-w-0 flex-1 flex justify-center items-center h-full">
+              {featureFlags.canUseCart ? (
               <button
                 type="button"
                 onClick={() => {
@@ -789,6 +832,18 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               >
                 <PackageCheck className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
               </button>
+              ) : (
+              <a
+                href={zaloHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleUserInteract}
+                className="w-13 h-13 md:w-14 md:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-sky-500 via-blue-600 to-sky-600 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(2,132,199,0.45)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                title="Liên hệ tư vấn qua Zalo"
+              >
+                <PhoneCall className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
+              </a>
+              )}
             </div>
 
             {/* 4. Tiện ích (Giới thiệu, Cẩm nang, Liên hệ, Tra cứu) */}
@@ -810,7 +865,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Tiện Ích</span>
             </button>
 
-            {/* 5. Đăng nhập */}
+            {/* 5. Đăng nhập (chỉ hiện khi bật hệ thống tài khoản, nếu tắt đổi thành Liên hệ) */}
+            {featureFlags.canUseAccounts ? (
             <button
               type="button"
               onClick={() => {
@@ -830,6 +886,27 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               <img src="/tiem-hoa/icons/icon-user-3d.png" alt="Đăng nhập" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Đăng Nhập</span>
             </button>
+            ) : (
+            <button
+              type="button"
+              onClick={() => {
+                handleUserInteract();
+                setIsCategorySheetOpen(false);
+                setIsUtilityMenuOpen(false);
+                setCurrentView('contact');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`min-w-0 flex-1 flex flex-col items-center justify-center h-[48px] py-0.5 px-0.5 rounded-2xl transition-all active:scale-95 cursor-pointer ${
+                currentView === 'contact'
+                  ? 'bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_2px_8px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] text-emerald-950 font-extrabold'
+                  : 'text-slate-600 hover:text-emerald-800'
+              }`}
+              title="Liên hệ tiệm hoa"
+            >
+              <PhoneCall className="w-5.5 h-5.5 text-emerald-700 mb-0.5 shrink-0" />
+              <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Liên Hệ</span>
+            </button>
+            )}
           </>
         )}
       </nav>

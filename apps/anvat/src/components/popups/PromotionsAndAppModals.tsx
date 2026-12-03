@@ -416,7 +416,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
           <span>Android APK &amp; iOS PWA</span>
         </div>
         <h3 className="font-extrabold text-lg text-slate-900 tracking-tight">
-          Cài Đặt App Quán Ăn Vặt VV
+          Cài Đặt App Bummi
         </h3>
         <p className="text-xs text-slate-500 max-w-sm mx-auto">
           Đặt món siêu tốc, theo dõi tiến độ nấu món theo thời gian thực và nhận thông báo tích điểm VIP
@@ -500,7 +500,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
               <span>📱 Hướng Dẫn Cài Đặt Trên iPhone (Không Cần App Store)</span>
             </div>
             <p className="text-[11.5px] text-orange-800 leading-relaxed">
-              Apple không cho cài file APK trực tiếp. Tuy nhiên, bạn có thể thêm Quán Ăn Vặt VV làm ứng dụng chính thức lên màn hình chính iPhone chỉ trong 10 giây bằng công nghệ Apple WebClip:
+              Apple không cho cài file APK trực tiếp. Tuy nhiên, bạn có thể thêm Bummi làm ứng dụng chính thức lên màn hình chính iPhone chỉ trong 10 giây bằng công nghệ Apple WebClip:
             </p>
           </div>
 
@@ -544,7 +544,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
           </div>
 
           <p className="text-[10px] text-center text-slate-400">
-            ✨ Biểu tượng Quán Ăn Vặt VV sẽ xuất hiện trên màn hình iPhone, mở ứng dụng tràn viền toàn màn hình không thanh địa chỉ như app App Store!
+            ✨ Biểu tượng Bummi sẽ xuất hiện trên màn hình iPhone, mở ứng dụng tràn viền toàn màn hình không thanh địa chỉ như app App Store!
           </p>
         </div>
       )}

@@ -164,7 +164,7 @@ export const FloatingContactWidget: React.FC = () => {
         className="floating-contact-widget fixed z-40 select-none cursor-grab active:cursor-grabbing opacity-100 scale-100"
         onPointerDown={handlePointerDown}
         onClick={handleWidgetClick}
-        title="Liên hệ Quán Ăn Vặt VV"
+        title="Liên hệ Bummi"
       >
         <div className="relative group">
           {/* Subtle pulse ring waves */}
@@ -236,7 +236,7 @@ export const FloatingContactWidget: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-[15px] font-extrabold text-slate-900 leading-tight">
-                    Liên Hệ Quán Ăn Vặt VV
+                    Liên Hệ Bummi
                   </h3>
                   <p className="text-[11px] font-semibold text-orange-700 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
@@ -349,7 +349,7 @@ export const FloatingContactWidget: React.FC = () => {
                           </span>
                         </div>
                         <p className="text-[11px] text-slate-600 truncate">
-                          {ch.value || settings.name || 'Quán Ăn Vặt VV'}
+                          {ch.value || settings.name || 'Bummi'}
                         </p>
                       </div>
                     </div>
@@ -398,7 +398,7 @@ export const FloatingContactWidget: React.FC = () => {
 
             {/* Footer note */}
             <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
-              <span>🍜 Quán Ăn Vặt VV hân hạnh phục vụ bạn</span>
+              <span>🍜 Bummi hân hạnh phục vụ bạn</span>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}

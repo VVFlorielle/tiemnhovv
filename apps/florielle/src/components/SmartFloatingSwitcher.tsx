@@ -84,7 +84,7 @@ export const SmartFloatingSwitcher: React.FC = () => {
           }
         }}
         className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 text-white border border-white/85 shadow-[0_8px_20px_rgba(234,88,12,0.32)] hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center p-1"
-        title="Sang Quán Ăn Vặt VV"
+        title="Sang Bummi"
       >
         <UtensilsCrossed className="w-4 h-4 shrink-0" />
         <span className="text-[7px] sm:text-[8px] font-bold leading-none mt-0.5 tracking-tight">

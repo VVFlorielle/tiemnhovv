@@ -233,7 +233,7 @@ export function trustCurrentDevice(
       deviceName: deviceName || prev?.deviceName || getDeviceDefaultLabel('Thiết bị Quản Trị'),
       isPermanent,
       durationDays: isPermanent ? undefined : durationDays,
-      trustedFromStore: 'Quán Ăn Vặt VV'
+      trustedFromStore: 'Bummi'
     });
 
     writeSyncedTrustedDevices(filtered);
@@ -274,7 +274,7 @@ export function updateTrustedDeviceDuration(
     deviceName: deviceName || prev?.deviceName || getDeviceDefaultLabel('Thiết bị Quản Trị'),
     isPermanent,
     durationDays: isPermanent ? undefined : duration,
-    trustedFromStore: prev?.trustedFromStore || 'Quán Ăn Vặt VV'
+    trustedFromStore: prev?.trustedFromStore || 'Bummi'
   });
 
   writeSyncedTrustedDevices(filtered);

@@ -39,6 +39,7 @@ export const AppContent: React.FC = () => {
 
   const {
     currentView,
+    featureFlags,
     toasts,
     isAdmin,
     activeAdminUser,
@@ -159,7 +160,7 @@ export const AppContent: React.FC = () => {
         {currentView === 'about' && <AboutPage />}
         {currentView === 'contact' && <ContactPage />}
         {currentView === 'care' && <CarePage />}
-        {currentView === 'customer' && <CustomerPortal />}
+        {currentView === 'customer' && (featureFlags.canUseAccounts ? <CustomerPortal /> : <PublicStore />)}
         {currentView === 'admin' && <AdminPortal />}
         {currentView === 'owner' && <OwnerPortal />}
       </main>
@@ -188,10 +189,10 @@ export const AppContent: React.FC = () => {
               <FloatingContactWidget />
 
               {/* Floating Draggable Cart Widget (Bottom Right) */}
-              <FloatingCartWidget />
+              {featureFlags.canUseCart && <FloatingCartWidget />}
 
               {/* Floating AI Mascot Assistant (Left Side) */}
-              <MascotAssistant />
+              {featureFlags.canUseAiAssistant && <MascotAssistant />}
             </>
           )}
 
@@ -202,7 +203,7 @@ export const AppContent: React.FC = () => {
 
       {/* Modals & Overlays */}
       <ProductDetailModal />
-      <CartDrawer />
+      {featureFlags.canUseCart && <CartDrawer />}
       <AuthModal />
       <CustomerReviewModal />
       <InfoPopups activePopup={activePopup} onClose={() => setActivePopup(null)} />
@@ -231,10 +232,12 @@ export const AppContent: React.FC = () => {
       />
 
       {/* Guest Order Lookup Modal */}
+      {featureFlags.canUseCart && (
       <OrderLookupModal
         isOpen={isOrderLookupOpen}
         onClose={() => setIsOrderLookupOpen(false)}
       />
+      )}
 
       {/* Customer QR Delivery & Point Claim Modal */}
       <CustomerOrderQrModal

@@ -13,7 +13,9 @@ import {
   Sparkles,
   ImageOff,
   Share2,
-  Copy
+  Copy,
+  Heart,
+  MessageCircle
 } from 'lucide-react';
 import { PeachBlossomTag } from './PeachBlossomTag';
 import { useBodyScrollLock } from '../utils/scrollLock';
@@ -35,7 +37,7 @@ const QUICK_KITCHEN_NOTES = [
 ];
 
 export const ProductDetailModal: React.FC = () => {
-  const { selectedProduct, setSelectedProduct, addToCart, setIsCartOpen, products, showToast } = useStore();
+  const { selectedProduct, setSelectedProduct, addToCart, setIsCartOpen, products, showToast, featureFlags, isProductInCollection, toggleProductInCollection, settings } = useStore();
   useBodyScrollLock(Boolean(selectedProduct));
 
   const [quantity, setQuantity] = useState(1);
@@ -63,7 +65,7 @@ export const ProductDetailModal: React.FC = () => {
   const productShareUrl = typeof window !== 'undefined' ? `${window.location.origin}/mon-an/${selectedProduct.id}` : '';
 
   const handleShareZalo = () => {
-    const url = `https://zalo.me/share?url=${encodeURIComponent(productShareUrl)}&text=${encodeURIComponent(`Món ngon ${selectedProduct.name} tại Quán Ăn Vặt VV`)}`;
+    const url = `https://zalo.me/share?url=${encodeURIComponent(productShareUrl)}&text=${encodeURIComponent(`Món ngon ${selectedProduct.name} tại Bummi`)}`;
     window.open(url, '_blank');
   };
 
@@ -117,7 +119,7 @@ export const ProductDetailModal: React.FC = () => {
             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 border border-orange-200">
               Chi Tiết Món Ăn &amp; Đặt Nóng
             </span>
-            <span className="text-xs text-slate-500 font-medium hidden sm:inline">Quán Ăn Vặt VV</span>
+            <span className="text-xs text-slate-500 font-medium hidden sm:inline">Bummi</span>
           </div>
           <button
             onClick={() => setSelectedProduct(null)}
@@ -146,7 +148,7 @@ export const ProductDetailModal: React.FC = () => {
                   <div className="w-14 h-14 rounded-full bg-orange-100/80 border border-orange-200/70 flex items-center justify-center text-orange-700 shadow-inner mb-2">
                     <Sparkles className="w-6 h-6 text-orange-600 animate-pulse" />
                   </div>
-                  <span className="text-sm font-bold text-slate-800">Quán Ăn Vặt VV</span>
+                  <span className="text-sm font-bold text-slate-800">Bummi</span>
                   <span className="text-xs text-orange-700 font-medium mt-0.5">Món Ăn Vặt Chế Biến Nóng Hổi</span>
                 </div>
               )}
@@ -196,7 +198,7 @@ export const ProductDetailModal: React.FC = () => {
                 <span className="text-xl font-black text-[#ee4d2d] fixed-semantic product-price tracking-tight">
                   {formatPrice(selectedProduct.price)}
                 </span>
-                {selectedProduct.originalPrice && selectedProduct.originalPrice > selectedProduct.price && (
+                {featureFlags.canUseFlashSale && selectedProduct.originalPrice && selectedProduct.originalPrice > selectedProduct.price && (
                   <span className="text-xs text-slate-400 line-through">
                     {formatPrice(selectedProduct.originalPrice)}
                   </span>
@@ -300,6 +302,7 @@ export const ProductDetailModal: React.FC = () => {
             </div>
 
             {/* Quantity and Actions */}
+            {featureFlags.canUseCart ? (
             <div className="pt-3 border-t border-slate-200 flex items-center gap-3">
               <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white">
                 <button
@@ -342,7 +345,50 @@ export const ProductDetailModal: React.FC = () => {
               >
                 <span>Mua ngay</span>
               </button>
+
+              {featureFlags.canUseCollection && (
+                <button
+                  type="button"
+                  onClick={() => toggleProductInCollection(selectedProduct.id)}
+                  title={isProductInCollection(selectedProduct.id) ? 'Đã lưu trong Bộ sưu tập' : 'Lưu vào Bộ sưu tập'}
+                  className={`p-2 rounded-xl border transition-all cursor-pointer shrink-0 ${
+                    isProductInCollection(selectedProduct.id)
+                      ? 'bg-rose-50 border-rose-300 text-rose-600'
+                      : 'bg-white border-slate-200 text-slate-500 hover:text-rose-600'
+                  }`}
+                >
+                  <Heart className={`w-4 h-4 ${isProductInCollection(selectedProduct.id) ? 'fill-rose-600' : ''}`} />
+                </button>
+              )}
             </div>
+            ) : (
+            <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center gap-2 sm:gap-3">
+              {featureFlags.canUseCollection && (
+                <button
+                  type="button"
+                  onClick={() => toggleProductInCollection(selectedProduct.id)}
+                  className={`text-xs py-2.5 px-4 flex-1 flex items-center justify-center gap-1.5 rounded-xl transition-all cursor-pointer font-bold border whitespace-nowrap ${
+                    isProductInCollection(selectedProduct.id)
+                      ? 'bg-rose-50 text-rose-700 border-rose-300'
+                      : 'bg-orange-50 text-orange-800 border-orange-200 hover:bg-orange-100'
+                  }`}
+                >
+                  <Heart className={`w-4 h-4 shrink-0 ${isProductInCollection(selectedProduct.id) ? 'fill-rose-600 text-rose-600' : 'text-rose-500'}`} />
+                  <span>{isProductInCollection(selectedProduct.id) ? 'Đã lưu Bộ sưu tập' : 'Lưu vào Bộ sưu tập'}</span>
+                </button>
+              )}
+
+              <a
+                href={`https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs py-2.5 px-4 flex-1 flex items-center justify-center gap-1.5 shadow-md rounded-xl font-bold transition-all active:scale-95 whitespace-nowrap bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>Tư Vấn Món Qua Zalo</span>
+              </a>
+            </div>
+            )}
 
             {/* Quick Social Share Bar */}
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
@@ -389,7 +435,7 @@ export const ProductDetailModal: React.FC = () => {
                 <Sparkles className="w-4 h-4 text-orange-600" />
                 <span>Món Ngon Cùng Danh Mục / Có Thể Bạn Thích</span>
               </h3>
-              <span className="text-[11px] text-slate-400">Gợi ý từ Quán Ăn Vặt VV</span>
+              <span className="text-[11px] text-slate-400">Gợi ý từ Bummi</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

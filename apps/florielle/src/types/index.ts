@@ -265,6 +265,7 @@ export interface CustomerUser {
   tags?: string[]; // Nhãn phân loại khách hàng (VD: ['Doanh Nghiệp', 'VIP Khai Trương', 'Tone Pastel'])
   savedAddresses?: SavedAddress[]; // Sổ địa chỉ người nhận (tối đa 5 địa chỉ)
   userVouchers?: UserVoucher[]; // Danh sách voucher khách đã đổi bằng điểm
+  savedCollectionProductIds?: string[]; // Danh sách ID sản phẩm lưu trong Bộ sưu tập Tài khoản
   otpCode?: string;
   otpExpiresAt?: number;
   integrityHash?: string; // HMAC SHA-256 Checksum niêm phong toàn vẹn dữ liệu điểm & chi tiêu (chống sửa F12)
@@ -347,6 +348,25 @@ export interface ShopSettings {
   autoArchiveToDriveEnabled?: boolean; // Tự động đồng bộ lên Drive khi quá hạn
   autoPurgeLocalBase64Enabled?: boolean; // Tự động giải phóng base64 cục bộ để tránh tràn bộ nhớ web
   geminiApiKey?: string; // Khóa Google Gemini API dùng cho Trợ lý AI đọc bill & tự duyệt cọc và chatbot Flori
+  siteComplianceMode?: 'CATALOGUE' | 'COMMERCE'; // CATALOGUE = Trưng bày không giỏ hàng (an toàn BCT), COMMERCE = Bán hàng đầy đủ
+  enableCartAndOrdering?: boolean; // Công tắc 1: Giỏ hàng & Đặt hàng trực tuyến
+  enableWishlistCollection?: boolean; // Công tắc 2: Bộ sưu tập yêu thích (chỉ xem trong Tài khoản)
+  enableFlashSaleCampaigns?: boolean; // Công tắc 3: Chương trình Sale & Giờ vàng
+  enableVoucherSystem?: boolean; // Công tắc 4: Hệ thống Mã Voucher
+  enableCustomerAccounts?: boolean; // Công tắc 5: Hệ thống Tài khoản Khách hàng
+  enableAiAssistant?: boolean; // Công tắc 6: Trợ lý AI Tư vấn Hỏi đáp (độc lập)
+  bctVerifiedBadgeUrl?: string; // Link Tích xanh Bộ Công Thương (online.gov.vn) khi bật bán hàng
+  businessOwnerInfo?: string; // Thông tin chủ hộ / MST hiển thị chân trang
+}
+
+export interface StoreFeatureFlags {
+  isCatalogueMode: boolean;
+  canUseCart: boolean;
+  canUseCollection: boolean;
+  canUseFlashSale: boolean;
+  canUseVouchers: boolean;
+  canUseAccounts: boolean;
+  canUseAiAssistant: boolean;
 }
 
 export interface PromotionItem {

@@ -1,6 +1,6 @@
 /**
  * Gemini Vision Service for Automatic Payment Receipt Verification
- * Quán Ăn Vặt VV
+ * Bummi
  *
  * Uses Google Gemini 1.5 Flash / 2.0 Flash Multimodal Vision API to inspect
  * uploaded VietQR/bank transfer receipts, extract transaction metadata,
@@ -103,14 +103,14 @@ export async function analyzePaymentBillWithGemini(
   const formattedDeposit = new Intl.NumberFormat('vi-VN').format(params.depositAmount);
   const formattedTotal = new Intl.NumberFormat('vi-VN').format(params.totalAmount);
 
-  const systemInstruction = `Bạn là Chuyên viên Giám định Tài chính & Đối soát Ngân hàng AI của "Quán Ăn Vặt VV" (Hà Nội).
+  const systemInstruction = `Bạn là Chuyên viên Giám định Tài chính & Đối soát Ngân hàng AI của "Bummi" (Hà Nội).
 Nhiệm vụ: Phân tích ảnh chụp màn hình chuyển khoản / biên lai ngân hàng của khách hàng để quyết định duyệt cọc tự động.
 
 THÔNG TIN ĐƠN HÀNG CẦN ĐỐI SOÁT:
 - Mã đơn hàng: #${params.orderId}
 - Số tiền cọc 50% yêu cầu: ${formattedDeposit} VNĐ (Tổng giá trị đơn: ${formattedTotal} VNĐ)
 - Khách đặt món: ${params.senderName || 'Khách hàng'}
-- Tài khoản nhận chuẩn của quán: Ngân hàng ${params.expectedBankName || 'Vietcombank'} - STK: ${params.expectedBankAccount || '1909203...'} - Chủ TK: ${params.expectedBankOwner || 'QUAN AN VAT VV'}
+- Tài khoản nhận chuẩn của quán: Ngân hàng ${params.expectedBankName || 'Vietcombank'} - STK: ${params.expectedBankAccount || '1909203...'} - Chủ TK: ${params.expectedBankOwner || 'BUMMI'}
 
 QUY TẮC THẨM ĐỊNH TÀI CHÍNH:
 1. Xác định ảnh có phải là biên lai thanh toán / màn hình banking giao dịch thành công (Vietcombank, MB, Techcombank, VPBank, VietinBank, BIDV, MoMo, ZaloPay...) hay không.
@@ -133,7 +133,7 @@ Trả về DUY NHẤT một chuỗi JSON hợp lệ (không kèm markdown ngoài
   "isSuccess": true,
   "bankName": "Vietcombank",
   "transferredAmount": 250000,
-  "recipientName": "QUAN AN VAT VV",
+  "recipientName": "BUMMI",
   "recipientAccountNumber": "1909203...",
   "transactionId": "FT2401019999",
   "transactionTime": "14:35:12 18/11/2026",

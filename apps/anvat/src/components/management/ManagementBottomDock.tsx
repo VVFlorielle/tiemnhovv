@@ -28,7 +28,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
   productsCount = 0,
   onOpenQrScanner
 }) => {
-  const { currentView, setCurrentView, activeAdminUser } = useStore();
+  const { currentView, setCurrentView, activeAdminUser, featureFlags } = useStore();
   const isStorefront =
     currentView === 'store' ||
     currentView === 'care' ||
@@ -127,10 +127,10 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
     setIsNotificationOpen(false);
     if (isOwner) {
       setCurrentView(targetAdminView);
-      onSelectTab?.('pricing');
+      onSelectTab?.(featureFlags.isCatalogueMode ? 'products' : 'pricing');
     } else {
       setCurrentView('admin');
-      onSelectTab?.('customers');
+      onSelectTab?.(featureFlags.canUseAccounts ? 'customers' : 'products');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -154,7 +154,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
     setIsNotificationOpen(false);
     if (isOwner) {
       setCurrentView(targetAdminView);
-      onSelectTab?.('orders');
+      onSelectTab?.(featureFlags.canUseCart ? 'orders' : 'compliance');
     } else {
       setCurrentView('admin');
       onSelectTab?.('cms');
@@ -335,21 +335,21 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
             type="button"
             onClick={handleRoleAction}
             className={`flex-1 md:flex-initial md:w-[84px] h-[48px] md:h-[54px] py-1 px-1 md:px-2 rounded-2xl hover:bg-white/40 active:scale-95 transition-all cursor-pointer flex flex-col items-center justify-center shrink-0 relative ${
-              (!isStorefront && activeTab === 'pricing' && isOwner) || (!isStorefront && activeTab === 'customers' && !isOwner)
+              (!isStorefront && activeTab === (featureFlags.isCatalogueMode ? 'products' : 'pricing') && isOwner) || (!isStorefront && activeTab === (featureFlags.canUseAccounts ? 'customers' : 'products') && !isOwner)
                 ? 'bg-white/70 backdrop-blur-md border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                 : ''
             }`}
-            title={isOwner ? 'Bảng giá thực đơn món ngon' : 'Quản lý thành viên & tích điểm VIP'}
+            title={isOwner ? (featureFlags.isCatalogueMode ? 'Kho thực đơn món ngon' : 'Bảng giá thực đơn món ngon') : (featureFlags.canUseAccounts ? 'Quản lý thành viên & tích điểm VIP' : 'Kho thực đơn')}
           >
             <div className="relative">
               <img
-                src={isOwner ? '/tiem-an-vat/icons/icon-pricing-3d.png' : '/tiem-an-vat/icons/icon-user-3d.png'}
-                alt={isOwner ? 'Bảng giá' : 'Thành viên'}
+                src={isOwner ? (featureFlags.isCatalogueMode ? '/tiem-an-vat/icons/icon-catalog-3d.png' : '/tiem-an-vat/icons/icon-pricing-3d.png') : (featureFlags.canUseAccounts ? '/tiem-an-vat/icons/icon-user-3d.png' : '/tiem-an-vat/icons/icon-catalog-3d.png')}
+                alt={isOwner ? (featureFlags.isCatalogueMode ? 'Thực đơn' : 'Bảng giá') : (featureFlags.canUseAccounts ? 'Thành viên' : 'Thực đơn')}
                 className="w-6 h-6 object-contain drop-shadow-xs"
               />
             </div>
             <span className="text-[10px] md:text-[10.5px] font-bold text-slate-700 mt-0.5 leading-snug whitespace-nowrap">
-              {isOwner ? 'Bảng giá' : 'Thành viên'}
+              {isOwner ? (featureFlags.isCatalogueMode ? 'Thực đơn' : 'Bảng giá') : (featureFlags.canUseAccounts ? 'Thành viên' : 'Thực đơn')}
             </span>
           </button>
 
@@ -393,26 +393,26 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
             type="button"
             onClick={handleSlot5Action}
             className={`flex-1 md:flex-initial md:w-[84px] h-[48px] md:h-[54px] py-1 px-1 md:px-2 rounded-2xl hover:bg-white/40 active:scale-95 transition-all cursor-pointer flex flex-col items-center justify-center shrink-0 relative ${
-              (!isStorefront && activeTab === 'orders' && isOwner) || (!isStorefront && activeTab === 'cms' && !isOwner)
+              (!isStorefront && activeTab === (featureFlags.canUseCart ? 'orders' : 'compliance') && isOwner) || (!isStorefront && activeTab === 'cms' && !isOwner)
                 ? 'bg-white/70 backdrop-blur-md border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                 : ''
             }`}
-            title={isOwner ? 'Quản lý đơn hàng món & tiến độ bếp' : 'Quản lý giao diện, banner & CMS'}
+            title={isOwner ? (featureFlags.canUseCart ? 'Quản lý đơn hàng món & tiến độ bếp' : 'Quản lý Chế độ Web & Tuân thủ BCT') : 'Quản lý giao diện, banner & CMS'}
           >
             <div className="relative">
               <img
-                src={isOwner ? '/tiem-an-vat/icons/icon-orders-3d.png' : '/tiem-an-vat/icons/icon-cms-3d.png'}
-                alt={isOwner ? 'Đơn hàng' : 'Giao diện'}
+                src={isOwner ? (featureFlags.canUseCart ? '/tiem-an-vat/icons/icon-orders-3d.png' : '/tiem-an-vat/icons/icon-shield-3d.png') : '/tiem-an-vat/icons/icon-cms-3d.png'}
+                alt={isOwner ? (featureFlags.canUseCart ? 'Đơn hàng' : 'Chế độ BCT') : 'Giao diện'}
                 className="w-6 h-6 object-contain drop-shadow-xs"
               />
-              {isOwner && pendingOrdersCount > 0 && (
+              {isOwner && featureFlags.canUseCart && pendingOrdersCount > 0 && (
                 <span className="absolute -top-1 -right-2 min-w-[15px] h-4 px-1 rounded-full bg-rose-600 text-white text-[8px] font-bold flex items-center justify-center shadow-md animate-pulse border border-white">
                   {pendingOrdersCount}
                 </span>
               )}
             </div>
             <span className="text-[10px] md:text-[10.5px] font-bold text-slate-700 mt-0.5 leading-snug whitespace-nowrap">
-              {isOwner ? 'Đơn hàng' : 'Giao diện'}
+              {isOwner ? (featureFlags.canUseCart ? 'Đơn hàng' : 'Chế độ BCT') : 'Giao diện'}
             </span>
           </button>
         </nav>

@@ -73,6 +73,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
     dismissBannerNotification,
     pointsCelebrationModal,
     dismissPointsCelebrationModal,
+    featureFlags,
     testCuteVoice
   } = useStore();
 
@@ -384,6 +385,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                           </div>
                         ) : (
                           <div className="p-3 text-left space-y-2.5">
+                            {featureFlags.canUseVouchers && (
                             <div className="p-3 rounded-2xl bg-gradient-to-tr from-emerald-50 via-teal-50 to-emerald-100/60 border border-emerald-200/90 shadow-xs">
                               <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-950">
                                 <Gift className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -393,9 +395,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                                 Nhập mã <strong className="font-black text-emerald-950 bg-emerald-200/80 px-1 py-0.2 rounded">FREESHIP30K</strong> giảm 30.000đ phí giao hoa tốc hành cho đơn đặt hôm nay!
                               </p>
                             </div>
+                            )}
                             <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-slate-500 text-[10.5px] leading-snug flex items-center gap-2">
                               <Flower2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                              <span>Tiến độ cắm hoa &amp; giao hoa sẽ được cập nhật liên tục tại đây sau khi bạn đặt hoa.</span>
+                              <span>
+                                {featureFlags.canUseCart
+                                  ? 'Tiến độ cắm hoa & giao hoa sẽ được cập nhật liên tục tại đây sau khi bạn đặt hoa.'
+                                  : 'Chào mừng bạn tham quan Bộ sưu tập mẫu hoa thiết kế V&V Florielle. Lưu mẫu yêu thích vào Tài khoản hoặc nhắn Zalo để được tư vấn!'}
+                              </span>
                             </div>
                           </div>
                         )
@@ -459,7 +466,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
 
             {/* Cụm 3 (Bên phải): Cụm tài khoản & Admin (Kích thước bằng đúng Cụm 1 bên trái để cân đối tuyệt đối) */}
             <div className="flex items-center justify-end shrink-0 z-10">
-              {customer && (
+              {customer && featureFlags.canUseAccounts && (
                 <div className={`h-10 min-[375px]:h-11 w-[76px] min-[375px]:w-[86px] px-1 min-[375px]:px-1.5 rounded-full shrink-0 flex items-center justify-between ${clusterGlassClass}`}>
                   <button
                     type="button"
@@ -546,7 +553,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 </div>
               )}
 
-              {!customer && !isAdmin && (
+              {!customer && !isAdmin && featureFlags.canUseAccounts && (
                 <button
                   onClick={() => {
                     setAuthModalMode('customer');
@@ -1103,6 +1110,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                             </div>
                           ) : (
                             <div className="p-3 text-left space-y-2.5">
+                              {featureFlags.canUseVouchers && (
                               <div className="p-3 rounded-2xl bg-gradient-to-tr from-emerald-50 via-teal-50 to-emerald-100/60 border border-emerald-200/90 shadow-xs">
                                 <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-950">
                                   <Gift className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -1112,9 +1120,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                                   Nhập mã <strong className="font-black text-emerald-950 bg-emerald-200/80 px-1 py-0.2 rounded">FREESHIP30K</strong> giảm 30.000đ phí giao hoa tốc hành cho đơn đặt hôm nay!
                                 </p>
                               </div>
+                              )}
                               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-slate-500 text-[10.5px] leading-snug flex items-center gap-2">
                                 <Flower2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                                <span>Tiến độ cắm hoa &amp; giao hoa sẽ được cập nhật liên tục tại đây sau khi bạn đặt hoa.</span>
+                                <span>
+                                  {featureFlags.canUseCart
+                                    ? 'Tiến độ cắm hoa & giao hoa sẽ được cập nhật liên tục tại đây sau khi bạn đặt hoa.'
+                                    : 'Chào mừng bạn tham quan Bộ sưu tập mẫu hoa thiết kế V&V Florielle. Lưu mẫu yêu thích vào Tài khoản hoặc nhắn Zalo để được tư vấn!'}
+                                </span>
                               </div>
                             </div>
                           )
@@ -1158,7 +1171,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               </div>
 
               {/* Customer Account Button (Shown when Customer is logged in) */}
-              {customer && (
+              {customer && featureFlags.canUseAccounts && (
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     onClick={() => setCurrentView('customer')}
@@ -1185,7 +1198,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               )}
 
               {/* Guest Login (When neither Customer nor Admin is logged in - Admin login is kept discreet like phototiinlove) */}
-              {!customer && !isAdmin && (
+              {!customer && !isAdmin && featureFlags.canUseAccounts && (
                 <button
                   onClick={() => {
                     setAuthModalMode('customer');

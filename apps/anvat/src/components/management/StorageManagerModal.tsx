@@ -316,7 +316,7 @@ export const StorageManagerModal: React.FC<StorageManagerModalProps> = ({ isOpen
                   </p>
                 ) : (
                   <p className="text-[10px] text-slate-400 mt-1">
-                    Nếu để trống, hệ thống sẽ tự động tạo thư mục mang tên <strong>"Quán Ăn Vặt VV - Kho Biên Lai Cọc"</strong> trong Google Drive của bạn.
+                    Nếu để trống, hệ thống sẽ tự động tạo thư mục mang tên <strong>"Bummi - Kho Biên Lai Cọc"</strong> trong Google Drive của bạn.
                   </p>
                 )}
               </div>

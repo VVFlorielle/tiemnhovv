@@ -3000,8 +3000,8 @@ export const AdjustPointsModal: React.FC<AdjustPointsModalProps> = ({ customer, 
   if (!customer) return null;
 
   const presets = [
-    { id: 'bday-100', label: '🎂 Sinh Nhật Khách', delta: 100, reason: 'Quà tặng sinh nhật khách hàng từ Quán Ăn Vặt VV' },
-    { id: 'bday-200', label: '👑 Sinh Nhật VIP', delta: 200, reason: 'Quà tặng sinh nhật Hội viên VIP từ Quán Ăn Vặt VV' },
+    { id: 'bday-100', label: '🎂 Sinh Nhật Khách', delta: 100, reason: 'Quà tặng sinh nhật khách hàng từ Bummi' },
+    { id: 'bday-200', label: '👑 Sinh Nhật VIP', delta: 200, reason: 'Quà tặng sinh nhật Hội viên VIP từ Bummi' },
     { id: 'order-50', label: '🍜 Đơn Món +50đ', delta: 50, reason: 'Tích lũy điểm thưởng đơn món tại quầy' },
     { id: 'order-100', label: '🍜 Đơn Món +100đ', delta: 100, reason: 'Tích lũy điểm thưởng đơn món giá trị cao' },
     { id: 'welcome-30', label: '🌟 Hội Viên Mới', delta: 30, reason: 'Thưởng kích hoạt tài khoản hội viên mới' },

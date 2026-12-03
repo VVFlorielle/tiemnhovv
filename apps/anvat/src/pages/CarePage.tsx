@@ -155,7 +155,7 @@ export const CarePage: React.FC = () => {
             Cẩm Nang Thưởng Thức Món Ngon Giới Trẻ
           </h1>
           <p className="text-xs sm:text-base text-slate-600 leading-relaxed max-w-2xl text-center mx-auto">
-            Tổng hợp kinh nghiệm thực tế từ Bếp Quán Ăn Vặt VV: Bí quyết chọn cấp độ mỳ cay, cách hâm nóng đồ chiên giòn tan, hướng dẫn nhúng lẩu mini đậm đà và pha chế trà sữa chuẩn vị.
+            Tổng hợp kinh nghiệm thực tế từ Bếp Bummi: Bí quyết chọn cấp độ mỳ cay, cách hâm nóng đồ chiên giòn tan, hướng dẫn nhúng lẩu mini đậm đà và pha chế trà sữa chuẩn vị.
           </p>
 
           {/* Quick Category Filter Pills */}
@@ -348,7 +348,7 @@ export const CarePage: React.FC = () => {
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
             <Flame className="w-5 h-5 text-orange-600" />
-            <span>Thang Đo Cấp Độ Cay Chuẩn Quán Ăn Vặt VV</span>
+            <span>Thang Đo Cấp Độ Cay Chuẩn Bummi</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
             Chọn đúng cấp độ cay sẽ giúp bạn tận hưởng trọn vẹn vị ngon của mỳ và topping mà không lo quá sức.
@@ -372,7 +372,7 @@ export const CarePage: React.FC = () => {
       <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
         <div className="space-y-1">
           <h3 className="text-lg font-bold">Thèm Món Ngon Nóng Hổi Ngay Bây Giờ?</h3>
-          <p className="text-xs text-orange-100">Bếp Quán Ăn Vặt VV luôn sẵn sàng nhận đơn và ship hỏa tốc 20 - 35 phút!</p>
+          <p className="text-xs text-orange-100">Bếp Bummi luôn sẵn sàng nhận đơn và ship hỏa tốc 20 - 35 phút!</p>
         </div>
         <button
           onClick={() => setCurrentView('catalog')}

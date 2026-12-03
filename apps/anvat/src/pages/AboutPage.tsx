@@ -34,7 +34,7 @@ export const AboutPage: React.FC = () => {
             <span>Trang chủ</span>
           </button>
           <span className="text-slate-300">/</span>
-          <span className="text-orange-900 font-bold">Về Quán Ăn Vặt VV</span>
+          <span className="text-orange-900 font-bold">Về Bummi</span>
         </div>
 
         <div className="relative z-10 max-w-3xl mx-auto space-y-3.5 text-center flex flex-col items-center">
@@ -46,7 +46,7 @@ export const AboutPage: React.FC = () => {
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight text-center">
             Thiên Đường Ăn Vặt & Món Hot Trend <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700">
-              Quán Ăn Vặt VV
+              Bummi
             </span>
           </h1>
 
@@ -77,9 +77,9 @@ export const AboutPage: React.FC = () => {
           <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center shadow-md">
             <UtensilsCrossed className="w-6 h-6" />
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Câu Chuyện Của Quán Ăn Vặt VV</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Câu Chuyện Của Bummi</h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Khởi nguồn từ niềm đam mê các món ăn đường phố đậm đà và không khí vui tươi rôm rả của tuổi trẻ, Quán Ăn Vặt VV được tạo ra để biến mỗi buổi tụ tập bạn bè, mỗi bữa xế chiều hay đêm muộn xem phim trở nên trọn vẹn và đã miệng hơn bao giờ hết.
+            Khởi nguồn từ niềm đam mê các món ăn đường phố đậm đà và không khí vui tươi rôm rả của tuổi trẻ, Bummi được tạo ra để biến mỗi buổi tụ tập bạn bè, mỗi bữa xế chiều hay đêm muộn xem phim trở nên trọn vẹn và đã miệng hơn bao giờ hết.
           </p>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Từng tô mỳ cay xì xụp sôi sục, từng đĩa mỳ trộn thơm lừng sốt trứng muối phô mai, hay set lẩu mini đầy ắp topping bò Mỹ, viên thả lẩu và nấm kim châm — tất cả đều được bếp chế biến nóng hổi 100% ngay khi nhận đơn!
@@ -117,7 +117,7 @@ export const AboutPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 3. 4 CAM KẾT VÀNG TẠI QUÁN ĂN VẶT VV */}
+      {/* 3. 4 CAM KẾT VÀNG TẠI BUMMI */}
       <div>
         <div className="text-center max-w-xl mx-auto mb-6 space-y-1">
           <span className="text-xs font-bold text-orange-700 uppercase tracking-widest">Tiêu Chuẩn Vàng Bếp VV</span>
@@ -172,7 +172,7 @@ export const AboutPage: React.FC = () => {
         <div className="space-y-2 max-w-lg text-center lg:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100/90 text-orange-900 text-xs font-bold border border-orange-300/80 shadow-2xs">
             <MapPin className="w-3.5 h-3.5 text-orange-700" />
-            <span>Ghé Thăm Quán Ăn Vặt VV</span>
+            <span>Ghé Thăm Bummi</span>
           </div>
           <h3 className="text-xl sm:text-3xl font-black tracking-tight text-slate-900">
             {settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}

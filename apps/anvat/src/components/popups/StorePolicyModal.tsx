@@ -33,7 +33,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-orange-50 text-orange-800 text-[10.5px] font-bold border border-orange-200">
           <Sparkles className="w-3 h-3 text-orange-600" />
-          <span>Quán Ăn Vặt VV - Chính Sách Phục Vụ</span>
+          <span>Bummi - Chính Sách Phục Vụ</span>
           <span className="text-slate-300">•</span>
           <span>Áp dụng từ 2026</span>
         </div>
@@ -42,7 +42,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
         </h3>
         <p className="text-xs text-slate-500 max-w-lg mx-auto">
           Quy định chính thức nhằm đảm bảo món ăn thơm ngon, giao nóng giòn hỏa tốc và bảo mật thông tin thực khách tại{' '}
-          <strong className="text-slate-800">{settings.name || 'Quán Ăn Vặt VV'}</strong>
+          <strong className="text-slate-800">{settings.name || 'Bummi'}</strong>
         </p>
       </div>
 
@@ -225,7 +225,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
             </div>
             <div className="space-y-1.5 text-xs text-slate-600 pl-8 leading-relaxed">
               <p>
-                • Quán Ăn Vặt VV cam kết <strong>không bán, không chuyển nhượng, không chia sẻ</strong> thông tin khách hàng cho bất kỳ tổ chức hay cá nhân bên thứ ba nào vì mục đích quảng cáo/thương mại.
+                • Bummi cam kết <strong>không bán, không chuyển nhượng, không chia sẻ</strong> thông tin khách hàng cho bất kỳ tổ chức hay cá nhân bên thứ ba nào vì mục đích quảng cáo/thương mại.
               </p>
               <p>
                 • Thông tin số điện thoại người nhận chỉ được chia sẻ duy nhất cho tài xế giao món (Shipper) của quán để thực hiện chuyến giao.

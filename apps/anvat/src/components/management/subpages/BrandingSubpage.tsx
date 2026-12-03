@@ -68,7 +68,7 @@ const PRESET_FLORAL_CORNERS = [
     id: 'mascot-1',
     name: '🥖 Bé Bếp Bánh Mì (Linh vật nổi)',
     url: '/tiem-an-vat/images/mascot/mascot-1.webp',
-    desc: 'Linh vật chuẩn Quán Ăn Vặt VV (bé cầm bánh mì giơ ngón cái)'
+    desc: 'Linh vật chuẩn Bummi (bé cầm bánh mì giơ ngón cái)'
   },
   {
     id: 'none',
@@ -180,7 +180,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
       try {
         const parsed = JSON.parse(saved);
         return {
-          brandName: parsed.brandName || settings?.name || 'Quán Ăn Vặt VV',
+          brandName: parsed.brandName || settings?.name || 'Bummi',
           tagline: parsed.tagline || settings?.tagline || settings?.slogan || 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
           logoHorizontalUrl: parsed.logoHorizontalUrl || parsed.logoUrl || settings?.logoHorizontalUrl || '/tiem-an-vat/logo.png',
           logoVerticalUrl: parsed.logoVerticalUrl || settings?.logoVerticalUrl || '/tiem-an-vat/logo.png',
@@ -200,7 +200,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
       } catch {}
     }
     return {
-      brandName: settings?.name || 'Quán Ăn Vặt VV',
+      brandName: settings?.name || 'Bummi',
       tagline: settings?.tagline || settings?.slogan || 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
       logoHorizontalUrl: settings?.logoHorizontalUrl || '/tiem-an-vat/logo.png',
       logoVerticalUrl: settings?.logoVerticalUrl || '/tiem-an-vat/logo.png',
@@ -219,7 +219,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
 
   const [saving, setSaving] = useState(false);
   const [activeFloralTab, setActiveFloralTab] = useState<'both' | 'left' | 'right'>('both');
-  const [demoText, setDemoText] = useState('Quán Ăn Vặt VV - Món Ngon Giới Trẻ');
+  const [demoText, setDemoText] = useState('Bummi - Món Ngon Giới Trẻ');
 
   // Apply font to DOM dynamically for preview
   const applyFont = (fontFamily: string, customDataUrl?: string, customName?: string) => {
@@ -429,7 +429,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
 
   const handleResetDefaults = () => {
     const def: BrandingData = {
-      brandName: 'Quán Ăn Vặt VV',
+      brandName: 'Bummi',
       tagline: 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
       logoHorizontalUrl: '/tiem-an-vat/logo.png',
       logoVerticalUrl: '/tiem-an-vat/logo.png',
@@ -592,7 +592,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
                 value={draft.brandName}
                 onChange={(e) => setDraft({ ...draft, brandName: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-orange-500 focus:outline-none text-xs font-medium"
-                placeholder="Quán Ăn Vặt VV"
+                placeholder="Bummi"
               />
             </div>
 
@@ -798,12 +798,12 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
                   type="text"
                   value={demoText}
                   onChange={(e) => setDemoText(e.target.value)}
-                  placeholder="Ví dụ: Quán Ăn Vặt VV - Món Ngon Cầu Giấy"
+                  placeholder="Ví dụ: Bummi - Món Ngon Cầu Giấy"
                   className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-sky-500 focus:outline-none bg-slate-50/80 font-medium text-slate-800"
                 />
                 <button
                   type="button"
-                  onClick={() => setDemoText('Quán Ăn Vặt VV - Món Ngon Giới Trẻ')}
+                  onClick={() => setDemoText('Bummi - Món Ngon Giới Trẻ')}
                   className="px-3 py-2 text-[11px] rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold shrink-0 transition-colors cursor-pointer"
                 >
                   Mặc định
@@ -957,7 +957,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
 
             {/* Center title demo */}
             <div className="text-center px-2">
-              <span className="text-[10px] uppercase font-extrabold tracking-wider text-orange-700 block">Quán Ăn Vặt VV</span>
+              <span className="text-[10px] uppercase font-extrabold tracking-wider text-orange-700 block">Bummi</span>
               <span className="text-xs sm:text-sm font-bold text-slate-800" style={{ fontFamily: draft.fontFamily }}>
                 Mẫu Xem Trước Góc Đầu Trang
               </span>

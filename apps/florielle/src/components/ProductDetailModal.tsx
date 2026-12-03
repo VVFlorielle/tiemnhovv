@@ -13,7 +13,9 @@ import {
   Sparkles,
   ImageOff,
   Share2,
-  Copy
+  Copy,
+  Heart,
+  MessageCircle
 } from 'lucide-react';
 import { PeachBlossomTag } from './PeachBlossomTag';
 import { useBodyScrollLock } from '../utils/scrollLock';
@@ -35,7 +37,7 @@ const QUICK_MESSAGES = [
 ];
 
 export const ProductDetailModal: React.FC = () => {
-  const { selectedProduct, setSelectedProduct, addToCart, setIsCartOpen, products, showToast } = useStore();
+  const { selectedProduct, setSelectedProduct, addToCart, setIsCartOpen, products, showToast, featureFlags, isProductInCollection, toggleProductInCollection, settings } = useStore();
   useBodyScrollLock(Boolean(selectedProduct));
 
   const [quantity, setQuantity] = useState(1);
@@ -207,7 +209,7 @@ export const ProductDetailModal: React.FC = () => {
                 <span className="text-xl font-black text-[#ee4d2d] fixed-semantic product-price tracking-tight">
                   {formatPrice(selectedProduct.price)}
                 </span>
-                {selectedProduct.originalPrice && selectedProduct.originalPrice > selectedProduct.price && (
+                {featureFlags.canUseFlashSale && selectedProduct.originalPrice && selectedProduct.originalPrice > selectedProduct.price && (
                   <span className="text-xs text-slate-400 line-through">
                     {formatPrice(selectedProduct.originalPrice)}
                   </span>
@@ -318,6 +320,7 @@ export const ProductDetailModal: React.FC = () => {
             </div>
 
             {/* Quantity and Actions */}
+            {featureFlags.canUseCart ? (
             <div className="pt-3 border-t border-slate-200 flex items-center gap-2 sm:gap-3">
               <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white shrink-0">
                 <button
@@ -360,7 +363,50 @@ export const ProductDetailModal: React.FC = () => {
               >
                 <span>Mua ngay</span>
               </button>
+
+              {featureFlags.canUseCollection && (
+                <button
+                  type="button"
+                  onClick={() => toggleProductInCollection(selectedProduct.id)}
+                  title={isProductInCollection(selectedProduct.id) ? 'Đã lưu trong Bộ sưu tập' : 'Lưu vào Bộ sưu tập'}
+                  className={`p-2 rounded-xl border transition-all cursor-pointer shrink-0 ${
+                    isProductInCollection(selectedProduct.id)
+                      ? 'bg-rose-50 border-rose-300 text-rose-600'
+                      : 'bg-white border-slate-200 text-slate-500 hover:text-rose-600'
+                  }`}
+                >
+                  <Heart className={`w-4 h-4 ${isProductInCollection(selectedProduct.id) ? 'fill-rose-600' : ''}`} />
+                </button>
+              )}
             </div>
+            ) : (
+            <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center gap-2 sm:gap-3">
+              {featureFlags.canUseCollection && (
+                <button
+                  type="button"
+                  onClick={() => toggleProductInCollection(selectedProduct.id)}
+                  className={`text-[11px] sm:text-xs py-2.5 px-3 sm:px-4 flex-1 flex items-center justify-center gap-1.5 rounded-xl transition-all cursor-pointer font-bold border whitespace-nowrap ${
+                    isProductInCollection(selectedProduct.id)
+                      ? 'bg-rose-50 text-rose-700 border-rose-300'
+                      : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                  }`}
+                >
+                  <Heart className={`w-4 h-4 shrink-0 ${isProductInCollection(selectedProduct.id) ? 'fill-rose-600 text-rose-600' : 'text-rose-500'}`} />
+                  <span>{isProductInCollection(selectedProduct.id) ? 'Đã lưu Bộ sưu tập' : 'Lưu vào Bộ sưu tập'}</span>
+                </button>
+              )}
+
+              <a
+                href={`https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] sm:text-xs py-2.5 px-4 flex-1 flex items-center justify-center gap-1.5 shadow-md rounded-xl font-bold transition-all active:scale-95 whitespace-nowrap bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>Tư Vấn Mẫu Qua Zalo</span>
+              </a>
+            </div>
+            )}
 
             {/* Quick Social Share Bar */}
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">

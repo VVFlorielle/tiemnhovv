@@ -106,7 +106,7 @@ export const AuthModal: React.FC = () => {
       webhookUrl: settings?.googleDriveWebhookUrl,
       recipient: targetEmail,
       otpCode: code,
-      storeName: settings?.name || 'Quán Ăn Vặt VV',
+      storeName: settings?.name || 'Bummi',
       storeHotline: settings?.hotline || '0906.721.442',
       storeAddress: settings?.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
       defaultDomain: typeof window !== 'undefined' ? window.location.origin : 'https://tiemnhovv.pages.dev',
@@ -413,7 +413,7 @@ export const AuthModal: React.FC = () => {
               <div
                 onClick={handleLogoSecretClick}
                 className="w-14 h-14 rounded-2xl bg-emerald-100/80 text-emerald-700 mx-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-105 active:scale-95 shadow-md shadow-emerald-600/10 border border-emerald-200/50"
-                title="Hội Viên Quán Ăn Vặt VV"
+                title="Hội Viên Bummi"
               >
                 <User className="w-7 h-7" />
               </div>

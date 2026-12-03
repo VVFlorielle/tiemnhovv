@@ -47,7 +47,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
 }) => {
   const [editSettings, setEditSettings] = useState<ShopSettings>(settings);
   const [channelToDelete, setChannelToDelete] = useState<ContactChannel | null>(null);
-  const { products, showToast } = useStore();
+  const { products, showToast, featureFlags } = useStore();
 
   const handleExportSitemap = () => {
     const domain = (editSettings.customDomain || window.location.origin).replace(/\/+$/, '');
@@ -232,6 +232,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
           </div>
 
           {/* Protected Bank & VietQR Redirection Notice */}
+          {!featureFlags.isCatalogueMode && (
           <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-rose-500/10 to-emerald-500/10 border border-amber-300/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
@@ -246,6 +247,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
               {settings.bankName || 'Ngân hàng'} • {settings.bankAccount ? `••••••${settings.bankAccount.slice(-4)}` : 'Chưa thiết lập'}
             </div>
           </div>
+          )}
 
           {/* Advanced Store Settings: Domain, Distance Shipping & Assistant (2 CỘT GỌN GÀNG) */}
           <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3">
@@ -355,6 +357,8 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
             </div>
 
             {/* Deposit Policy & Financial Risk Controls */}
+            {!featureFlags.isCatalogueMode && (
+            <>
             <div className="pt-4 border-t border-slate-200/60 space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div>
@@ -679,6 +683,8 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                 </div>
               </div>
             </div>
+            </>
+            )}
 
             <div className="pt-2 flex items-center gap-2">
               <input

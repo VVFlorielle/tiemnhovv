@@ -96,7 +96,7 @@ export default function App() {
             </span>
           </h1>
           <p className="text-xs sm:text-sm lg:text-[15px] text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Chọn không gian bạn muốn ghé thăm: hoa nghệ thuật tinh tế tại V&amp;V Florielle hoặc món ngon nóng hổi tại Quán Ăn Vặt VV.
+            Chọn không gian bạn muốn ghé thăm: hoa nghệ thuật tinh tế tại V&amp;V Florielle hoặc Lẩu, Mỳ Cay, Ăn Vặt tại Bummi.
           </p>
         </section>
 

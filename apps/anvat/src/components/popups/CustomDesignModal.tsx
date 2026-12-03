@@ -95,7 +95,7 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
             Đã Gửi Thành Công
           </span>
           <h3 className="font-extrabold text-xl sm:text-2xl text-slate-900">
-            Quán Ăn Vặt VV Đã Nhận Yêu Cầu!
+            Bummi Đã Nhận Yêu Cầu!
           </h3>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
             Mã đơn chờ xác nhận:{' '}
@@ -163,7 +163,7 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
           Đặt Combo Món Ăn Theo Yêu Cầu Riêng
         </h3>
         <p className="text-xs text-slate-500 max-w-md mx-auto">
-          Gửi thông tin món và dặn dò khẩu vị riêng cho bếp. Quán Ăn Vặt VV sẽ chốt đơn và nấu nóng ngay!
+          Gửi thông tin món và dặn dò khẩu vị riêng cho bếp. Bummi sẽ chốt đơn và nấu nóng ngay!
         </p>
       </div>
 

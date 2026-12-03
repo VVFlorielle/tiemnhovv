@@ -180,7 +180,7 @@ export const CustomerReviewModal: React.FC = () => {
             <span>Góc Tri Ân & Đánh Giá</span>
           </div>
           <h3 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-            Gửi Đánh Giá Quán Ăn Vặt VV
+            Gửi Đánh Giá Bummi
           </h3>
           <p className="text-emerald-100 text-xs mt-1 leading-relaxed">
             Chia sẻ cảm nhận chân thực của bạn để giúp quán ngày càng hoàn thiện hương vị món ăn!
@@ -379,7 +379,7 @@ export const CustomerReviewModal: React.FC = () => {
             <div>
               <span className="font-bold">Quy trình kiểm duyệt công khai: </span>
               Để đảm bảo 100% đánh giá là trải nghiệm thực từ khách hàng thật, sau khi gửi, đánh giá sẽ được
-              Ban Quản Trị Quán Ăn Vặt VV kiểm duyệt và duyệt hiển thị lên Trang Chủ trong thời gian sớm nhất.
+              Ban Quản Trị Bummi kiểm duyệt và duyệt hiển thị lên Trang Chủ trong thời gian sớm nhất.
             </div>
           </div>
 

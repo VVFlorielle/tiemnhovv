@@ -33,7 +33,7 @@ export const ContactPage: React.FC = () => {
       return;
     }
     setIsSubmitted(true);
-    showToast('Cảm ơn bạn! Quán Ăn Vặt VV sẽ liên hệ tư vấn & lên đơn trong 5 phút.', 'success');
+    showToast('Cảm ơn bạn! Bummi sẽ liên hệ tư vấn & lên đơn trong 5 phút.', 'success');
   };
 
   return (
@@ -62,7 +62,7 @@ export const ContactPage: React.FC = () => {
             {settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight text-center">
-            Liên Hệ Quán Ăn Vặt VV
+            Liên Hệ Bummi
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl text-center mx-auto">
             Chúng mình luôn sẵn sàng lắng nghe và chuẩn bị những phần ăn nóng hổi, thơm ngon nhất cho bạn. Ghé trực tiếp quán hoặc gửi yêu cầu để quán hỗ trợ lên đơn ngay nhé!
@@ -83,7 +83,7 @@ export const ContactPage: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-extrabold text-sm sm:text-base text-slate-900">Thông Tin Quán Ăn</h3>
-                  <p className="text-[10.5px] text-slate-400">Trụ sở Quán Ăn Vặt VV Cầu Giấy</p>
+                  <p className="text-[10.5px] text-slate-400">Trụ sở Bummi Cầu Giấy</p>
                 </div>
               </div>
 
@@ -314,7 +314,7 @@ export const ContactPage: React.FC = () => {
                     </div>
                     <div className="space-y-1">
                       <p className="text-xs font-bold text-slate-800">
-                        {settings.name || 'Quán Ăn Vặt VV'}
+                        {settings.name || 'Bummi'}
                       </p>
                       <p className="text-[11px] text-slate-400 max-w-[220px] leading-relaxed mx-auto">
                         {settings.address || '105 Doãn Kế Thiện, Cầu Giấy'} • Nấu nóng 100% khi có đơn • Ship hỏa tốc
