@@ -598,7 +598,7 @@ export const INITIAL_ARTICLES: BlogArticle[] = [
   {
     id: 'art-03',
     title: 'Ăn Lẩu Mini Tại Gia: Tiện Lợi, Đầy Đặn, Nóng Hổi Trong 20 Phút',
-    summary: 'Không cần ra quán chen chúc, set lẩu mini Tomyum & Kim chi mang về của VV sẵn sàng phục vụ bạn mọi lúc mọi nơi.',
+    summary: 'Không cần ra quán chen chúc, set lẩu mini Tomyum & Kim chi mang về của Bummi sẵn sàng phục vụ bạn mọi lúc mọi nơi.',
     content: [
       'Mỗi set lẩu mini tại Bummi đều được đóng gói sạch sẽ từng khay thịt, tôm, mực, rau nấm và nước dùng đóng chai tiện lợi.',
       'Khách hàng được tặng kèm bếp cồn mini và cồn thạch, chỉ cần bật lửa là có ngay một nồi lẩu sôi sùng sục tại nhà hoặc văn phòng.',

@@ -927,6 +927,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') {
+          if (typeof parsed.badge === 'string') {
+            parsed.badge = parsed.badge.replace(/Quán Ăn Vặt VV|Quán VV/gi, 'Bummi');
+          }
+          if (typeof parsed.subtitle === 'string') {
+            parsed.subtitle = parsed.subtitle.replace(/Quán Ăn Vặt VV|Quán VV/gi, 'Bummi');
+          }
+        }
         return parsed;
       } catch {
         return INITIAL_HERO_CONFIG;
@@ -997,7 +1005,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       try {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
+          const sanitizeArticleText = (value: string) =>
+            value
+              .replace(/Quán Ăn Vặt VV|Quán VV/gi, 'Bummi')
+              .replace(/\bcủa VV\b/gi, 'của Bummi');
+          return parsed.map((art: any) => ({
+            ...art,
+            title: typeof art.title === 'string' ? sanitizeArticleText(art.title) : art.title,
+            summary: typeof art.summary === 'string' ? sanitizeArticleText(art.summary) : art.summary,
+            content: Array.isArray(art.content)
+              ? art.content.map((p: any) => (typeof p === 'string' ? sanitizeArticleText(p) : p))
+              : art.content,
+          }));
         }
       } catch (e) {}
     }

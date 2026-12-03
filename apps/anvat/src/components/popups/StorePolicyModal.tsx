@@ -210,12 +210,25 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
               <h4>Mục Đích Thu Thập Dữ Liệu Khách Hàng</h4>
             </div>
             <div className="space-y-1.5 text-xs text-slate-600 pl-8 leading-relaxed">
-              <p>
-                • Chúng tôi chỉ thu thập các thông tin cần thiết phục vụ cho việc chế biến và giao đồ ăn: <strong>Họ tên, Số điện thoại người nhận, Địa chỉ giao hàng và Ghi chú món ăn (cấp độ cay, dị ứng, giờ nhận)</strong>.
-              </p>
-              <p>
-                • Số điện thoại được dùng để tài xế gọi điện nhận diện điểm giao và tích điểm thành viên (V-Points) nhận voucher giảm giá.
-              </p>
+              {featureFlags.canUseCart ? (
+                <>
+                  <p>
+                    • Chúng tôi chỉ thu thập các thông tin cần thiết phục vụ cho việc chế biến và giao đồ ăn: <strong>Họ tên, Số điện thoại người nhận, Địa chỉ giao hàng và Ghi chú món ăn (cấp độ cay, dị ứng, giờ nhận)</strong>.
+                  </p>
+                  <p>
+                    • Số điện thoại được dùng để tài xế gọi điện nhận diện điểm giao và tích điểm thành viên.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    • Khi đăng ký tài khoản hội viên, Bummi chỉ lưu thông tin cơ bản do quý khách cung cấp (<strong>Họ tên, Số điện thoại, Email</strong>) để quản lý tài khoản và <strong>Bộ sưu tập món ăn yêu thích</strong>.
+                  </p>
+                  <p>
+                    • Thông tin được sử dụng cho mục đích xác thực tài khoản và tư vấn thực đơn khi quý khách liên hệ.
+                  </p>
+                </>
+              )}
             </div>
           </div>
 
@@ -235,12 +248,13 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
                 • Bummi cam kết <strong>không bán, không chuyển nhượng, không chia sẻ</strong> thông tin khách hàng cho bất kỳ tổ chức hay cá nhân bên thứ ba nào vì mục đích quảng cáo/thương mại.
               </p>
               <p>
-                • Thông tin số điện thoại người nhận chỉ được chia sẻ duy nhất cho tài xế giao món (Shipper) của quán để thực hiện chuyến giao.
+                • Quý khách có toàn quyền yêu cầu xem, trích xuất hoặc xóa dữ liệu cá nhân trực tiếp trong mục <strong>Quyền Riêng Tư (NĐ 13/2023)</strong> của Tài khoản hội viên.
               </p>
             </div>
           </div>
 
-          {/* Mục 3: An toàn giao dịch VietQR */}
+          {/* Mục 3: An toàn giao dịch VietQR (Chỉ hiện khi bật Chế độ Bán hàng) */}
+          {featureFlags.canUseCart && (
           <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-xs sm:text-sm">
               <div className="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
@@ -260,6 +274,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
               </p>
             </div>
           </div>
+          )}
         </div>
       )}
 
@@ -268,7 +283,8 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
         <div className="flex items-center gap-2 text-xs">
           <PhoneCall className="w-4 h-4 text-orange-600 shrink-0" />
           <span className="text-slate-600">
-            Hotline hỗ trợ &amp; đặt món: <strong className="text-orange-700">{settings.hotline || '0906.721.442'}</strong> (09:00 - 23:00)
+            {featureFlags.canUseCart ? 'Hotline hỗ trợ & đặt món:' : 'Hotline hỗ trợ & tư vấn:'}{' '}
+            <strong className="text-orange-700">{settings.hotline || '0906.721.442'}</strong> (09:00 - 23:00)
           </span>
         </div>
         <button

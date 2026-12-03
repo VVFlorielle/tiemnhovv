@@ -25,7 +25,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           <BookOpen className="w-6 h-6" />
         </div>
         <h3 className="font-extrabold text-lg sm:text-xl text-slate-900">
-          Cẩm Nang Thưởng Thức Món Ngon Quán VV
+          Cẩm Nang Thưởng Thức Món Ngon Bummi
         </h3>
         <p className="text-xs text-slate-500 max-w-md mx-auto">
           Bí quyết ăn ngon chuẩn vị từ Bếp Bummi Cầu Giấy

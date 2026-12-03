@@ -215,12 +215,25 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
               <h4>Mục Đích Thu Thập Dữ Liệu Cá Nhân</h4>
             </div>
             <div className="space-y-1.5 text-xs text-slate-600 pl-8 leading-relaxed">
-              <p>
-                • Chúng tôi chỉ thu thập các thông tin cần thiết phục vụ cho việc chuẩn bị và bàn giao hoa tươi: <strong>Họ tên, Số điện thoại người đặt, Địa chỉ giao hàng, Số điện thoại người nhận và Lời chúc trên thiệp</strong>.
-              </p>
-              <p>
-                • Dữ liệu email chỉ dùng để gửi biên nhận điện tử, thông báo trạng thái đơn hàng và mã OTP khôi phục mật khẩu.
-              </p>
+              {featureFlags.canUseCart ? (
+                <>
+                  <p>
+                    • Chúng tôi chỉ thu thập các thông tin cần thiết phục vụ cho việc chuẩn bị và bàn giao hoa tươi: <strong>Họ tên, Số điện thoại người đặt, Địa chỉ giao hàng, Số điện thoại người nhận và Lời chúc trên thiệp</strong>.
+                  </p>
+                  <p>
+                    • Dữ liệu email chỉ dùng để gửi biên nhận điện tử, thông báo trạng thái đơn hàng và mã OTP khôi phục mật khẩu.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    • Khi đăng ký tài khoản hội viên, chúng tôi chỉ lưu thông tin cơ bản do quý khách cung cấp (<strong>Họ tên, Số điện thoại, Email</strong>) để quản lý tài khoản và <strong>Bộ sưu tập mẫu hoa yêu thích</strong>.
+                  </p>
+                  <p>
+                    • Email chỉ được sử dụng cho mục đích xác thực tài khoản và cấp mã OTP khôi phục mật khẩu khi cần.
+                  </p>
+                </>
+              )}
             </div>
           </div>
 
@@ -239,50 +252,60 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
               <p>
                 • V&amp;V Florielle cam kết <strong>không bán, không chuyển nhượng, không chia sẻ</strong> thông tin khách hàng hoặc người nhận cho bất kỳ tổ chức hay cá nhân bên thứ ba nào vì mục đích quảng cáo/thương mại.
               </p>
-              <p>
-                • Thông tin số điện thoại người nhận chỉ được cung cấp duy nhất cho tài xế giao hoa (Shipper) của tiệm trong quá trình liên hệ bàn giao đơn.
-              </p>
+              {featureFlags.canUseCart ? (
+                <p>
+                  • Thông tin số điện thoại người nhận chỉ được cung cấp duy nhất cho tài xế giao hoa (Shipper) của tiệm trong quá trình liên hệ bàn giao đơn.
+                </p>
+              ) : (
+                <p>
+                  • Theo Nghị định 13/2023/NĐ-CP, quý khách có toàn quyền yêu cầu xem, chỉnh sửa hoặc xóa hoàn toàn dữ liệu tài khoản và bộ sưu tập đã lưu bất cứ lúc nào thông qua Hotline / Zalo tư vấn của tiệm.
+                </p>
+              )}
             </div>
           </div>
 
-          {/* Mục 3: Tặng hoa ẩn danh & Quyền riêng tư */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-purple-50/70 via-white to-pink-50/50 border border-purple-200/80 shadow-xs space-y-2">
-            <div className="flex items-center gap-2 text-purple-950 font-bold text-xs sm:text-sm">
-              <div className="w-6 h-6 rounded-lg bg-purple-600 text-white flex items-center justify-center text-xs font-black shrink-0">
-                3
+          {featureFlags.canUseCart && (
+            <>
+              {/* Mục 3: Tặng hoa ẩn danh & Quyền riêng tư */}
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-purple-50/70 via-white to-pink-50/50 border border-purple-200/80 shadow-xs space-y-2">
+                <div className="flex items-center gap-2 text-purple-950 font-bold text-xs sm:text-sm">
+                  <div className="w-6 h-6 rounded-lg bg-purple-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                    3
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <EyeOff className="w-4 h-4 text-purple-700" />
+                    <h4>Đặc Quyền Tặng Hoa Ẩn Danh (Giữ Kín Danh Tính Người Gửi)</h4>
+                  </div>
+                </div>
+                <div className="space-y-1.5 text-xs text-slate-600 pl-8 leading-relaxed">
+                  <p>
+                    • Nếu quý khách có yêu cầu <strong>tặng hoa bí mật / ẩn danh</strong>, tiệm sẽ hoàn toàn bảo mật danh tính người đặt trên phiếu giao hàng và căn dặn shipper tuyệt đối không tiết lộ tên người tặng khi người nhận gặng hỏi.
+                  </p>
+                </div>
               </div>
-              <div className="flex items-center gap-1.5">
-                <EyeOff className="w-4 h-4 text-purple-700" />
-                <h4>Đặc Quyền Tặng Hoa Ẩn Danh (Giữ Kín Danh Tính Người Gửi)</h4>
-              </div>
-            </div>
-            <div className="space-y-1.5 text-xs text-slate-600 pl-8 leading-relaxed">
-              <p>
-                • Nếu quý khách có yêu cầu <strong>tặng hoa bí mật / ẩn danh</strong>, tiệm sẽ hoàn toàn bảo mật danh tính người đặt trên phiếu giao hàng và căn dặn shipper tuyệt đối không tiết lộ tên người tặng khi người nhận gặng hỏi.
-              </p>
-            </div>
-          </div>
 
-          {/* Mục 4: An toàn giao dịch VietQR */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2">
-            <div className="flex items-center gap-2 text-slate-900 font-bold text-xs sm:text-sm">
-              <div className="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
-                4
+              {/* Mục 4: An toàn giao dịch VietQR */}
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2">
+                <div className="flex items-center gap-2 text-slate-900 font-bold text-xs sm:text-sm">
+                  <div className="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                    4
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Lock className="w-4 h-4 text-emerald-600" />
+                    <h4>Bảo Mật Giao Dịch Chuyển Khoản Ngân Hàng</h4>
+                  </div>
+                </div>
+                <div className="space-y-1.5 text-xs text-slate-600 pl-8 leading-relaxed">
+                  <p>
+                    • Giao dịch quét mã <strong>VietQR</strong> được thực hiện trực tiếp giữa ứng dụng Mobile Banking của quý khách và cổng thanh toán liên ngân hàng Napas.
+                  </p>
+                  <p>
+                    • Hệ thống của tiệm hoàn toàn <strong>không lưu trữ mật khẩu, mã OTP hay thông tin thẻ ngân hàng</strong> của quý khách, bảo đảm mức an toàn tuyệt đối.
+                  </p>
+                </div>
               </div>
-              <div className="flex items-center gap-1.5">
-                <Lock className="w-4 h-4 text-emerald-600" />
-                <h4>Bảo Mật Giao Dịch Chuyển Khoản Ngân Hàng</h4>
-              </div>
-            </div>
-            <div className="space-y-1.5 text-xs text-slate-600 pl-8 leading-relaxed">
-              <p>
-                • Giao dịch quét mã <strong>VietQR</strong> được thực hiện trực tiếp giữa ứng dụng Mobile Banking của quý khách và cổng thanh toán liên ngân hàng Napas.
-              </p>
-              <p>
-                • Hệ thống của tiệm hoàn toàn <strong>không lưu trữ mật khẩu, mã OTP hay thông tin thẻ ngân hàng</strong> của quý khách, bảo đảm mức an toàn tuyệt đối.
-              </p>
-            </div>
-          </div>
+            </>
+          )}
         </div>
       )}
 
