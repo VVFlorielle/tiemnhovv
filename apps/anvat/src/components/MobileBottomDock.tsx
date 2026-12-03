@@ -452,6 +452,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   </span>
                 </div>
 
+                {featureFlags.canUseCart && (
                 <div
                   onClick={() => {
                     setIsCategorySheetOpen(false);
@@ -468,6 +469,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   </div>
                   <span className="text-[10px] font-bold text-sky-700 shrink-0">Giá ship →</span>
                 </div>
+                )}
 
                 <div
                   onClick={() => {

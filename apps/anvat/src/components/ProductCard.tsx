@@ -9,9 +9,8 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { addToCart, setSelectedProduct, featureFlags, isProductInCollection, toggleProductInCollection, settings } = useStore();
+  const { addToCart, setSelectedProduct, featureFlags, isProductInCollection, toggleProductInCollection, setCurrentView } = useStore();
   const isSaved = isProductInCollection(product.id);
-  const zaloHref = `https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`;
   const [imageError, setImageError] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
 
@@ -253,17 +252,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               </button>
             )}
 
-            <a
-              href={zaloHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="py-1.5 px-1.5 sm:px-2 rounded-xl text-white font-bold text-[10px] min-[375px]:text-[11px] sm:text-xs flex items-center justify-center gap-1 active:scale-95 transition-all shadow-sm bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700"
-              title="Nhắn Zalo để được Bummi tư vấn chi tiết món ăn"
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setCurrentView('contact');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="py-1.5 px-1.5 sm:px-2 rounded-xl text-white font-bold text-[10px] min-[375px]:text-[11px] sm:text-xs flex items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer shadow-sm bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700"
+              title="Mở trang liên hệ quán Bummi"
             >
               <MessageCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-              <span className="truncate">Tư vấn</span>
-            </a>
+              <span className="truncate">Liên hệ</span>
+            </button>
           </div>
           )}
         </div>

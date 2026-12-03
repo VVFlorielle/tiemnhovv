@@ -178,36 +178,67 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
           </div>
         </div>
 
-        {/* Column B: Loyalty Points & Total Spent (5 cols) */}
+        {/* Column B: Loyalty Points & Total Spent OR Showcase Collection Summary (5 cols) */}
         <div className="lg:col-span-5 bg-white/80 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-emerald-200/70 shadow-xs flex flex-col justify-between gap-4">
-          <div className="grid grid-cols-2 gap-3 divide-x divide-slate-100">
-            <div className="pr-2">
-              <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>Điểm Thưởng Tích Luỹ</span>
+          {featureFlags.canUseCart || featureFlags.canUseVouchers ? (
+            <div className="grid grid-cols-2 gap-3 divide-x divide-slate-100">
+              <div className="pr-2">
+                <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                  <span>Điểm Thưởng Tích Luỹ</span>
+                </div>
+                <div className="text-2xl sm:text-3xl font-black text-emerald-700 tracking-tight">
+                  {customer.points.toLocaleString('vi-VN')}
+                  <span className="text-xs font-bold text-slate-500 ml-1">điểm</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  1 điểm = {new Intl.NumberFormat('vi-VN').format(pointValueVnd)}₫
+                </p>
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-emerald-700 tracking-tight">
-                {customer.points.toLocaleString('vi-VN')}
-                <span className="text-xs font-bold text-slate-500 ml-1">điểm</span>
-              </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
-                1 điểm = {new Intl.NumberFormat('vi-VN').format(pointValueVnd)}₫
-              </p>
-            </div>
 
-            <div className="pl-3">
-              <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
-                <Award className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Tổng Chi Tiêu Hoa</span>
+              <div className="pl-3">
+                <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
+                  <Award className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Tổng Chi Tiêu Hoa</span>
+                </div>
+                <div className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                  {formatPrice(customer.totalSpent)}
+                </div>
+                <p className="text-[11px] text-emerald-700 font-medium mt-0.5">
+                  Hạng hiện tại: {customer.tier}
+                </p>
               </div>
-              <div className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                {formatPrice(customer.totalSpent)}
-              </div>
-              <p className="text-[11px] text-emerald-700 font-medium mt-0.5">
-                Hạng hiện tại: {customer.tier}
-              </p>
             </div>
-          </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 divide-x divide-slate-100">
+              <div className="pr-2">
+                <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
+                  <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
+                  <span>Bộ Sưu Tập Đã Lưu</span>
+                </div>
+                <div className="text-2xl sm:text-3xl font-black text-rose-600 tracking-tight">
+                  {savedCollectionProducts.length}
+                  <span className="text-xs font-bold text-slate-500 ml-1">mẫu</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  Lưu riêng trong tài khoản
+                </p>
+              </div>
+
+              <div className="pl-3">
+                <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
+                  <Award className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Hồ Sơ Hội Viên</span>
+                </div>
+                <div className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                  {customer.tier}
+                </div>
+                <p className="text-[11px] text-emerald-700 font-medium mt-0.5">
+                  {customer.isVerified ? 'Đã xác thực OTP' : 'Tài khoản thành viên'}
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
             {featureFlags.canUseVouchers ? (

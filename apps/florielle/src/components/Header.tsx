@@ -891,6 +891,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                         <div className="text-[10px] text-slate-400">Tự phối hoa &amp; tư vấn tone màu riêng</div>
                       </div>
                     </div>
+                    {featureFlags.canUseCart && (
                     <div
                       onClick={() => {
                         setIsServiceMenuOpen(false);
@@ -904,6 +905,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                         <div className="text-[10px] text-slate-400">Từ 15P nội thành &amp; 60P ngoại thành Hà Nội</div>
                       </div>
                     </div>
+                    )}
                     <div
                       onClick={() => {
                         setIsServiceMenuOpen(false);

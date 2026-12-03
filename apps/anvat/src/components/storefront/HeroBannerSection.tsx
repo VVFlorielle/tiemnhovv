@@ -6,6 +6,7 @@ import {
   FloatingPetals
 } from '../FloralHeroOrnaments';
 import { ShopSettings, HeroBannerConfig } from '../../types';
+import { useStore } from '../../context/StoreContext';
 
 interface HeroBannerSectionProps {
   heroConfig: HeroBannerConfig;
@@ -18,6 +19,19 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
   settings,
   onExploreClick
 }) => {
+  const { featureFlags } = useStore();
+  const isCatalogue = !featureFlags.canUseCart;
+  const displaySubtitle = isCatalogue
+    ? (heroConfig.subtitle || '').replace(/giao tận bàn trong 20-35 phút\.?/gi, 'thực đơn hấp dẫn phục vụ mỗi ngày tại Bummi.')
+    : heroConfig.subtitle;
+  const displayCtaText =
+    isCatalogue && /đặt/i.test(heroConfig.ctaText || '')
+      ? 'Khám Phá Thực Đơn 🥢'
+      : heroConfig.ctaText;
+  const displayCtaSecondary =
+    isCatalogue && /đặt/i.test(heroConfig.ctaSecondaryText || '')
+      ? 'Hotline Tư Vấn'
+      : heroConfig.ctaSecondaryText;
   return (
     <section className="container pt-4 sm:pt-6">
       <div className="glass-panel p-6 sm:p-12 relative overflow-hidden bg-gradient-to-br from-white/95 via-sky-50/40 to-lime-50/30 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-sky-100/80 shadow-[0_20px_50px_-15px_rgba(14,165,233,0.12),inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_0_24px_rgba(163,230,53,0.06)] text-center transition-all duration-300">
@@ -58,7 +72,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
 
           {/* Subtitle Centered */}
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto px-2">
-            {heroConfig.subtitle}
+            {displaySubtitle}
           </p>
 
           {/* Quick Hero Actions Centered */}
@@ -67,7 +81,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
               onClick={onExploreClick}
               className="btn-primary text-xs py-3 px-6 rounded-2xl shadow-lg shadow-orange-700/20 flex items-center gap-2 transition-transform hover:scale-105 cursor-pointer"
             >
-              <span>{heroConfig.ctaText}</span>
+              <span>{displayCtaText}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
             <a
@@ -75,7 +89,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
               className="btn-secondary text-xs py-3 px-6 rounded-2xl border border-slate-300/80 hover:bg-white flex items-center gap-2 transition-transform hover:scale-105"
             >
               <PhoneCall className="w-3.5 h-3.5 text-orange-600" />
-              <span>{heroConfig.ctaSecondaryText}: {settings.hotline}</span>
+              <span>{displayCtaSecondary}: {settings.hotline}</span>
             </a>
           </div>
 
@@ -83,15 +97,15 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
           <div className="pt-3 border-t border-amber-100/80 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-[11px] sm:text-xs text-slate-600 font-medium">
             <div className="flex items-center gap-1.5">
               <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Chế biến nóng hổi 100% khi có đơn</span>
+              <span>{isCatalogue ? 'Chế biến tươi ngon chuẩn vị mỗi ngày' : 'Chế biến nóng hổi 100% khi có đơn'}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <Truck className="w-4 h-4 text-orange-600 shrink-0" />
-              <span>Giao hỏa tốc 20P - 35P giữ trọn độ nóng giòn</span>
+              <span>{isCatalogue ? 'Thực đơn Lẩu, Mỳ Cay & Ăn Vặt đa dạng' : 'Giao hỏa tốc 20P - 35P giữ trọn độ nóng giòn'}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <Heart className="w-4 h-4 text-rose-500 shrink-0" />
-              <span>Tặng kèm sốt bơ tỏi &amp; kim chi giòn ngon</span>
+              <span>{isCatalogue ? 'Sốt bơ tỏi & kim chi công thức độc quyền' : 'Tặng kèm sốt bơ tỏi & kim chi giòn ngon'}</span>
             </div>
           </div>
         </div>

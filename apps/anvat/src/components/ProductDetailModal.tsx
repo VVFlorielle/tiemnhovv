@@ -37,7 +37,7 @@ const QUICK_KITCHEN_NOTES = [
 ];
 
 export const ProductDetailModal: React.FC = () => {
-  const { selectedProduct, setSelectedProduct, addToCart, setIsCartOpen, products, showToast, featureFlags, isProductInCollection, toggleProductInCollection, settings } = useStore();
+  const { selectedProduct, setSelectedProduct, addToCart, setIsCartOpen, products, showToast, featureFlags, isProductInCollection, toggleProductInCollection, settings, setCurrentView } = useStore();
   useBodyScrollLock(Boolean(selectedProduct));
 
   const [quantity, setQuantity] = useState(1);
@@ -117,7 +117,7 @@ export const ProductDetailModal: React.FC = () => {
         <div className="glass-modal-header relative flex items-center justify-center text-center">
           <div className="flex items-center justify-center gap-2 mx-auto">
             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 border border-orange-200">
-              Chi Tiết Món Ăn &amp; Đặt Nóng
+              {featureFlags.canUseCart ? 'Chi Tiết Món Ăn & Đặt Nóng' : 'Chi Tiết Món Ăn Bummi'}
             </span>
             <span className="text-xs text-slate-500 font-medium hidden sm:inline">Bummi</span>
           </div>
@@ -378,15 +378,18 @@ export const ProductDetailModal: React.FC = () => {
                 </button>
               )}
 
-              <a
-                href={`https://zalo.me/${(settings.hotline || '').replace(/[^0-9]/g, '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs py-2.5 px-4 flex-1 flex items-center justify-center gap-1.5 shadow-md rounded-xl font-bold transition-all active:scale-95 whitespace-nowrap bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white"
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedProduct(null);
+                  setCurrentView('contact');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="text-xs py-2.5 px-4 flex-1 flex items-center justify-center gap-1.5 shadow-md rounded-xl font-bold cursor-pointer transition-all active:scale-95 whitespace-nowrap bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
-                <span>Tư Vấn Món Qua Zalo</span>
-              </a>
+                <span>Liên Hệ Quán Bummi</span>
+              </button>
             </div>
             )}
 

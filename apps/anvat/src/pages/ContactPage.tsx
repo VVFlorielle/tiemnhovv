@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
-  const { settings, showToast, setCurrentView } = useStore();
+  const { settings, showToast, setCurrentView, featureFlags } = useStore();
 
   const [senderName, setSenderName] = useState('');
   const [senderPhone, setSenderPhone] = useState('');
@@ -33,7 +33,12 @@ export const ContactPage: React.FC = () => {
       return;
     }
     setIsSubmitted(true);
-    showToast('Cảm ơn bạn! Bummi sẽ liên hệ tư vấn & lên đơn trong 5 phút.', 'success');
+    showToast(
+      featureFlags.canUseCart
+        ? 'Cảm ơn bạn! Bummi sẽ liên hệ tư vấn & lên đơn trong 5 phút.'
+        : 'Cảm ơn bạn! Bummi sẽ liên hệ tư vấn cho bạn trong 5 phút.',
+      'success'
+    );
   };
 
   return (
@@ -52,7 +57,9 @@ export const ContactPage: React.FC = () => {
             <span>Trang chủ</span>
           </button>
           <span className="text-slate-300">/</span>
-          <span className="text-orange-900 font-bold">Liên Hệ &amp; Đặt Bàn / Đặt Món</span>
+          <span className="text-orange-900 font-bold">
+            {featureFlags.canUseCart ? 'Liên Hệ & Đặt Bàn / Đặt Món' : 'Liên Hệ Bummi'}
+          </span>
         </div>
 
         {/* Tiêu đề to căn giữa */}
@@ -99,7 +106,9 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start gap-2.5">
                   <PhoneCall className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-slate-800 block">Hotline &amp; Zalo đặt món / giữ bàn:</strong>
+                    <strong className="text-slate-800 block">
+                      {featureFlags.canUseCart ? 'Hotline & Zalo đặt món / giữ bàn:' : 'Hotline & Zalo tư vấn:'}
+                    </strong>
                     <a href={`tel:${settings.hotline}`} className="text-orange-600 font-bold hover:underline">
                       {settings.hotline}
                     </a>
@@ -204,8 +213,14 @@ export const ContactPage: React.FC = () => {
               <Send className="w-4.5 h-4.5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-sm sm:text-base text-slate-900">Gửi Lời Nhắn &amp; Đặt Tiệc / Đặt Món Theo Yêu Cầu</h3>
-              <p className="text-[10.5px] text-slate-400">Bếp sẽ liên hệ xác nhận đơn và điều chỉnh gia vị theo mong muốn trong 5 phút</p>
+              <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
+                {featureFlags.canUseCart ? 'Gửi Lời Nhắn & Đặt Tiệc / Đặt Món Theo Yêu Cầu' : 'Gửi Lời Nhắn Tư Vấn Thực Đơn & Bàn Quán'}
+              </h3>
+              <p className="text-[10.5px] text-slate-400">
+                {featureFlags.canUseCart
+                  ? 'Bếp sẽ liên hệ xác nhận đơn và điều chỉnh gia vị theo mong muốn trong 5 phút'
+                  : 'Bummi sẽ liên hệ tư vấn thực đơn và hỗ trợ bạn trong 5 phút'}
+              </p>
             </div>
           </div>
 
@@ -216,7 +231,7 @@ export const ContactPage: React.FC = () => {
               </div>
               <h4 className="font-bold text-sm text-slate-900">Đã Gửi Yêu Cầu Thành Công!</h4>
               <p className="text-xs text-slate-600 px-4">
-                Cảm ơn bạn <strong className="font-semibold">{senderName}</strong>. Quán sẽ gọi điện tư vấn và chuẩn bị món qua số <strong className="font-semibold">{senderPhone}</strong> ngay.
+                Cảm ơn bạn <strong className="font-semibold">{senderName}</strong>. Quán sẽ gọi điện tư vấn qua số <strong className="font-semibold">{senderPhone}</strong> ngay.
               </p>
               <button
                 type="button"
@@ -265,7 +280,9 @@ export const ContactPage: React.FC = () => {
                   {/* Hàng 2: Dịp đặt món & Số lượng người */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-700 mb-1">Dịp / Nhu cầu đặt món</label>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                        {featureFlags.canUseCart ? 'Dịp / Nhu cầu đặt món' : 'Dịp / Nhu cầu quan tâm'}
+                      </label>
                       <select
                         value={senderOccasion}
                         onChange={(e) => setSenderOccasion(e.target.value)}

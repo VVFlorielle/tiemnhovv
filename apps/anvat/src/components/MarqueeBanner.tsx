@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
-import { Sparkles, Megaphone, Tag, ChevronRight } from 'lucide-react';
+import { Sparkles, Megaphone, ChevronRight, Eye, EyeOff } from 'lucide-react';
 import { PopupType } from './InfoPopups';
 
 interface MarqueeBannerProps {
@@ -8,30 +8,102 @@ interface MarqueeBannerProps {
   isScrolled?: boolean;
 }
 
+const SHOWCASE_FALLBACK_MARQUEE = [
+  {
+    id: 'showcase-marq-1',
+    tag: 'QUÁN ĂN',
+    text: '🔥 Bummi - Mở cửa phục vụ từ 09:00 đến 23:00 tất cả các ngày trong tuần',
+    isEnabled: true,
+    order: 1
+  },
+  {
+    id: 'showcase-marq-2',
+    tag: 'THỰC ĐƠN',
+    text: '🍲 Lẩu Mini, Mỳ Cay 7 Cấp Độ & Mỳ Trộn Phô Mai • Lưu món yêu thích vào Bộ sưu tập cá nhân',
+    isEnabled: true,
+    order: 2
+  }
+];
+
 export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ onOpenPopup, isScrolled }) => {
   const { marqueeAnnouncements, featureFlags } = useStore();
+  const [isBannerHidden, setIsBannerHidden] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return localStorage.getItem('vv_anvat_marquee_user_hidden') === '1';
+    } catch {
+      return false;
+    }
+  });
 
-  const activeItems = marqueeAnnouncements.filter((item) => {
-    if (!item.isEnabled) return false;
-    const text = (item.text || '').toLowerCase();
-    const tag = (item.tag || '').toLowerCase();
-    if (!featureFlags.canUseCart && /vietqr|bill cọc|thanh toán|chuyển khoản|đặt đơn/.test(text + ' ' + tag)) {
+  const handleToggleBannerVisibility = () => {
+    setIsBannerHidden((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('vv_anvat_marquee_user_hidden', next ? '1' : '0');
+      } catch {
+        // Safe ignore
+      }
+      return next;
+    });
+  };
+
+  const enabledItems = marqueeAnnouncements.filter((item) => item.isEnabled);
+  if (enabledItems.length === 0) return null;
+
+  const filteredItems = enabledItems.filter((item) => {
+    const combined = `${item.text || ''} ${item.tag || ''}`.toLowerCase();
+    if (
+      !featureFlags.canUseCart &&
+      /vietqr|bill cọc|thanh toán|chuyển khoản|đặt đơn|đặt hàng|đặt hoa|đặt món|mua hàng|giao hỏa tốc|ship nóng|15 phút|20\s*-\s*35\s*phút/.test(combined)
+    ) {
       return false;
     }
-    if (!featureFlags.canUseVouchers && /voucher|freeship30k|freeship15k|mã giảm/.test(text + ' ' + tag)) {
+    if (
+      !featureFlags.canUseVouchers &&
+      /voucher|freeship|mã giảm|tích lũy điểm|đổi quà/.test(combined)
+    ) {
       return false;
     }
-    if (!featureFlags.canUseFlashSale && /flash sale|giảm giá|khuyến mãi|ưu đãi/.test(tag)) {
+    if (
+      !featureFlags.canUseFlashSale &&
+      /flash sale|giảm giá|khuyến mãi|ưu đãi|hot deal/.test(combined)
+    ) {
       return false;
     }
     return true;
   });
 
+  const activeItems =
+    filteredItems.length > 0
+      ? filteredItems
+      : !featureFlags.canUseCart
+      ? SHOWCASE_FALLBACK_MARQUEE
+      : [];
+
   if (activeItems.length === 0) return null;
+
+  if (isBannerHidden) {
+    return (
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 select-none flex justify-end">
+        <button
+          type="button"
+          onClick={handleToggleBannerVisibility}
+          aria-label="Hiện thông báo chạy"
+          title="Hiện lại thông báo chạy"
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-slate-200/80 shadow-xs text-[11px] font-bold text-slate-700 hover:text-[#ee4d2d] transition-all cursor-pointer"
+        >
+          <Megaphone className="w-3 h-3 text-[#ee4d2d]" />
+          <span>Hiện thông báo</span>
+          <Eye className="w-3 h-3" />
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 select-none transition-all duration-300">
-      <div className={`rounded-2xl md:rounded-[22px] px-3.5 py-2 flex items-center gap-2.5 sm:gap-3.5 overflow-hidden transition-all duration-300 group ${
+      <div className={`rounded-2xl md:rounded-[22px] px-3.5 py-2 flex items-center gap-2 sm:gap-3 overflow-hidden transition-all duration-300 group ${
         isScrolled
           ? 'bg-white/40 backdrop-blur-md border border-white/45 shadow-none'
           : 'glass-nav-luminous'
@@ -76,16 +148,29 @@ export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ onOpenPopup, isScr
           </div>
         </div>
 
-        {/* Right Click Action */}
-        {onOpenPopup && (
+        {/* Right Click Actions: Chi tiết + Nút Ẩn */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {onOpenPopup && (
+            <button
+              type="button"
+              onClick={() => onOpenPopup(featureFlags.canUseFlashSale ? 'promotions' : 'guarantee')}
+              className="hidden md:flex items-center gap-1 text-[11px] font-bold text-[#ee4d2d] hover:text-[#d73211] hover:underline cursor-pointer"
+            >
+              <span>Chi tiết</span>
+              <ChevronRight className="w-3 h-3" />
+            </button>
+          )}
           <button
-            onClick={() => onOpenPopup('promotions')}
-            className="hidden md:flex items-center gap-1 text-[11px] font-bold text-[#ee4d2d] hover:text-[#d73211] shrink-0 hover:underline"
+            type="button"
+            onClick={handleToggleBannerVisibility}
+            aria-label="Ẩn thông báo chạy"
+            title="Ẩn thông báo chạy"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100/90 hover:bg-slate-200 text-[10.5px] font-bold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
           >
-            <span>Chi tiết</span>
-            <ChevronRight className="w-3 h-3" />
+            <EyeOff className="w-3 h-3" />
+            <span className="hidden sm:inline">Ẩn</span>
           </button>
-        )}
+        </div>
       </div>
     </div>
   );

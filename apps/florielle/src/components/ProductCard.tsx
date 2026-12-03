@@ -100,7 +100,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </div>
 
         {/* Khung hoa đào trạng thái vận hành: Chờ Cắm vs Sẵn Giao bên phải */}
-        {product.fulfillmentType !== 'NONE' && (
+        {featureFlags.canUseCart && product.fulfillmentType !== 'NONE' && (
           <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 pointer-events-none">
             {product.fulfillmentType === 'SAN_GIAO' ? (
               <PeachBlossomTag tag="Sẵn Giao" theme="emerald" size="sm" iconPosition="right" />

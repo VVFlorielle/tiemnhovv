@@ -17,6 +17,7 @@ interface StoryModalProps {
 
 // 1. Guarantee Modal Content
 export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
+  const { featureFlags } = useStore();
   return (
     <div className="space-y-4">
       <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-md shadow-emerald-600/10 border border-emerald-200/50 shrink-0">
@@ -24,7 +25,7 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
       </div>
       <div className="text-center">
         <h3 className="font-bold text-base text-slate-900 tracking-tight">Cam Kết Chất Lượng Hoa Tươi 100%</h3>
-        <p className="text-xs text-slate-500 mt-1">Đặc quyền bảo hành chỉ có tại V&amp;V Florielle Hà Nội</p>
+        <p className="text-xs text-slate-500 mt-1">Tiêu chuẩn tuyển chọn &amp; thiết kế tại V&amp;V Florielle Hà Nội</p>
       </div>
       <div className="space-y-3 text-xs text-slate-600 bg-slate-50/90 p-4 rounded-2xl border border-slate-200/60 leading-relaxed">
         <div className="flex items-start gap-2.5">
@@ -36,18 +37,26 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
         <div className="flex items-start gap-2.5">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
           <span>
-            <strong>Chụp ảnh trước khi giao:</strong> Florist hoàn thiện sản phẩm và gửi ảnh thực tế qua Zalo cho quý khách duyệt trước khi tiệm giao hoa đi.
+            <strong>Thiết kế đúng mẫu:</strong> Florist thực hiện chỉnh chu theo từng tone màu &amp; chụp ảnh thực tế gửi khách hàng qua Zalo.
           </span>
         </div>
         <div className="flex items-start gap-2.5">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
           <span>
-            <strong>Bảo hành đổi mới 100%:</strong> Nếu hoa dập nát do vận chuyển hoặc không đúng mẫu yêu cầu, đổi mới hoặc hoàn tiền ngay trong 2H.
+            {featureFlags.canUseCart ? (
+              <>
+                <strong>Bảo hành đổi mới 100%:</strong> Nếu hoa dập nát do vận chuyển hoặc không đúng mẫu yêu cầu, đổi mới hoặc hoàn tiền ngay trong 2H.
+              </>
+            ) : (
+              <>
+                <strong>Độ tươi chuẩn nghệ thuật:</strong> Hoa sáp thơm lưu hương 3-5 năm, hoa lụa cao cấp và hoa tươi tuyển chọn loại 1 giữ dáng bền đẹp.
+              </>
+            )}
           </span>
         </div>
       </div>
       <button onClick={onClose} className="btn-primary w-full text-xs py-2.5 rounded-xl shadow-md cursor-pointer">
-        Đã hiểu &amp; Tiếp tục mua sắm
+        {featureFlags.canUseCart ? 'Đã hiểu & Tiếp tục mua sắm' : 'Đã hiểu & Tiếp tục tham quan'}
       </button>
     </div>
   );
@@ -55,7 +64,7 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
 
 // 2. Locations Modal Content
 export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
-  const { settings } = useStore();
+  const { settings, featureFlags } = useStore();
 
   return (
     <div className="space-y-4">
@@ -74,9 +83,11 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
           </div>
           <p className="text-slate-600 text-xs font-medium">{settings.address}</p>
           <p className="text-slate-500 text-[11px]">Giờ phục vụ: {settings.openingHours}</p>
+          {featureFlags.canUseCart && (
           <p className="text-slate-500 text-[11px]">
             Giao hỏa tốc chỉ từ 15 phút nội thành &amp; 60 phút ngoại thành Hà Nội
           </p>
+          )}
         </div>
         <div className="flex items-center justify-between pt-1">
           <span className="text-slate-500">Hotline / Zalo tư vấn 24/7:</span>

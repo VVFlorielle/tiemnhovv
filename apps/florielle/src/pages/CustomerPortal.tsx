@@ -112,7 +112,9 @@ export const CustomerPortal: React.FC = () => {
           </div>
           <h2 className="text-xl font-bold text-slate-800">Cổng Thông Tin Thành Viên</h2>
           <p className="text-xs text-slate-500 leading-relaxed">
-            Đăng nhập bằng Số điện thoại hoặc Gmail để xem điểm thưởng, đổi mã freeship và theo dõi tiến độ cắm - giao đơn hoa.
+            {featureFlags.canUseCart
+              ? 'Đăng nhập bằng Số điện thoại hoặc Gmail để xem điểm thưởng, đổi mã freeship và theo dõi tiến độ cắm - giao đơn hoa.'
+              : 'Đăng nhập bằng Số điện thoại hoặc Gmail để quản lý hồ sơ thành viên và lưu Bộ sưu tập mẫu hoa yêu thích.'}
           </p>
           <button
             onClick={() => {
@@ -507,7 +509,9 @@ export const CustomerPortal: React.FC = () => {
                 </div>
                 <h3 className="font-extrabold text-sm text-slate-900">Quyền Trích Xuất Dữ Liệu Cá Nhân (Data Portability)</h3>
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  Tải về bản sao toàn bộ dữ liệu cá nhân của bạn đang lưu trữ trên hệ thống dưới định dạng JSON chuẩn: Hồ sơ hội viên, điểm thưởng, kho voucher, và toàn bộ lịch sử đơn đặt hoa.
+                  {featureFlags.canUseCart
+                    ? 'Tải về bản sao toàn bộ dữ liệu cá nhân của bạn đang lưu trữ trên hệ thống dưới định dạng JSON chuẩn: Hồ sơ hội viên, điểm thưởng, kho voucher, và toàn bộ lịch sử đơn đặt hoa.'
+                    : 'Tải về bản sao toàn bộ dữ liệu cá nhân của bạn đang lưu trữ trên hệ thống dưới định dạng JSON chuẩn: Hồ sơ hội viên và Bộ sưu tập mẫu đã lưu.'}
                 </p>
               </div>
 
@@ -555,11 +559,17 @@ export const CustomerPortal: React.FC = () => {
               <span>Cam kết tuân thủ Nghị định 13/2023/NĐ-CP của V&amp;V Florielle:</span>
             </div>
             <p className="text-[11px] text-slate-500 leading-relaxed">
-              1. Tiệm hoa chỉ thu thập thông tin cần thiết phục vụ giao nhận hoa tươi, thanh toán VietQR và chăm sóc hội viên.
+              {featureFlags.canUseCart
+                ? '1. Tiệm hoa chỉ thu thập thông tin cần thiết phục vụ giao nhận hoa tươi, thanh toán VietQR và chăm sóc hội viên.'
+                : '1. Tiệm hoa chỉ thu thập thông tin cần thiết phục vụ quản lý tài khoản hội viên, lưu Bộ sưu tập yêu thích và hỗ trợ tư vấn khách hàng.'}
               <br />
               2. Không chia sẻ, buôn bán dữ liệu cá nhân cho bên thứ ba dưới bất kỳ hình thức nào.
-              <br />
-              3. Chứng từ đơn hoa được lưu trữ phục vụ nghĩa vụ hóa đơn tài chính theo Luật Quản lý Thuế Việt Nam với các trường thông tin cá nhân được bảo vệ nghiêm ngặt.
+              {featureFlags.canUseCart && (
+                <>
+                  <br />
+                  3. Chứng từ đơn hoa được lưu trữ phục vụ nghĩa vụ hóa đơn tài chính theo Luật Quản lý Thuế Việt Nam với các trường thông tin cá nhân được bảo vệ nghiêm ngặt.
+                </>
+              )}
             </p>
           </div>
         </div>

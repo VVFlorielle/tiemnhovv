@@ -246,21 +246,37 @@ export const CatalogPage: React.FC = () => {
       <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
         <div className="space-y-1 text-center sm:text-left">
           <h3 className="text-lg sm:text-xl font-bold">
-            {featureFlags.canUseCart ? 'Đặt Combo Tiệc / Nhóm Bạn Thân?' : 'Tư Vấn Thực Đơn Combo & Tiệc Nhóm Bummi?'}
+            {featureFlags.canUseCart ? 'Đặt Combo Tiệc / Nhóm Bạn Thân?' : 'Thực Đơn Combo & Tiệc Nhóm Bummi'}
           </h3>
           <p className="text-xs text-orange-100 max-w-md leading-relaxed">
-            Bếp Bummi nhận lên set món theo yêu cầu, giảm giá theo combo và ship nóng tận nơi cho các buổi liên hoan, sinh nhật hoặc xem bóng đá.
+            {featureFlags.canUseCart
+              ? 'Bếp Bummi nhận lên set món theo yêu cầu, giảm giá theo combo và ship nóng tận nơi cho các buổi liên hoan, sinh nhật hoặc xem bóng đá.'
+              : 'Khám phá thực đơn phong phú tại Bummi hoặc liên hệ quán để được tư vấn set món phù hợp cho các buổi liên hoan, sinh nhật cùng bạn bè.'}
           </p>
         </div>
-        <a
-          href={`https://zalo.me/${settings.hotline.replace(/[^0-9]/g, '')}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 px-6 py-3 rounded-2xl bg-white text-orange-900 font-extrabold text-xs shadow-lg hover:bg-orange-50 transition-all flex items-center gap-2"
-        >
-          <PhoneCall className="w-4 h-4 text-orange-600" />
-          <span>Tư Vấn Zalo 24/7 ({settings.hotline})</span>
-        </a>
+        {featureFlags.canUseCart ? (
+          <a
+            href={`https://zalo.me/${settings.hotline.replace(/[^0-9]/g, '')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 px-6 py-3 rounded-2xl bg-white text-orange-900 font-extrabold text-xs shadow-lg hover:bg-orange-50 transition-all flex items-center gap-2"
+          >
+            <PhoneCall className="w-4 h-4 text-orange-600" />
+            <span>Tư Vấn Zalo 24/7 ({settings.hotline})</span>
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              setCurrentView('contact');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="shrink-0 px-6 py-3 rounded-2xl bg-white text-orange-900 font-extrabold text-xs shadow-lg hover:bg-orange-50 transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <PhoneCall className="w-4 h-4 text-orange-600" />
+            <span>Liên Hệ Bummi ({settings.hotline})</span>
+          </button>
+        )}
       </div>
     </div>
   );

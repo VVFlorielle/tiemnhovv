@@ -1,15 +1,19 @@
 import React from 'react';
+import { useStore } from '../../context/StoreContext';
 
 export const StoreCommitmentSection: React.FC = () => {
+  const { featureFlags } = useStore();
+  const isCatalogue = !featureFlags.canUseCart;
+
   return (
     <section className="container">
       <div className="glass-panel p-8 bg-gradient-to-r from-amber-50/70 via-white/80 to-orange-50/70 rounded-[32px] border border-white/80">
         <div className="text-center max-w-xl mx-auto mb-8">
           <h3 className="text-lg font-bold text-slate-900">
-            Quy Trình Phục Vụ Tại Bummi
+            {isCatalogue ? 'Cam Kết Chất Lượng Tại Bummi' : 'Quy Trình Phục Vụ Tại Bummi'}
           </h3>
           <p className="text-xs text-slate-500 mt-1">
-            Nóng hổi, siêu tốc và cam kết chuẩn vệ sinh an toàn thực phẩm
+            Nóng hổi, đậm đà chuẩn vị và cam kết chuẩn vệ sinh an toàn thực phẩm
           </p>
         </div>
 
@@ -31,9 +35,13 @@ export const StoreCommitmentSection: React.FC = () => {
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 text-amber-900 font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs">
                 2
               </div>
-              <h4 className="font-bold text-xs sm:text-sm text-slate-800">Nấu nóng khi có đơn</h4>
+              <h4 className="font-bold text-xs sm:text-sm text-slate-800">
+                {isCatalogue ? 'Chế biến tươi ngon' : 'Nấu nóng khi có đơn'}
+              </h4>
               <p className="text-slate-500 text-[10.5px] sm:text-[11px] leading-relaxed">
-                Bếp chế biến nóng ngay khi nhận đơn, mỳ dai giòn, đồ chiên ráo dầu thơm nức.
+                {isCatalogue
+                  ? 'Nguyên liệu tươi nhập mỗi ngày, mỳ dai giòn, đồ chiên ráo dầu thơm nức.'
+                  : 'Bếp chế biến nóng ngay khi nhận đơn, mỳ dai giòn, đồ chiên ráo dầu thơm nức.'}
               </p>
             </div>
           </div>
@@ -43,9 +51,13 @@ export const StoreCommitmentSection: React.FC = () => {
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 text-amber-900 font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs">
                 3
               </div>
-              <h4 className="font-bold text-xs sm:text-sm text-slate-800">Đóng hộp giữ nhiệt</h4>
+              <h4 className="font-bold text-xs sm:text-sm text-slate-800">
+                {isCatalogue ? 'Công thức chuẩn vị' : 'Đóng hộp giữ nhiệt'}
+              </h4>
               <p className="text-slate-500 text-[10.5px] sm:text-[11px] leading-relaxed">
-                Đóng hộp giữ nhiệt, tách nước lẩu riêng, kèm sốt bơ tỏi và kim chi giòn ngọt.
+                {isCatalogue
+                  ? 'Nước lẩu Tomyum & Kim chi hầm nhiều giờ, kèm sốt bơ tỏi và kim chi giòn ngọt.'
+                  : 'Đóng hộp giữ nhiệt, tách nước lẩu riêng, kèm sốt bơ tỏi và kim chi giòn ngọt.'}
               </p>
             </div>
           </div>
@@ -55,9 +67,13 @@ export const StoreCommitmentSection: React.FC = () => {
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 text-amber-900 font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs">
                 4
               </div>
-              <h4 className="font-bold text-xs sm:text-sm text-slate-800">Ship nóng tận cửa</h4>
+              <h4 className="font-bold text-xs sm:text-sm text-slate-800">
+                {isCatalogue ? 'Trải nghiệm tại quán' : 'Ship nóng tận cửa'}
+              </h4>
               <p className="text-slate-500 text-[10.5px] sm:text-[11px] leading-relaxed">
-                Giao nhanh 20 - 35 phút, trao tận tay món ngon bốc khói nghi ngút.
+                {isCatalogue
+                  ? 'Lưu món vào Bộ sưu tập hoặc ghé Bummi 105 Doãn Kế Thiện thưởng thức ngay.'
+                  : 'Giao nhanh 20 - 35 phút, trao tận tay món ngon bốc khói nghi ngút.'}
               </p>
             </div>
           </div>

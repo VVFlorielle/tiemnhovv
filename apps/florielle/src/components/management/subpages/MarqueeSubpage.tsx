@@ -67,8 +67,32 @@ export const MarqueeSubpage: React.FC<MarqueeSubpageProps> = ({
               Dòng chữ chạy liên tục ngay dưới thanh menu. Bật/tắt, thêm mới hoặc sửa dòng tin tức thì.
             </p>
           </div>
-          <div className="text-xs font-semibold text-purple-700 bg-purple-50 px-3 py-1 rounded-full border border-purple-200 self-start sm:self-auto">
-            {marqueeAnnouncements.filter((m) => m.isEnabled).length} dòng tin đang chạy
+          <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
+            <div className="text-xs font-semibold text-purple-700 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
+              {marqueeAnnouncements.filter((m) => m.isEnabled).length} dòng tin đang chạy
+            </div>
+            {marqueeAnnouncements.length > 0 && (() => {
+              const hasAnyEnabled = marqueeAnnouncements.some((m) => m.isEnabled);
+              return (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const target = !hasAnyEnabled;
+                    marqueeAnnouncements.forEach((m) => {
+                      if (m.isEnabled !== target) updateMarqueeItem(m.id, { isEnabled: target });
+                    });
+                    showToast(target ? 'Đã hiện toàn bộ dòng tin chạy!' : 'Đã ẩn toàn bộ thanh thông báo chạy!', 'info');
+                  }}
+                  className={`px-3 py-1 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
+                    hasAnyEnabled
+                      ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
+                      : 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                  }`}
+                >
+                  {hasAnyEnabled ? 'Ẩn tất cả' : 'Hiện tất cả'}
+                </button>
+              );
+            })()}
           </div>
         </div>
 

@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
-  const { settings, showToast, setCurrentView } = useStore();
+  const { settings, showToast, setCurrentView, featureFlags } = useStore();
 
   const [senderName, setSenderName] = useState('');
   const [senderPhone, setSenderPhone] = useState('');
@@ -202,7 +202,9 @@ export const ContactPage: React.FC = () => {
               <Send className="w-4.5 h-4.5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-sm sm:text-base text-slate-900">Gửi Lời Nhắn &amp; Đặt Hoa Theo Yêu Cầu</h3>
+              <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
+                {featureFlags.canUseCart ? 'Gửi Lời Nhắn & Đặt Hoa Theo Yêu Cầu' : 'Gửi Lời Nhắn Tư Vấn Mẫu Hoa'}
+              </h3>
               <p className="text-[10.5px] text-slate-400">Florist sẽ liên hệ tư vấn mẫu hoa và phản hồi trong vòng 5 phút</p>
             </div>
           </div>

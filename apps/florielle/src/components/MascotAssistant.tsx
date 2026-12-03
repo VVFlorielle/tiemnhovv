@@ -59,6 +59,25 @@ const FAQ_CHIPS = [
   }
 ];
 
+const SHOWCASE_FAQ_CHIPS = [
+  {
+    q: 'Chất lượng hoa tại tiệm thế nào?',
+    a: 'V&V Florielle tuyển chọn hoa tươi loại 1 nhập mới mỗi sáng tại Hà Nội & hoa ngoại nhập khẩu, cùng các dòng hoa sáp thơm nghệ thuật lưu hương 3-5 năm và hoa lụa cao cấp tinh tế.'
+  },
+  {
+    q: 'Hoa thiết kế theo yêu cầu?',
+    a: 'Tiệm nhận tư vấn và phối hoa theo tone màu, dịp tặng và ngân sách riêng. Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc nhắn Zalo để Florist tư vấn chi tiết nha! 🌸'
+  },
+  {
+    q: 'Bộ sưu tập yêu thích dùng thế nào?',
+    a: 'Bạn chỉ cần bấm nút "Bộ sưu tập" trên từng mẫu hoa để lưu lại trong Tài khoản của mình và xem lại bất cứ lúc nào.'
+  },
+  {
+    q: 'Địa chỉ tiệm hoa ở đâu?',
+    a: 'Tiệm Hoa V&V Florielle mở cửa đón khách từ 06:30 đến 21:30 tất cả các ngày trong tuần. Bạn có thể ghé mục Liên Hệ để xem vị trí Showroom trên bản đồ chỉ đường nhé!'
+  }
+];
+
 const MASCOT_TIPS = [
   '🌸 Tiệm Hoa V&V Florielle chào bạn nha! 💕',
   '⚡ Giao hoa hỏa tốc chỉ từ 15 phút nội thành & 60 phút ngoại thành nè!',
@@ -67,6 +86,14 @@ const MASCOT_TIPS = [
   '🎀 Tặng kèm thiệp chúc mừng viết tay & ruy băng lụa cao cấp!',
   '✨ Cậu cần tư vấn chọn hoa (hoa tươi, hoa sáp, hoa lụa) cứ nhắn tớ nhé! 💕',
   '🌷 Cậu cần tư vấn chọn hoa dịp gì? Chạm vào tớ nhé! 💬'
+];
+
+const SHOWCASE_MASCOT_TIPS = [
+  '🌸 Tiệm Hoa V&V Florielle chào bạn nha! 💕',
+  '🌷 Khám phá Bộ sưu tập hoa tươi loại 1, hoa sáp & hoa lụa cao cấp!',
+  '🎀 Tặng kèm thiệp chúc mừng viết tay & ruy băng lụa cao cấp!',
+  '✨ Cậu cần tư vấn chọn hoa theo tone màu & dịp tặng cứ nhắn tớ nhé! 💕',
+  '❤️ Nhấn "Bộ sưu tập" để lưu các mẫu hoa yêu thích vào tài khoản!'
 ];
 
 export const MascotAssistant: React.FC = () => {
@@ -78,8 +105,11 @@ export const MascotAssistant: React.FC = () => {
     setCurrentView,
     setAuthModalMode,
     setIsAuthModalOpen,
-    weatherState
+    weatherState,
+    featureFlags
   } = useStore();
+  const isShowcaseMode = !featureFlags.canUseCart;
+  const activeFaqs = isShowcaseMode ? SHOWCASE_FAQ_CHIPS : FAQ_CHIPS;
 
   const [isOpen, setIsOpen] = useState(false);
   // On mobile screens (< 768px) or /hoi-vien (customer portal), do not auto-show speech bubble
@@ -90,23 +120,27 @@ export const MascotAssistant: React.FC = () => {
 
   // Dynamic Mascot Tips (Includes Real-time Weather Sync from Admin)
   const activeTips = useMemo(() => {
-    const list = [...MASCOT_TIPS];
-    if (weatherState?.condition === 'rain') {
-      list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Tiệm bọc màng chống ướt kỹ lưỡng trước khi shipper giao nhé! 🌸');
-    } else if (weatherState?.condition === 'cold') {
-      list.unshift('❄️ Trời Hà Nội đang trở lạnh, mọi bó hoa đều được bọc chống sốc nhiệt giữ hoa tươi nguyên bản bạn nhé! 🌸');
-    } else if (weatherState?.condition === 'storm') {
-      list.unshift('⛈️ Ngoài trời đang có giông bão, tiệm luôn đảm bảo hoa được giao an toàn bằng xe chuyên dụng nhé! 🌸');
+    const list = isShowcaseMode ? [...SHOWCASE_MASCOT_TIPS] : [...MASCOT_TIPS];
+    if (!isShowcaseMode) {
+      if (weatherState?.condition === 'rain') {
+        list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Tiệm bọc màng chống ướt kỹ lưỡng trước khi shipper giao nhé! 🌸');
+      } else if (weatherState?.condition === 'cold') {
+        list.unshift('❄️ Trời Hà Nội đang trở lạnh, mọi bó hoa đều được bọc chống sốc nhiệt giữ hoa tươi nguyên bản bạn nhé! 🌸');
+      } else if (weatherState?.condition === 'storm') {
+        list.unshift('⛈️ Ngoài trời đang có giông bão, tiệm luôn đảm bảo hoa được giao an toàn bằng xe chuyên dụng nhé! 🌸');
+      }
     }
     return list;
-  }, [weatherState?.condition]);
+  }, [weatherState?.condition, isShowcaseMode]);
   const [inputText, setInputText] = useState('');
   const [isAiThinking, setIsAiThinking] = useState(false);
-  const [messages, setMessages] = useState<MascotMessage[]>([
+  const [messages, setMessages] = useState<MascotMessage[]>(() => [
     {
       id: 'msg-1',
       sender: 'mascot',
-      text: 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, thời gian giao hàng hay chính sách cọc đơn nè?',
+      text: !featureFlags.canUseCart
+        ? 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, ý nghĩa hoa hay thông tin Showroom nè?'
+        : 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, thời gian giao hàng hay chính sách cọc đơn nè?',
       time: 'Vừa xong'
     }
   ]);
@@ -346,7 +380,7 @@ export const MascotAssistant: React.FC = () => {
 
       if (!replyText) {
         const lower = questionText.toLowerCase();
-        const matchedFaq = FAQ_CHIPS.find((f) =>
+        const matchedFaq = activeFaqs.find((f) =>
           lower.includes(f.q.toLowerCase().slice(0, 8)) ||
           (lower.includes('ship') && f.q.includes('ship')) ||
           (lower.includes('giao') && f.q.includes('bao lâu')) ||
@@ -364,7 +398,9 @@ export const MascotAssistant: React.FC = () => {
         } else if (lower.includes('hotline') || lower.includes('liên hệ') || lower.includes('sđt') || lower.includes('zalo')) {
           replyText = `Hotline và Zalo tư vấn 24/7 của tiệm là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để Florist hỗ trợ thiết kế mẫu riêng nha!`;
         } else {
-          replyText = `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Tiệm Hoa V&V Florielle luôn sẵn sàng hỗ trợ bạn giao hoa tươi hỏa tốc và tư vấn mẫu riêng qua Hotline: ${settings.hotline} nha! 💕`;
+          replyText = isShowcaseMode
+            ? `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc liên hệ Showroom qua Hotline: ${settings.hotline} để được tư vấn thêm nha! 💕`
+            : `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Tiệm Hoa V&V Florielle luôn sẵn sàng hỗ trợ bạn giao hoa tươi hỏa tốc và tư vấn mẫu riêng qua Hotline: ${settings.hotline} nha! 💕`;
         }
       }
 
@@ -579,7 +615,7 @@ export const MascotAssistant: React.FC = () => {
                   <HelpCircle className="w-3 h-3 text-emerald-600" />
                   <span>Hỏi nhanh:</span>
                 </span>
-                {FAQ_CHIPS.map((chip, idx) => (
+                {activeFaqs.map((chip, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleSendQuestion(chip.q, chip.a)}

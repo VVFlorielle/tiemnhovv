@@ -23,7 +23,7 @@ import {
 type FilterType = 'ALL' | '5_STAR' | '4_STAR' | '3_STAR' | '2_STAR' | '1_STAR' | 'HAS_PHOTO' | 'PINNED';
 
 export const CustomerReviewsSection: React.FC = () => {
-  const { reviews, openReviewModalForCustomer } = useStore();
+  const { reviews, openReviewModalForCustomer, featureFlags } = useStore();
 
   const [activeFilter, setActiveFilter] = useState<FilterType>('ALL');
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
@@ -268,7 +268,7 @@ export const CustomerReviewsSection: React.FC = () => {
               <span>Gửi Đánh Giá Của Bạn</span>
             </button>
             <p className="text-[11px] text-slate-500 mt-1.5 text-center lg:text-right whitespace-nowrap">
-              🍜 Xác thực từ thực khách đặt món
+              {featureFlags.canUseCart ? '🍜 Xác thực từ thực khách đặt món' : '🍜 Đánh giá thực tế từ thực khách'}
             </p>
           </div>
         </div>
@@ -537,7 +537,7 @@ export const CustomerReviewsSection: React.FC = () => {
                           </span>
                         )}
                         <span className="text-[9.5px] font-semibold text-orange-700 bg-orange-50/60 px-1.5 py-0.5 rounded-md border border-orange-100/60">
-                          ✓ Đã đặt món
+                          {featureFlags.canUseCart ? '✓ Đã đặt món' : '✓ Khách hàng thực tế'}
                         </span>
                       </div>
 
@@ -692,7 +692,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     ))}
                   </div>
                   <span className="text-[10px] font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full border border-orange-100">
-                    ✓ Đã đặt món tại quán
+                    {featureFlags.canUseCart ? '✓ Đã đặt món tại quán' : '✓ Khách hàng thực tế'}
                   </span>
                 </div>
               </div>
@@ -701,7 +701,7 @@ export const CustomerReviewsSection: React.FC = () => {
               {selectedReviewDetail.productName && (
                 <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-xs text-slate-700">
                   <Flower2 className="w-4 h-4 text-orange-600 shrink-0" />
-                  <span className="font-bold">Món ăn đã đặt:</span>
+                  <span className="font-bold">{featureFlags.canUseCart ? 'Món ăn đã đặt:' : 'Món ăn trải nghiệm:'}</span>
                   <span className="text-slate-600 font-medium">{selectedReviewDetail.productName}</span>
                 </div>
               )}

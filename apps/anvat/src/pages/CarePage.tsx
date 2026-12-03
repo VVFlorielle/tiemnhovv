@@ -25,7 +25,7 @@ interface CareTipItem {
 }
 
 export const CarePage: React.FC = () => {
-  const { setCurrentView } = useStore();
+  const { setCurrentView, featureFlags } = useStore();
   const [selectedType, setSelectedType] = useState<FoodTipCategory>('all');
 
   // 1. CẨM NANG MỲ CAY & MỲ TRỘN
@@ -371,14 +371,20 @@ export const CarePage: React.FC = () => {
       {/* 5. FOOTER CTA */}
       <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
         <div className="space-y-1">
-          <h3 className="text-lg font-bold">Thèm Món Ngon Nóng Hổi Ngay Bây Giờ?</h3>
-          <p className="text-xs text-orange-100">Bếp Bummi luôn sẵn sàng nhận đơn và ship hỏa tốc 20 - 35 phút!</p>
+          <h3 className="text-lg font-bold">
+            {featureFlags.canUseCart ? 'Thèm Món Ngon Nóng Hổi Ngay Bây Giờ?' : 'Khám Phá Thực Đơn Đa Dạng Tại Bummi?'}
+          </h3>
+          <p className="text-xs text-orange-100">
+            {featureFlags.canUseCart
+              ? 'Bếp Bummi luôn sẵn sàng nhận đơn và ship hỏa tốc 20 - 35 phút!'
+              : 'Xem chi tiết các món Lẩu Mini, Mỳ Cay 7 Cấp Độ & lưu món vào Bộ sưu tập!'}
+          </p>
         </div>
         <button
           onClick={() => setCurrentView('catalog')}
           className="px-6 py-3 rounded-2xl bg-white text-orange-900 font-extrabold text-xs shadow-md hover:bg-orange-50 transition-all shrink-0 cursor-pointer"
         >
-          Đặt Món Ngay →
+          {featureFlags.canUseCart ? 'Đặt Món Ngay →' : 'Xem Thực Đơn Ngay →'}
         </button>
       </div>
     </div>

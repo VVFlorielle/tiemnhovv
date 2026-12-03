@@ -59,12 +59,39 @@ const FAQ_CHIPS = [
   }
 ];
 
+const SHOWCASE_FAQ_CHIPS = [
+  {
+    q: 'Chọn cấp độ cay thế nào?',
+    a: 'Quán có 7 cấp độ mỳ cay: Cấp 0 (không cay), Cấp 1 (cay the nhẹ), Cấp 2 (cay vừa chuẩn vị Hàn, được ưa chuộng nhất), Cấp 3 (cay xé lưỡi), Cấp 5-7 (thử thách cực hạn)! 🌶️'
+  },
+  {
+    q: 'Đồ ăn có đảm bảo vệ sinh?',
+    a: 'Bummi cam kết 100% nguyên liệu tươi mới nhập trong ngày: thịt bò Mỹ, tôm mực tươi giòn, rau củ sạch đạt chuẩn an toàn vệ sinh thực phẩm!'
+  },
+  {
+    q: 'Lẩu mini mang về có gì đặc biệt?',
+    a: 'Mỗi set lẩu mini đều đầy đặn bò Mỹ, hải sản, rau nấm và nước dùng chua cay chuẩn vị Tomyum / Kim chi giòn ngọt.'
+  },
+  {
+    q: 'Địa chỉ quán ở đâu?',
+    a: 'Bummi tọa lạc tại 105 Doãn Kế Thiện, Cầu Giấy, Hà Nội. Quán mở cửa từ 09:00 đến 23:00 tất cả các ngày trong tuần. Bạn có thể bấm mục Liên Hệ để xem bản đồ chỉ đường nhé!'
+  }
+];
+
 const MASCOT_TIPS = [
   '🍜 Bummi chào bạn nha! Món ngon đang sẵn sàng nè! 😋',
   '⚡ Giao hỏa tốc 20 - 35 phút nóng hổi nội thành Hà Nội!',
   '🌶️ Thử thách Mỳ cay 7 cấp độ và Mỳ trộn phô mai kéo sợi cực đỉnh!',
   '🍲 Lẩu mini mang về: Đầy đặn thịt tôm, tặng kèm bếp cồn tiện lợi!',
   '🎁 Nhập mã ANVATNEW giảm ngay 20.000đ cho đơn đầu tiên!',
+  '🧋 Cậu cần gợi ý món ngon hay cấp độ cay? Chạm vào tớ nhé! 💬'
+];
+
+const SHOWCASE_MASCOT_TIPS = [
+  '🍜 Bummi chào bạn nha! Thực đơn đa dạng đang chờ bạn khám phá! 😋',
+  '🌶️ Khám phá Mỳ cay 7 cấp độ và Mỳ trộn phô mai kéo sợi cực đỉnh!',
+  '🍲 Set Lẩu mini Tomyum & Kim chi đầy đặn thịt tôm tươi ngon!',
+  '❤️ Bấm "Bộ sưu tập" để lưu món ngon yêu thích vào tài khoản của bạn!',
   '🧋 Cậu cần gợi ý món ngon hay cấp độ cay? Chạm vào tớ nhé! 💬'
 ];
 
@@ -77,8 +104,11 @@ export const MascotAssistant: React.FC = () => {
     setCurrentView,
     setAuthModalMode,
     setIsAuthModalOpen,
-    weatherState
+    weatherState,
+    featureFlags
   } = useStore();
+  const isShowcaseMode = !featureFlags.canUseCart;
+  const activeFaqs = isShowcaseMode ? SHOWCASE_FAQ_CHIPS : FAQ_CHIPS;
 
   const [isOpen, setIsOpen] = useState(false);
   // On mobile screens (< 768px), do not auto-show speech bubble to prevent covering hero content
@@ -89,23 +119,27 @@ export const MascotAssistant: React.FC = () => {
 
   // Dynamic Mascot Tips (Includes Real-time Weather Sync from Admin)
   const activeTips = useMemo(() => {
-    const list = [...MASCOT_TIPS];
-    if (weatherState?.condition === 'rain') {
-      list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Quán bọc hộp giữ nhiệt kỹ lưỡng ship nóng tận tay nhé! 🍜');
-    } else if (weatherState?.condition === 'cold') {
-      list.unshift('❄️ Trời Hà Nội đang lạnh, làm tô mỳ cay xì xụp hay nồi lẩu mini nghi ngút khói là ấm bụng ngay nè! 🍲');
-    } else if (weatherState?.condition === 'storm') {
-      list.unshift('⛈️ Ngoài trời đang mưa bão, bạn chỉ cần ở nhà đặt món, shipper quán bọc kín giao an toàn nhé! ⚡');
+    const list = isShowcaseMode ? [...SHOWCASE_MASCOT_TIPS] : [...MASCOT_TIPS];
+    if (!isShowcaseMode) {
+      if (weatherState?.condition === 'rain') {
+        list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Quán bọc hộp giữ nhiệt kỹ lưỡng ship nóng tận tay nhé! 🍜');
+      } else if (weatherState?.condition === 'cold') {
+        list.unshift('❄️ Trời Hà Nội đang lạnh, làm tô mỳ cay xì xụp hay nồi lẩu mini nghi ngút khói là ấm bụng ngay nè! 🍲');
+      } else if (weatherState?.condition === 'storm') {
+        list.unshift('⛈️ Ngoài trời đang mưa bão, bạn chỉ cần ở nhà đặt món, shipper quán bọc kín giao an toàn nhé! ⚡');
+      }
     }
     return list;
-  }, [weatherState?.condition]);
+  }, [weatherState?.condition, isShowcaseMode]);
   const [inputText, setInputText] = useState('');
   const [isAiThinking, setIsAiThinking] = useState(false);
-  const [messages, setMessages] = useState<MascotMessage[]>([
+  const [messages, setMessages] = useState<MascotMessage[]>(() => [
     {
       id: 'msg-1',
       sender: 'mascot',
-      text: 'Chào bạn nha! Mình là Bé Bếp Bummi 🍜 - Trợ lý của Bummi. Bạn cần mình gợi ý món ngon hot hit, chọn cấp độ mỳ cay hay thông tin ship nóng nè?',
+      text: !featureFlags.canUseCart
+        ? 'Chào bạn nha! Mình là Bé Bếp Bummi 🍜 - Trợ lý của Bummi. Bạn cần mình giới thiệu món ngon, tư vấn cấp độ mỳ cay hay chỉ đường tới quán nè?'
+        : 'Chào bạn nha! Mình là Bé Bếp Bummi 🍜 - Trợ lý của Bummi. Bạn cần mình gợi ý món ngon hot hit, chọn cấp độ mỳ cay hay thông tin ship nóng nè?',
       time: 'Vừa xong'
     }
   ]);
@@ -341,7 +375,7 @@ export const MascotAssistant: React.FC = () => {
 
       if (!replyText) {
         const lower = questionText.toLowerCase();
-        const matchedFaq = FAQ_CHIPS.find((f) =>
+        const matchedFaq = activeFaqs.find((f) =>
           lower.includes(f.q.toLowerCase().slice(0, 8)) ||
           (lower.includes('ship') && f.q.includes('ship')) ||
           (lower.includes('giao') && f.q.includes('bao lâu')) ||
@@ -355,11 +389,15 @@ export const MascotAssistant: React.FC = () => {
         if (matchedFaq) {
           replyText = matchedFaq.a;
         } else if (lower.includes('giá') || lower.includes('bao nhiêu')) {
-          replyText = 'Món ăn tại Bummi có mức giá học sinh - sinh viên cực kỳ hợp lý chỉ từ 28.000đ đến 159.000đ cho các set lẩu mini mang về và combo nhóm bạn. Bạn có thể xem thực đơn chi tiết ngay trên web nha! 🍜';
+          replyText = 'Món ăn tại Bummi có mức giá học sinh - sinh viên cực kỳ hợp lý chỉ từ 28.000đ đến 159.000đ cho các set lẩu mini và combo nhóm bạn. Bạn có thể xem thực đơn chi tiết ngay trên web nha! 🍜';
         } else if (lower.includes('hotline') || lower.includes('liên hệ') || lower.includes('sđt') || lower.includes('zalo')) {
-          replyText = `Hotline và Zalo đặt món hỏa tốc của quán là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để quán chuẩn bị món nóng hổi giao ngay nha!`;
+          replyText = isShowcaseMode
+            ? `Hotline và Zalo tư vấn của Bummi là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc ghé mục Liên Hệ để được quán hỗ trợ nhé!`
+            : `Hotline và Zalo đặt món hỏa tốc của quán là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để quán chuẩn bị món nóng hổi giao ngay nha!`;
         } else {
-          replyText = `Cảm ơn bạn đã hỏi nè! Bé Vui Vẻ ghi nhận câu hỏi "${questionText}". Bummi luôn sẵn sàng phục vụ món ngon nóng hổi và ship nhanh qua Hotline: ${settings.hotline} nha! 🍜`;
+          replyText = isShowcaseMode
+            ? `Cảm ơn bạn đã hỏi nè! Bé Bếp Bummi ghi nhận câu hỏi "${questionText}". Bạn có thể xem thực đơn hoặc liên hệ quán qua Hotline: ${settings.hotline} nha! 🍜`
+            : `Cảm ơn bạn đã hỏi nè! Bé Vui Vẻ ghi nhận câu hỏi "${questionText}". Bummi luôn sẵn sàng phục vụ món ngon nóng hổi và ship nhanh qua Hotline: ${settings.hotline} nha! 🍜`;
         }
       }
 
@@ -545,7 +583,7 @@ export const MascotAssistant: React.FC = () => {
                   </div>
                   <p className="text-[10px] text-orange-100 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" />
-                    <span>Tư vấn món ngon &amp; dịch vụ giao nhanh</span>
+                    <span>{isShowcaseMode ? 'Giới thiệu thực đơn & tư vấn món ngon' : 'Tư vấn món ngon & dịch vụ giao nhanh'}</span>
                   </p>
                 </div>
               </div>
@@ -574,7 +612,7 @@ export const MascotAssistant: React.FC = () => {
                   <HelpCircle className="w-3 h-3 text-orange-600" />
                   <span>Hỏi nhanh:</span>
                 </span>
-                {FAQ_CHIPS.map((chip, idx) => (
+                {activeFaqs.map((chip, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleSendQuestion(chip.q, chip.a)}

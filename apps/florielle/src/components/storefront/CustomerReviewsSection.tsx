@@ -280,7 +280,9 @@ export const CustomerReviewsSection: React.FC = () => {
               <span>Gửi Đánh Giá Của Bạn</span>
             </button>
             <p className="text-[10.5px] text-slate-500 mt-1.5 text-center lg:text-right">
-              🌸 Dành riêng cho quý khách đã từng đặt hoa tại tiệm
+              {featureFlags.canUseCart
+                ? '🌸 Dành riêng cho quý khách đã từng đặt hoa tại tiệm'
+                : '🌸 Đánh giá thực tế từ khách hàng tham quan & trải nghiệm'}
             </p>
           </div>
         </div>
@@ -552,7 +554,7 @@ export const CustomerReviewsSection: React.FC = () => {
                           </span>
                         )}
                         <span className="text-[9.5px] font-semibold text-emerald-700 bg-emerald-50/60 px-1.5 py-0.5 rounded-md border border-emerald-100/60">
-                          ✓ Đã mua hoa
+                          {featureFlags.canUseCart ? '✓ Đã mua hoa' : '✓ Khách hàng thực tế'}
                         </span>
                       </div>
 
@@ -707,7 +709,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     ))}
                   </div>
                   <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-                    ✓ Đã mua hoa tại tiệm
+                    {featureFlags.canUseCart ? '✓ Đã mua hoa tại tiệm' : '✓ Khách hàng thực tế'}
                   </span>
                 </div>
               </div>
@@ -716,7 +718,7 @@ export const CustomerReviewsSection: React.FC = () => {
               {selectedReviewDetail.productName && (
                 <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-xs text-slate-700">
                   <Flower2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span className="font-bold">Mẫu hoa đã đặt:</span>
+                  <span className="font-bold">{featureFlags.canUseCart ? 'Mẫu hoa đã đặt:' : 'Mẫu hoa quan tâm:'}</span>
                   <span className="text-slate-600 font-medium">{selectedReviewDetail.productName}</span>
                 </div>
               )}
