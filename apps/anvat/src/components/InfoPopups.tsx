@@ -1,23 +1,21 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { X } from 'lucide-react';
-import { CustomDesignModal } from './popups/CustomDesignModal';
-import { FlowerCareModal } from './popups/FlowerCareModal';
-import { ShippingPolicyModal } from './popups/ShippingPolicyModal';
-import { WeddingEventModal } from './popups/WeddingEventModal';
-import { StorePolicyModal } from './popups/StorePolicyModal';
-import {
-  GuaranteeModalContent,
-  LocationsModalContent,
-  ServicesModalContent,
-  AboutUsModalContent
-} from './popups/StoreStoryModals';
-import {
-  VouchersModalContent,
-  PromotionsModalContent,
-  AppDownloadModalContent
-} from './popups/PromotionsAndAppModals';
 import { useBodyScrollLock } from '../utils/scrollLock';
 import { useStore } from '../context/StoreContext';
+import { lazyRetry } from '../utils/lazyRetry';
+
+const CustomDesignModal = lazyRetry(() => import('./popups/CustomDesignModal').then((m) => ({ default: m.CustomDesignModal })), 'popup-custom-a');
+const FlowerCareModal = lazyRetry(() => import('./popups/FlowerCareModal').then((m) => ({ default: m.FlowerCareModal })), 'popup-care-a');
+const ShippingPolicyModal = lazyRetry(() => import('./popups/ShippingPolicyModal').then((m) => ({ default: m.ShippingPolicyModal })), 'popup-ship-a');
+const WeddingEventModal = lazyRetry(() => import('./popups/WeddingEventModal').then((m) => ({ default: m.WeddingEventModal })), 'popup-wed-a');
+const StorePolicyModal = lazyRetry(() => import('./popups/StorePolicyModal').then((m) => ({ default: m.StorePolicyModal })), 'popup-policy-a');
+const GuaranteeModalContent = lazyRetry(() => import('./popups/StoreStoryModals').then((m) => ({ default: m.GuaranteeModalContent })), 'popup-guar-a');
+const LocationsModalContent = lazyRetry(() => import('./popups/StoreStoryModals').then((m) => ({ default: m.LocationsModalContent })), 'popup-loc-a');
+const ServicesModalContent = lazyRetry(() => import('./popups/StoreStoryModals').then((m) => ({ default: m.ServicesModalContent })), 'popup-srv-a');
+const AboutUsModalContent = lazyRetry(() => import('./popups/StoreStoryModals').then((m) => ({ default: m.AboutUsModalContent })), 'popup-about-a');
+const VouchersModalContent = lazyRetry(() => import('./popups/PromotionsAndAppModals').then((m) => ({ default: m.VouchersModalContent })), 'popup-vch-a');
+const PromotionsModalContent = lazyRetry(() => import('./popups/PromotionsAndAppModals').then((m) => ({ default: m.PromotionsModalContent })), 'popup-pro-a');
+const AppDownloadModalContent = lazyRetry(() => import('./popups/PromotionsAndAppModals').then((m) => ({ default: m.AppDownloadModalContent })), 'popup-app-a');
 
 export type PopupType =
   | 'guarantee'
@@ -78,18 +76,20 @@ export const InfoPopups: React.FC<InfoPopupsProps> = ({ activePopup, onClose }) 
 
         {/* Modal Inner Contents (no-scrollbar, safe max-height above bottom dock) */}
         <div className="p-4 sm:p-6 overflow-y-auto flex-1 no-scrollbar">
-          {activePopup === 'custom-design' && featureFlags.canUseCart && <CustomDesignModal onClose={onClose} />}
-          {activePopup === 'policy' && <StorePolicyModal onClose={onClose} />}
-          {activePopup === 'care' && <FlowerCareModal onClose={onClose} />}
-          {activePopup === 'shipping' && featureFlags.canUseCart && <ShippingPolicyModal onClose={onClose} />}
-          {activePopup === 'wedding-event' && <WeddingEventModal onClose={onClose} />}
-          {activePopup === 'guarantee' && <GuaranteeModalContent onClose={onClose} />}
-          {activePopup === 'locations' && <LocationsModalContent onClose={onClose} />}
-          {activePopup === 'services' && <ServicesModalContent onClose={onClose} />}
-          {activePopup === 'about' && <AboutUsModalContent onClose={onClose} />}
-          {activePopup === 'voucher' && featureFlags.canUseVouchers && <VouchersModalContent onClose={onClose} />}
-          {activePopup === 'promotions' && (featureFlags.canUseFlashSale || featureFlags.canUseVouchers) && <PromotionsModalContent onClose={onClose} />}
-          {activePopup === 'app-download' && <AppDownloadModalContent onClose={onClose} />}
+          <Suspense fallback={<div className="py-10 text-center text-xs text-slate-400 font-semibold">Đang tải nội dung...</div>}>
+            {activePopup === 'custom-design' && featureFlags.canUseCart && <CustomDesignModal onClose={onClose} />}
+            {activePopup === 'policy' && <StorePolicyModal onClose={onClose} />}
+            {activePopup === 'care' && <FlowerCareModal onClose={onClose} />}
+            {activePopup === 'shipping' && featureFlags.canUseCart && <ShippingPolicyModal onClose={onClose} />}
+            {activePopup === 'wedding-event' && <WeddingEventModal onClose={onClose} />}
+            {activePopup === 'guarantee' && <GuaranteeModalContent onClose={onClose} />}
+            {activePopup === 'locations' && <LocationsModalContent onClose={onClose} />}
+            {activePopup === 'services' && <ServicesModalContent onClose={onClose} />}
+            {activePopup === 'about' && <AboutUsModalContent onClose={onClose} />}
+            {activePopup === 'voucher' && featureFlags.canUseVouchers && <VouchersModalContent onClose={onClose} />}
+            {activePopup === 'promotions' && (featureFlags.canUseFlashSale || featureFlags.canUseVouchers) && <PromotionsModalContent onClose={onClose} />}
+            {activePopup === 'app-download' && <AppDownloadModalContent onClose={onClose} />}
+          </Suspense>
         </div>
       </div>
     </div>

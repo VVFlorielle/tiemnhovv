@@ -189,7 +189,7 @@ export const AboutPage: React.FC = () => {
         <div className="space-y-2 max-w-lg text-center lg:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100/90 text-orange-900 text-xs font-bold border border-orange-300/80 shadow-2xs">
             <MapPin className="w-3.5 h-3.5 text-orange-700" />
-            <span>{featureFlags.canUseCart ? 'Ghé Thăm Bummi' : 'Thông Tin & Khu Vực Hà Nội'}</span>
+            <span>Thông Tin &amp; Khu Vực Hà Nội</span>
           </div>
           <h3 className="text-xl sm:text-3xl font-black tracking-tight text-slate-900">
             {displayAddress}
@@ -197,7 +197,7 @@ export const AboutPage: React.FC = () => {
           <p className="text-xs text-slate-600 leading-relaxed">
             {featureFlags.canUseCart ? (
               <>
-                Quán mở cửa phục vụ từ <strong className="text-orange-900">09:30 đến 23:30</strong> hàng ngày (kể cả cuối tuần &amp; ngày lễ). Có chỗ ngồi điều hòa mát lạnh và bãi gửi xe máy miễn phí!
+                Thời gian nhận chuẩn bị món từ <strong className="text-orange-900">09:30 đến 23:30</strong> hàng ngày (kể cả cuối tuần &amp; ngày lễ) tại khu vực Hà Nội. Bummi làm từng phần nóng hổi khi nhận yêu cầu!
               </>
             ) : (
               <>

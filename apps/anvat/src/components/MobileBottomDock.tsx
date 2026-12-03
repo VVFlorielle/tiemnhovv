@@ -56,6 +56,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     customer,
     isAdmin,
     activeAdminUser,
+    setActiveAdminTab,
     isAuthModalOpen,
     setIsAuthModalOpen,
     setAuthModalMode,
@@ -190,6 +191,23 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
     }
   };
 
+  const handleOpenSearch = () => {
+    handleUserInteract();
+    setIsCategorySheetOpen(false);
+    setIsUtilityMenuOpen(false);
+    window.dispatchEvent(new CustomEvent('vv-open-header-search'));
+  };
+
+  const handleAdminQuickManage = () => {
+    handleUserInteract();
+    setIsCategorySheetOpen(false);
+    setIsUtilityMenuOpen(false);
+    const targetAdminView = (activeAdminUser === 'vvflorielle' || activeAdminUser === 'chuquan') ? 'owner' : 'admin';
+    setActiveAdminTab('products');
+    setCurrentView(targetAdminView);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleOrdersClick = () => {
     handleUserInteract();
     setIsCategorySheetOpen(false);
@@ -200,10 +218,15 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (!featureFlags.canUseCart) {
       if (customer && featureFlags.canUseAccounts) {
+        try {
+          window.sessionStorage.setItem('vv_customer_target_tab', 'collection');
+        } catch {}
         setCurrentView('customer');
+        window.dispatchEvent(new CustomEvent('vv-open-customer-collection'));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        window.open(zaloHref, '_blank');
+        setCurrentView('contact');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } else if (customer) {
       setCurrentView('customer');
@@ -576,7 +599,9 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   <PhoneCall className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <div className="font-bold text-xs text-slate-900">Liên Hệ &amp; Bản Đồ Chỉ Đường</div>
+                  <div className="font-bold text-xs text-slate-900">
+                    {featureFlags.canUseCart ? 'Thông Tin Liên Hệ & Tiệm' : 'Thông Tin Liên Hệ'}
+                  </div>
                   <div className="text-[10px] text-slate-500">Hotline: {settings.hotline} • Mở cửa 06:30 - 21:30</div>
                 </div>
               </div>
@@ -669,24 +694,35 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Thực Đơn</span>
             </button>
 
-            {/* 3. NÚT FAB TRUNG TÂM NỔI LÊN (THEO VAI TRÒ KHÁCH / QUẢN TRỊ) */}
+            {/* 3. NÚT FAB TRUNG TÂM NỔI LÊN (THEO VAI TRÒ & CHẾ ĐỘ WEB) */}
             <div className="min-w-0 flex-1 flex justify-center items-center h-full">
               {isAdmin ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleUserInteract();
-                    if (onOpenQrScanner) {
-                      onOpenQrScanner();
-                    } else {
-                      handleOrdersClick();
-                    }
-                  }}
-                  className="w-13 h-13 sm:w-14 sm:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-700 hover:from-teal-600 hover:to-emerald-600 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] md:shadow-[0_0_0_4px_rgba(255,255,255,0.95),0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
-                  title="Quét mã QR đơn hàng (Camera thực tế)"
-                >
-                  <ScanLine className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
-                </button>
+                featureFlags.canUseCart ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleUserInteract();
+                      if (onOpenQrScanner) {
+                        onOpenQrScanner();
+                      } else {
+                        handleOrdersClick();
+                      }
+                    }}
+                    className="w-13 h-13 sm:w-14 sm:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-700 hover:from-teal-600 hover:to-emerald-600 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] md:shadow-[0_0_0_4px_rgba(255,255,255,0.95),0_8px_20px_rgba(5,150,105,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                    title="Quét mã QR đơn hàng (Camera thực tế)"
+                  >
+                    <ScanLine className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleAdminQuickManage}
+                    className="w-13 h-13 sm:w-14 sm:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-amber-500 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(234,88,12,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                    title="Mở nhanh Quản lý Thực đơn"
+                  >
+                    <Store className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
+                  </button>
+                )
               ) : featureFlags.canUseCart ? (
                 <button
                   type="button"
@@ -704,16 +740,14 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   <QrCode className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
                 </button>
               ) : (
-                <a
-                  href={zaloHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleUserInteract}
-                  className="w-13 h-13 sm:w-14 sm:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-sky-500 via-blue-600 to-sky-600 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(2,132,199,0.45)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
-                  title="Tư vấn món ăn qua Zalo"
+                <button
+                  type="button"
+                  onClick={handleOpenSearch}
+                  className="w-13 h-13 sm:w-14 sm:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-amber-500 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(234,88,12,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                  title="Tìm kiếm món ngon"
                 >
-                  <PhoneCall className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
-                </a>
+                  <Search className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
+                </button>
               )}
             </div>
 
@@ -820,7 +854,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Thực Đơn</span>
             </button>
 
-            {/* 3. NÚT TRUNG TÂM NỔI LÊN (GUEST: Tra cứu đơn khi mở Giỏ hàng / Tư vấn Zalo khi Trưng bày) */}
+            {/* 3. NÚT TRUNG TÂM NỔI LÊN (GUEST: Tra cứu đơn khi mở Giỏ hàng / Tìm kiếm khi Trưng bày) */}
             <div className="min-w-0 flex-1 flex justify-center items-center h-full">
               {featureFlags.canUseCart ? (
               <button
@@ -841,16 +875,14 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 <PackageCheck className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
               </button>
               ) : (
-              <a
-                href={zaloHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleUserInteract}
-                className="w-13 h-13 sm:w-14 sm:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-sky-500 via-blue-600 to-sky-600 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(2,132,199,0.45)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
-                title="Liên hệ tư vấn qua Zalo"
+              <button
+                type="button"
+                onClick={handleOpenSearch}
+                className="w-13 h-13 sm:w-14 sm:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-amber-500 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(234,88,12,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
+                title="Tìm kiếm món ngon"
               >
-                <PhoneCall className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
-              </a>
+                <Search className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
+              </button>
               )}
             </div>
 

@@ -68,11 +68,11 @@ export const StoreCommitmentSection: React.FC = () => {
                 4
               </div>
               <h4 className="font-bold text-xs sm:text-sm text-slate-800">
-                {isCatalogue ? 'Trải nghiệm tại quán' : 'Ship nóng tận cửa'}
+                {isCatalogue ? 'Lưu Bộ sưu tập' : 'Ship nóng tận cửa'}
               </h4>
               <p className="text-slate-500 text-[10.5px] sm:text-[11px] leading-relaxed">
                 {isCatalogue
-                  ? 'Lưu món vào Bộ sưu tập hoặc ghé Bummi 105 Doãn Kế Thiện thưởng thức ngay.'
+                  ? 'Lưu món yêu thích vào Bộ sưu tập cá nhân hoặc nhắn Bummi để được tư vấn thực đơn.'
                   : 'Giao nhanh 20 - 35 phút, trao tận tay món ngon bốc khói nghi ngút.'}
               </p>
             </div>

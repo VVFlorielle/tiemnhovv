@@ -69,12 +69,12 @@ const SHOWCASE_FAQ_CHIPS = [
     a: 'Bummi cam kết 100% nguyên liệu tươi mới nhập trong ngày: thịt bò Mỹ, tôm mực tươi giòn, rau củ sạch đạt chuẩn an toàn vệ sinh thực phẩm!'
   },
   {
-    q: 'Lẩu mini mang về có gì đặc biệt?',
-    a: 'Mỗi set lẩu mini đều đầy đặn bò Mỹ, hải sản, rau nấm và nước dùng chua cay chuẩn vị Tomyum / Kim chi giòn ngọt.'
+    q: 'Lẩu mini có gì đặc biệt?',
+    a: 'Mỗi phần lẩu mini đều đầy đặn bò Mỹ, hải sản, rau nấm và nước dùng chua cay chuẩn vị Tomyum / Kim chi giòn ngọt.'
   },
   {
-    q: 'Địa chỉ quán ở đâu?',
-    a: 'Bummi tọa lạc tại 105 Doãn Kế Thiện, Cầu Giấy, Hà Nội. Quán mở cửa từ 09:00 đến 23:00 tất cả các ngày trong tuần. Bạn có thể bấm mục Liên Hệ để xem bản đồ chỉ đường nhé!'
+    q: 'Khu vực hỗ trợ ở đâu?',
+    a: 'Bummi hoạt động tại khu vực Quận Cầu Giấy, Hà Nội từ 09:00 đến 23:00 tất cả các ngày trong tuần. Bạn có thể bấm mục Liên Hệ để xem thông tin chi tiết nhé!'
   }
 ];
 
@@ -138,7 +138,7 @@ export const MascotAssistant: React.FC = () => {
       id: 'msg-1',
       sender: 'mascot',
       text: !featureFlags.canUseCart
-        ? 'Chào bạn nha! Mình là Bé Bếp Bummi 🍜 - Trợ lý của Bummi. Bạn cần mình giới thiệu món ngon, tư vấn cấp độ mỳ cay hay chỉ đường tới quán nè?'
+        ? 'Chào bạn nha! Mình là Bé Bếp Bummi 🍜 - Trợ lý của Bummi. Bạn cần mình giới thiệu món ngon, tư vấn cấp độ mỳ cay hay liên hệ hỗ trợ nè?'
         : 'Chào bạn nha! Mình là Bé Bếp Bummi 🍜 - Trợ lý của Bummi. Bạn cần mình gợi ý món ngon hot hit, chọn cấp độ mỳ cay hay thông tin ship nóng nè?',
       time: 'Vừa xong'
     }

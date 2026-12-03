@@ -56,7 +56,7 @@ export const AboutPage: React.FC = () => {
           </h1>
 
           <p className="text-xs sm:text-base text-slate-600 leading-relaxed text-center max-w-2xl mx-auto">
-            Tại khu vực <strong className="text-slate-900">{displayAddress}</strong>, {settings.name} là không gian sáng tạo hoa nghệ thuật cao cấp. Chúng mình tin rằng mỗi bông hoa đều mang một tần số cảm xúc riêng biệt, kết nối tâm giao và lưu giữ trọn vẹn những khoảnh khắc ngọt ngào nhất.
+            Tại khu vực <strong className="text-slate-900">{displayAddress}</strong>, {settings.name} là góc làm hoa thủ công nhỏ gọn và chỉn chu. Mỗi bó hoa đều được tự tay chọn lọc, phối màu tỉ mỉ để gửi trọn tâm ý của bạn trong những dịp quan trọng.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -70,7 +70,7 @@ export const AboutPage: React.FC = () => {
               onClick={() => setCurrentView('contact')}
               className="px-6 py-3 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs border border-emerald-300 shadow-sm transition-all cursor-pointer"
             >
-              {featureFlags.canUseCart ? 'Liên Hệ & Ghé Tiệm' : 'Liên Hệ Tư Vấn'}
+              Liên Hệ Tư Vấn
             </button>
           </div>
         </div>
@@ -84,10 +84,10 @@ export const AboutPage: React.FC = () => {
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Câu Chuyện Của V&V Florielle</h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Khởi nguồn từ niềm đam mê vô tận với vẻ đẹp tự nhiên của cỏ cây và hoa lá, V&V Florielle được thành lập với mong muốn mang nghệ thuật hoa đương đại đến gần hơn với nhịp sống thủ đô. Không chỉ đơn thuần là cắm hoa, chúng mình thiết kế từng tác phẩm bằng sự thấu hiểu câu chuyện và tâm ý của người gửi.
+            Khởi nguồn từ niềm yêu thích hoa lá và làm đồ thủ công tỉ mỉ, V&V Florielle được xây dựng như một tiệm hoa nhỏ gọn tại Hà Nội — nơi mỗi mẫu hoa được chăm chút cẩn thận theo đúng câu chuyện và mong muốn của người tặng.
           </p>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Dù là một bó hoa mừng sinh nhật giản dị, lẵng hoa khai trương sang trọng hồng phát hay bó hoa cưới tinh khôi trong ngày trọng đại, V&V Florielle luôn đặt trọn tâm huyết vào từng đường nét phối màu, giấy bọc và dải ruy băng lụa cao cấp.
+            Dù là một bó hoa mừng sinh nhật giản dị, lẵng hoa khai trương trang nhã hay bó hoa cưới tinh khôi trong ngày trọng đại, từng bông hoa, giấy gói và dải ruy băng đều được lựa chọn và phối màu hài hòa.
           </p>
         </div>
 
@@ -95,13 +95,13 @@ export const AboutPage: React.FC = () => {
           <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shadow-md">
             <Heart className="w-6 h-6" />
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Sứ Mệnh Nghệ Thuật & Giá Trị</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Tâm Huyết &amp; Giá Trị Cốt Lõi</h2>
           <div className="space-y-3 pt-1">
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-bold text-xs text-slate-800">Hoa Tuyển Chọn Đa Dạng (Hoa Tươi • Hoa Sáp • Hoa Lụa)</h4>
-                <p className="text-[11px] text-slate-500">Đa dạng lựa chọn: Hoa tươi loại 1 nhập mới mỗi sáng tại Hà Nội & nguồn hoa nhập khẩu cao cấp, cùng các dòng hoa sáp thơm nghệ thuật lưu hương 3-5 năm và hoa lụa cao cấp bền đẹp vĩnh cửu.</p>
+                <p className="text-[11px] text-slate-500">Đa dạng lựa chọn từ hoa tươi chọn mới mỗi sáng tại Hà Nội, hoa sáp thơm lưu hương bền lâu đến các mẫu hoa lụa tinh tế dễ bảo quản.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
@@ -193,7 +193,7 @@ export const AboutPage: React.FC = () => {
         <div className="space-y-2 max-w-lg text-center lg:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-900 text-xs font-bold border border-emerald-300/80 shadow-2xs">
             <MapPin className="w-3.5 h-3.5 text-emerald-700" />
-            <span>{featureFlags.canUseCart ? 'Ghé Thăm Tiệm Hoa Nghệ Thuật' : 'Thông Tin & Khu Vực Hà Nội'}</span>
+            <span>Thông Tin &amp; Khu Vực Hà Nội</span>
           </div>
           <h3 className="text-xl sm:text-3xl font-black tracking-tight text-emerald-950 font-serif">
             {displayAddress}
@@ -201,7 +201,7 @@ export const AboutPage: React.FC = () => {
           <p className="text-xs text-slate-600 leading-relaxed">
             {featureFlags.canUseCart ? (
               <>
-                Tiệm hoa mở cửa đón khách từ <strong className="text-emerald-900">06:30 đến 21:30</strong> hàng ngày. Kính mời bạn ghé thăm để tận mắt ngắm nhìn những đoá hoa thơm ngát và nhâm nhi tách trà cùng florist của tiệm!
+                Thời gian nhận hỗ trợ và làm hoa từ <strong className="text-emerald-900">06:30 đến 21:30</strong> hàng ngày tại khu vực Hà Nội. Bạn có thể chọn mẫu trực tiếp hoặc nhắn Zalo để V&amp;V Florielle tư vấn cụ thể nhé!
               </>
             ) : (
               <>

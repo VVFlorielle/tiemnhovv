@@ -75,7 +75,7 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
       </div>
       <div className="text-center">
         <h3 className="font-bold text-base text-slate-900 tracking-tight">
-          {featureFlags.canUseCart ? 'Cơ Sở Quán & Hotline Đặt Món' : 'Khu Vực & Hotline Tư Vấn Bummi'}
+          {featureFlags.canUseCart ? 'Bummi & Hotline Đặt Món' : 'Khu Vực & Hotline Tư Vấn Bummi'}
         </h3>
         <p className="text-xs text-slate-500 mt-1">Bummi hân hạnh được hỗ trợ bạn tại Hà Nội</p>
       </div>
@@ -83,7 +83,7 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
         <div className="space-y-1 pb-2 border-b border-slate-200">
           <div className="font-bold text-slate-900 flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-orange-500" />
-            {featureFlags.canUseCart ? 'Cơ Sở Cầu Giấy (Điểm hẹn giới trẻ)' : 'Khu vực Cầu Giấy, Hà Nội'}
+            {featureFlags.canUseCart ? 'Bummi Khu Vực Cầu Giấy' : 'Khu vực Cầu Giấy, Hà Nội'}
           </div>
           <p className="text-slate-600 text-xs font-medium">
             {featureFlags.canUseCart ? settings.address : 'Quận Cầu Giấy, TP. Hà Nội'}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { useStore } from './context/StoreContext';
 import { Header } from './components/Header';
 import { MarqueeBanner } from './components/MarqueeBanner';
@@ -8,23 +8,10 @@ import { CatalogPage } from './pages/CatalogPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { CarePage } from './pages/CarePage';
-import { CustomerPortal } from './pages/CustomerPortal';
-import { AdminPortal } from './pages/AdminPortal';
-import { OwnerPortal } from './pages/OwnerPortal';
-import { ManagementHeader } from './components/management/ManagementHeader';
-import { ManagementBottomDock } from './components/management/ManagementBottomDock';
-import { AdminWeatherAssistant } from './components/management/AdminWeatherAssistant';
-import { QrScannerModal } from './components/management/QrScannerModal';
-import { AdminLockScreenModal } from './components/management/AdminLockScreenModal';
 import { ProductDetailModal } from './components/ProductDetailModal';
-import { CartDrawer } from './components/CartDrawer';
 import { AuthModal } from './components/AuthModal';
-import { CustomerReviewModal } from './components/CustomerReviewModal';
-import { OrderLookupModal } from './components/OrderLookupModal';
-import { CustomerOrderQrModal } from './components/CustomerOrderQrModal';
 import { MobileBottomDock } from './components/MobileBottomDock';
 import { FloatingContactWidget } from './components/FloatingContactWidget';
-import { FloatingCartWidget } from './components/FloatingCartWidget';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { MascotAssistant } from './components/MascotAssistant';
 import { SmartFloatingSwitcher } from './components/SmartFloatingSwitcher';
@@ -32,7 +19,22 @@ import { InfoPopups, PopupType } from './components/InfoPopups';
 import { GlobalInAppToast } from './components/GlobalInAppToast';
 import { useBodyScrollLock } from './utils/scrollLock';
 import { useResponsiveLayout } from './utils/responsiveLayout';
+import { lazyRetry } from './utils/lazyRetry';
 import { CheckCircle2, AlertCircle, Info } from 'lucide-react';
+
+const CustomerPortal = lazyRetry(() => import('./pages/CustomerPortal').then((m) => ({ default: m.CustomerPortal })), 'customer-portal-f');
+const AdminPortal = lazyRetry(() => import('./pages/AdminPortal').then((m) => ({ default: m.AdminPortal })), 'admin-portal-f');
+const OwnerPortal = lazyRetry(() => import('./pages/OwnerPortal').then((m) => ({ default: m.OwnerPortal })), 'owner-portal-f');
+const ManagementHeader = lazyRetry(() => import('./components/management/ManagementHeader').then((m) => ({ default: m.ManagementHeader })), 'mgmt-header-f');
+const ManagementBottomDock = lazyRetry(() => import('./components/management/ManagementBottomDock').then((m) => ({ default: m.ManagementBottomDock })), 'mgmt-dock-f');
+const AdminWeatherAssistant = lazyRetry(() => import('./components/management/AdminWeatherAssistant').then((m) => ({ default: m.AdminWeatherAssistant })), 'mgmt-weather-f');
+const QrScannerModal = lazyRetry(() => import('./components/management/QrScannerModal').then((m) => ({ default: m.QrScannerModal })), 'qr-scanner-f');
+const AdminLockScreenModal = lazyRetry(() => import('./components/management/AdminLockScreenModal').then((m) => ({ default: m.AdminLockScreenModal })), 'lock-screen-f');
+const CartDrawer = lazyRetry(() => import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer })), 'cart-drawer-f');
+const FloatingCartWidget = lazyRetry(() => import('./components/FloatingCartWidget').then((m) => ({ default: m.FloatingCartWidget })), 'floating-cart-f');
+const CustomerReviewModal = lazyRetry(() => import('./components/CustomerReviewModal').then((m) => ({ default: m.CustomerReviewModal })), 'review-modal-f');
+const OrderLookupModal = lazyRetry(() => import('./components/OrderLookupModal').then((m) => ({ default: m.OrderLookupModal })), 'order-lookup-f');
+const CustomerOrderQrModal = lazyRetry(() => import('./components/CustomerOrderQrModal').then((m) => ({ default: m.CustomerOrderQrModal })), 'customer-qr-f');
 
 export const AppContent: React.FC = () => {
   useResponsiveLayout();
@@ -134,10 +136,12 @@ export const AppContent: React.FC = () => {
           isAnyModalOpen ? 'opacity-0 pointer-events-none -translate-y-2' : 'opacity-100'
         }`}>
           <div className="pointer-events-auto">
-            <ManagementHeader
-              role={currentView === 'owner' ? 'owner' : 'admin'}
-              onNavigateTab={(tab) => setActiveAdminTab(tab)}
-            />
+            <Suspense fallback={null}>
+              <ManagementHeader
+                role={currentView === 'owner' ? 'owner' : 'admin'}
+                onNavigateTab={(tab) => setActiveAdminTab(tab)}
+              />
+            </Suspense>
           </div>
         </div>
       ) : !isManagementView ? (
@@ -155,14 +159,16 @@ export const AppContent: React.FC = () => {
 
       {/* Active View (Clean dedicated layout for management; spacious top padding for homepage hero & subpages so fixed Header & Marquee never overlap or tuck underneath) */}
       <main className={`flex-1 ${isManagementView ? (isAdmin ? 'pt-[68px] sm:pt-[84px] pb-8' : 'py-8 flex items-center') : currentView === 'store' ? 'pt-[118px] sm:pt-32 pb-2' : 'pt-[124px] sm:pt-[156px] pb-2'}`}>
-        {currentView === 'store' && <PublicStore />}
-        {currentView === 'catalog' && <CatalogPage />}
-        {currentView === 'about' && <AboutPage />}
-        {currentView === 'contact' && <ContactPage />}
-        {currentView === 'care' && <CarePage />}
-        {currentView === 'customer' && (featureFlags.canUseAccounts ? <CustomerPortal /> : <PublicStore />)}
-        {currentView === 'admin' && <AdminPortal />}
-        {currentView === 'owner' && <OwnerPortal />}
+        <Suspense fallback={<div className="container py-16 text-center text-xs font-semibold text-slate-400">Đang tải...</div>}>
+          {currentView === 'store' && <PublicStore />}
+          {currentView === 'catalog' && <CatalogPage />}
+          {currentView === 'about' && <AboutPage />}
+          {currentView === 'contact' && <ContactPage />}
+          {currentView === 'care' && <CarePage />}
+          {currentView === 'customer' && (featureFlags.canUseAccounts ? <CustomerPortal /> : <PublicStore />)}
+          {currentView === 'admin' && <AdminPortal />}
+          {currentView === 'owner' && <OwnerPortal />}
+        </Suspense>
       </main>
 
       {/* Customer-Only Elements (Hidden during Management Mode for 100% focus and zero overlap) */}
@@ -189,7 +195,11 @@ export const AppContent: React.FC = () => {
               <FloatingContactWidget />
 
               {/* Floating Draggable Cart Widget (Bottom Right) */}
-              {featureFlags.canUseCart && <FloatingCartWidget />}
+              {featureFlags.canUseCart && (
+                <Suspense fallback={null}>
+                  <FloatingCartWidget />
+                </Suspense>
+              )}
 
               {/* Floating AI Mascot Assistant (Left Side) */}
               {featureFlags.canUseAiAssistant && <MascotAssistant />}
@@ -203,49 +213,71 @@ export const AppContent: React.FC = () => {
 
       {/* Modals & Overlays */}
       <ProductDetailModal />
-      {featureFlags.canUseCart && <CartDrawer />}
+      {featureFlags.canUseCart && (
+        <Suspense fallback={null}>
+          <CartDrawer />
+        </Suspense>
+      )}
       <AuthModal />
-      <CustomerReviewModal />
+      {featureFlags.canUseCart && (
+        <Suspense fallback={null}>
+          <CustomerReviewModal />
+        </Suspense>
+      )}
       <InfoPopups activePopup={activePopup} onClose={() => setActivePopup(null)} />
 
       {/* Management Bottom Dock (Mobile Only when logged in as Admin/Owner - Desktop uses Top Navbar) */}
       {isAdmin && (
-        <ManagementBottomDock
-          role={activeAdminUser === 'admin' ? 'admin' : 'owner'}
-          activeTab={activeAdminTab}
-          onSelectTab={(tab) => setActiveAdminTab(tab)}
-          pendingOrdersCount={pendingDepositOrdersCount}
-          productsCount={products.length}
-          onOpenQrScanner={() => setIsQrScannerOpen(true)}
-        />
+        <Suspense fallback={null}>
+          <ManagementBottomDock
+            role={activeAdminUser === 'admin' ? 'admin' : 'owner'}
+            activeTab={activeAdminTab}
+            onSelectTab={(tab) => setActiveAdminTab(tab)}
+            pendingOrdersCount={pendingDepositOrdersCount}
+            productsCount={products.length}
+            onOpenQrScanner={() => setIsQrScannerOpen(true)}
+          />
+        </Suspense>
       )}
 
       {/* Floating Admin Weather & Mascot Assistant (Management View Only) */}
-      {isManagementView && <AdminWeatherAssistant />}
+      {isManagementView && isAdmin && (
+        <Suspense fallback={null}>
+          <AdminWeatherAssistant />
+        </Suspense>
+      )}
 
       {/* Global QR Scanner Modal for Admin & Owner */}
-      <QrScannerModal
-        isOpen={isQrScannerOpen && Boolean(isAdmin)}
-        onClose={() => setIsQrScannerOpen(false)}
-        orders={orders}
-        onCompleteOrder={completeOrder}
-      />
+      {isAdmin && (
+        <Suspense fallback={null}>
+          <QrScannerModal
+            isOpen={isQrScannerOpen && Boolean(isAdmin)}
+            onClose={() => setIsQrScannerOpen(false)}
+            orders={orders}
+            onCompleteOrder={completeOrder}
+          />
+        </Suspense>
+      )}
 
       {/* Guest Order Lookup Modal */}
       {featureFlags.canUseCart && (
-      <OrderLookupModal
-        isOpen={isOrderLookupOpen}
-        onClose={() => setIsOrderLookupOpen(false)}
-      />
+        <Suspense fallback={null}>
+          <OrderLookupModal
+            isOpen={isOrderLookupOpen}
+            onClose={() => setIsOrderLookupOpen(false)}
+          />
+        </Suspense>
       )}
 
       {/* Customer QR Delivery & Point Claim Modal */}
       {featureFlags.canUseCart && (
-      <CustomerOrderQrModal
-        isOpen={isCustomerQrOpen}
-        onClose={() => setIsCustomerQrOpen(false)}
-        onOpenReviewModal={() => setIsReviewModalOpen(true)}
-      />
+        <Suspense fallback={null}>
+          <CustomerOrderQrModal
+            isOpen={isCustomerQrOpen}
+            onClose={() => setIsCustomerQrOpen(false)}
+            onOpenReviewModal={() => setIsReviewModalOpen(true)}
+          />
+        </Suspense>
       )}
 
       {/* Global Scroll-to-top Floating Button (Storefront & Management) */}
@@ -255,7 +287,11 @@ export const AppContent: React.FC = () => {
       <GlobalInAppToast />
 
       {/* Global Auto-Lock Screen on 30-min Inactivity (Mounted at root with 0 top gaps) */}
-      <AdminLockScreenModal />
+      {isAdmin && (
+        <Suspense fallback={null}>
+          <AdminLockScreenModal />
+        </Suspense>
+      )}
     </div>
   );
 };

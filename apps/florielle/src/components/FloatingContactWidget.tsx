@@ -377,7 +377,7 @@ export const FloatingContactWidget: React.FC = () => {
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="text-[12px] font-bold text-slate-900">
-                        {featureFlags.canUseCart ? 'Ghé Thăm Showroom' : 'Khu Vực Hà Nội'}
+                        {featureFlags.canUseCart ? 'Tiệm Hoa V&V Florielle' : 'Khu Vực Hà Nội'}
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-700 font-semibold truncate">
@@ -390,12 +390,12 @@ export const FloatingContactWidget: React.FC = () => {
                   </div>
                 </div>
                 <a
-                  href={`https://maps.google.com/?q=${encodeURIComponent(settings.address || '105 Doãn Kế Thiện Cầu Giấy Hà Nội')}`}
+                  href={featureFlags.canUseCart ? `https://maps.google.com/?q=${encodeURIComponent(settings.address || 'Quận Cầu Giấy, TP. Hà Nội')}` : 'https://maps.google.com/?q=Cau+Giay,+Ha+Noi'}
                   target="_blank"
                   rel="noreferrer"
                   className="px-2.5 py-1.5 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 text-[11px] font-extrabold flex items-center gap-1 shadow-sm transition-all shrink-0"
                 >
-                  <span>Chỉ đường</span>
+                  <span>{featureFlags.canUseCart ? 'Chỉ đường' : 'Bản đồ'}</span>
                 </a>
               </div>
             </div>

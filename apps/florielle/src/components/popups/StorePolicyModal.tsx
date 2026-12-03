@@ -95,10 +95,10 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
                 • <strong>Đặc thù hoa tươi cao cấp:</strong> Hoa tươi là sản phẩm chế tác thủ công theo yêu cầu (custom-made), có vòng đời ngắn và được nhập mới mỗi ngày.
               </p>
               <p>
-                • <strong>Cam kết xuất kho &amp; cắm hoa:</strong> Ngay sau khi quý khách xác nhận đặt hàng, tiệm tiến hành cắt tỉa các cành hoa thượng hạng và nghệ nhân Florist bắt đầu cắm riêng cho quý khách.
+                • <strong>Cam kết chuẩn bị hoa tươi:</strong> Ngay sau khi bạn xác nhận đặt hoa, V&amp;V Florielle tiến hành cắt tỉa hoa mới và làm riêng từng mẫu theo yêu cầu.
               </p>
               <p>
-                • Khoản cọc <strong>50% giá trị đơn hàng</strong> là cam kết bảo đảm chi phí nguyên vật liệu tươi sống và công cắm hoa của nghệ nhân.
+                • Khoản cọc <strong>50% giá trị đơn hàng</strong> là cam kết bảo đảm chi phí nguyên vật liệu hoa tươi và công chuẩn bị mẫu.
               </p>
             </div>
           </div>
@@ -161,7 +161,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
               </p>
               <div className="p-2.5 rounded-xl bg-white/90 border border-amber-200 space-y-1 text-[11.5px]">
                 <p>
-                  • <strong>Bảo quản lưu kho:</strong> Mẫu hoa sẽ được Shipper mang quay trở lại bảo quản tại phòng lạnh showroom V&amp;V Florielle trong thời gian <strong>12 - 24 giờ</strong>.
+                  • <strong>Bảo quản tạm thời:</strong> Mẫu hoa sẽ được mang về bảo quản cẩn thận tại khu vực mát của V&amp;V Florielle trong thời gian <strong>12 - 24 giờ</strong>.
                 </p>
                 <p>
                   • <strong>Yêu cầu giao lại:</strong> Nếu quý khách đổi khung giờ hoặc giao lại, quý khách vui lòng <strong>thanh toán thêm phí vận chuyển phát sinh</strong> cho lượt giao thứ 2 của tài xế.

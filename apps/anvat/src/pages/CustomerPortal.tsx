@@ -51,9 +51,28 @@ export const CustomerPortal: React.FC = () => {
     showToast
   } = useStore();
 
-  const [activeTab, setActiveTab] = useState<'orders' | 'collection' | 'rewards' | 'privacy'>(
-    featureFlags.canUseCart ? 'orders' : featureFlags.canUseCollection ? 'collection' : 'privacy'
-  );
+  const [activeTab, setActiveTab] = useState<'orders' | 'collection' | 'rewards' | 'privacy'>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const target = window.sessionStorage.getItem('vv_customer_target_tab');
+        if (target === 'collection' && featureFlags.canUseCollection) {
+          window.sessionStorage.removeItem('vv_customer_target_tab');
+          return 'collection';
+        }
+      } catch {}
+    }
+    return featureFlags.canUseCart ? 'orders' : featureFlags.canUseCollection ? 'collection' : 'privacy';
+  });
+
+  useEffect(() => {
+    const handleOpenCollectionTab = () => {
+      if (featureFlags.canUseCollection) {
+        setActiveTab('collection');
+      }
+    };
+    window.addEventListener('vv-open-customer-collection', handleOpenCollectionTab);
+    return () => window.removeEventListener('vv-open-customer-collection', handleOpenCollectionTab);
+  }, [featureFlags.canUseCollection]);
 
   useEffect(() => {
     if (activeTab === 'orders' && !featureFlags.canUseCart) {

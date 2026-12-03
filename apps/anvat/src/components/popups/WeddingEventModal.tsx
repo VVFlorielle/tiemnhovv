@@ -62,11 +62,11 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
 
             <div className="p-2.5 rounded-xl bg-white/90 border border-orange-100 space-y-1 shadow-2xs">
               <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>🎉 Hỗ Trợ Đặt Bàn Điều Hòa Tại Quán</span>
-                <span className="text-[11px] text-orange-700 font-extrabold">Miễn phí giữ chỗ</span>
+                <span>🎉 Combo Gọn Nhẹ Cho Buổi Tụ Tập</span>
+                <span className="text-[11px] text-orange-700 font-extrabold">Chuẩn bị riêng</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
-                Quán có không gian điều hòa mát mẻ, âm nhạc sôi động và bàn dài cho nhóm bạn tha hồ check-in và chụp ảnh kỷ niệm.
+                Đóng hộp sạch sẽ, chia phần gọn gàng tiện mang đi tụ tập bạn bè, dã ngoại hoặc sinh nhật ấm cúng.
               </p>
             </div>
           </div>

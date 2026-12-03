@@ -125,6 +125,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
 
   const [businessOwnerInfo, setBusinessOwnerInfo] = useState(settings.businessOwnerInfo || '');
   const [bctVerifiedBadgeUrl, setBctVerifiedBadgeUrl] = useState(settings.bctVerifiedBadgeUrl || '');
+  const [pendingModeConfirm, setPendingModeConfirm] = useState<'CATALOGUE' | 'COMMERCE' | null>(null);
 
   const isCatalogue = featureFlags.isCatalogueMode;
 
@@ -144,7 +145,17 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
     }
   };
 
-  const handleSwitchMode = (targetMode: 'CATALOGUE' | 'COMMERCE') => {
+  const requestSwitchMode = (targetMode: 'CATALOGUE' | 'COMMERCE') => {
+    if ((targetMode === 'CATALOGUE' && isCatalogue) || (targetMode === 'COMMERCE' && !isCatalogue)) {
+      return;
+    }
+    setPendingModeConfirm(targetMode);
+  };
+
+  const confirmSwitchMode = () => {
+    if (!pendingModeConfirm) return;
+    const targetMode = pendingModeConfirm;
+    setPendingModeConfirm(null);
     if (targetMode === 'CATALOGUE') {
       updateSettings({
         siteComplianceMode: 'CATALOGUE',
@@ -297,7 +308,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
           {/* Nút Trưng Bày */}
           <button
             type="button"
-            onClick={() => handleSwitchMode('CATALOGUE')}
+            onClick={() => requestSwitchMode('CATALOGUE')}
             className={`text-left p-5 rounded-2xl border-2 transition-all flex flex-col justify-between gap-4 ${
               isCatalogue
                 ? 'border-emerald-500 bg-emerald-50/70 shadow-md ring-4 ring-emerald-500/10'
@@ -334,7 +345,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
           {/* Nút Bán Hàng Đầy Đủ */}
           <button
             type="button"
-            onClick={() => handleSwitchMode('COMMERCE')}
+            onClick={() => requestSwitchMode('COMMERCE')}
             className={`text-left p-5 rounded-2xl border-2 transition-all flex flex-col justify-between gap-4 ${
               !isCatalogue
                 ? 'border-rose-500 bg-rose-50/60 shadow-md ring-4 ring-rose-500/10'
@@ -569,6 +580,64 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
               </button>
             </div>
           </form>
+        </div>
+      )}
+
+      {/* Modal xác nhận chuyển chế độ web */}
+      {pendingModeConfirm && (
+        <div
+          className="fixed inset-0 z-[100000] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setPendingModeConfirm(null)}
+        >
+          <div
+            className="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 animate-in zoom-in-95 duration-150"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3">
+              <div
+                className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
+                  pendingModeConfirm === 'CATALOGUE'
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : 'bg-rose-100 text-rose-700'
+                }`}
+              >
+                <AlertTriangle className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="font-extrabold text-base text-slate-900">
+                  {pendingModeConfirm === 'CATALOGUE'
+                    ? 'Xác nhận chuyển sang Chế Độ Trưng Bày?'
+                    : 'Xác nhận bật Chế Độ Bán Hàng Đầy Đủ?'}
+                </h4>
+                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  {pendingModeConfirm === 'CATALOGUE'
+                    ? 'Web sẽ ẩn toàn bộ Giỏ hàng, Đặt đơn, Thanh toán VietQR, Voucher, Sale, Đánh giá khách hàng và chi tiết địa chỉ giao hàng trên mọi thiết bị đang truy cập.'
+                    : 'Web sẽ mở lại toàn bộ tính năng Giỏ hàng, Đặt đơn, Thanh toán VietQR, Voucher, Sale và Đánh giá khách hàng công khai trên website.'}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+              <button
+                type="button"
+                onClick={() => setPendingModeConfirm(null)}
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+              >
+                Hủy bỏ
+              </button>
+              <button
+                type="button"
+                onClick={confirmSwitchMode}
+                className={`px-4 py-2 rounded-xl text-white text-xs font-bold shadow-sm transition-colors cursor-pointer ${
+                  pendingModeConfirm === 'CATALOGUE'
+                    ? 'bg-emerald-600 hover:bg-emerald-700'
+                    : 'bg-rose-600 hover:bg-rose-700'
+                }`}
+              >
+                {pendingModeConfirm === 'CATALOGUE' ? 'Xác nhận Trưng bày' : 'Xác nhận Bán hàng'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

@@ -2004,7 +2004,7 @@ export const INITIAL_REVIEWS: CustomerReview[] = [
     createdAt: '01/10/2026',
     status: 'APPROVED',
     isPinned: false,
-    adminReply: 'Cảm ơn anh Thế Anh đã luôn tin tưởng gu nghệ thuật của đội ngũ Florist V&V Florielle ạ!',
+    adminReply: 'Cảm ơn anh Thế Anh đã luôn tin tưởng gu thẩm mỹ của V&V Florielle ạ!',
     adminRepliedAt: '01/10/2026',
     source: 'CUSTOMER_WEB'
   }

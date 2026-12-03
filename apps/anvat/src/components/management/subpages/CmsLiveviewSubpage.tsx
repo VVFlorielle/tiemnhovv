@@ -165,14 +165,14 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
     badge: 'CÂU CHUYỆN THƯƠNG HIỆU',
     title: 'Bummi - Hương Vị Đậm Đà Khó Quên',
     subtitle: 'Từng món ăn được chế biến nóng hổi, nguyên liệu tươi sạch, trọn vẹn hương vị ăn vặt giới trẻ',
-    floristBadge: 'ĐỘI NGŨ ĐẦU BẾP',
-    floristTitle: 'Bếp Trưởng Tâm Huyết',
-    floristSubtitle: 'Chế biến theo công thức độc quyền, sốt cay tê kích thích vị giác'
+    floristBadge: 'TÂM HUYẾT BẾP NHỎ',
+    floristTitle: 'Chế Biến Tỉ Mỉ Từng Phần',
+    floristSubtitle: 'Tự tay chuẩn bị nguyên liệu sạch mỗi ngày, nước sốt đậm đà chuẩn vị'
   });
 
   const [draftContact, setDraftContact] = useState({
     badge: 'KẾT NỐI VỚI BUMMI',
-    title: 'Cửa Hàng Ăn Vặt & Bếp Giao Nóng Hỏa Tốc',
+    title: 'Bummi - Lẩu, Mỳ Cay & Ăn Vặt Hà Nội',
     hotline: '0906.721.442',
     address: '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội',
     openingHours: '09:00 - 23:00 (Mở cửa tất cả các ngày)',
@@ -783,7 +783,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="aboutFlorist"
-              label="Đội Ngũ Bếp Trưởng (Bấm để sửa)"
+              label="Tâm Huyết Bếp Nhỏ (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
                 <span className="text-xs font-bold text-emerald-800 uppercase">
@@ -802,7 +802,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="contactHotline"
-              label="Hotline Đặt Món & Quán Ăn (Bấm để sửa)"
+              label="Hotline & Thông Tin Bummi (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
                 <span className="text-xs font-bold text-sky-700 uppercase">
@@ -825,7 +825,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="contactMap"
-              label="Bản Đồ Showroom & Chỉ Đường (Bấm để sửa)"
+              label="Bản Đồ Khu Vực & Chỉ Đường (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-slate-900 text-white space-y-2">
                 <h4 className="font-bold text-sm">Vị Trí Cửa Hàng Trên Bản Đồ</h4>
@@ -1236,9 +1236,9 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               />
             </div>
             <div className="pt-2 border-t border-slate-200 space-y-3">
-              <span className="text-[11px] font-bold uppercase text-emerald-800">Khối Đội Ngũ Bếp Trưởng</span>
+              <span className="text-[11px] font-bold uppercase text-emerald-800">Khối Tâm Huyết Bếp Nhỏ</span>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Tiêu đề bếp trưởng</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Tiêu đề chế biến</label>
                 <input
                   type="text"
                   value={draftAbout.floristTitle}
@@ -1273,7 +1273,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Địa chỉ showroom</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Địa chỉ / Khu vực</label>
               <input
                 type="text"
                 value={draftContact.address}

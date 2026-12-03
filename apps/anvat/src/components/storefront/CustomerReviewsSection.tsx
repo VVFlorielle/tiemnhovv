@@ -204,8 +204,8 @@ export const CustomerReviewsSection: React.FC = () => {
             ?
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            100% đánh giá minh bạch từ thực khách đã trực tiếp đặt và thưởng thức món ăn nóng hổi tại quán.
-            Mỗi lời khen là nguồn động lực to lớn để đầu bếp và đội ngũ hoàn thiện từng món ăn trao tay.
+            Tổng hợp đánh giá thực tế từ khách hàng đã thưởng thức món ăn của Bummi.
+            Mỗi lời khen là nguồn động lực để Bummi chăm chút từng phần ăn chỉn chu hơn mỗi ngày.
           </p>
         </div>
 

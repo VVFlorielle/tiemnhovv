@@ -55,26 +55,26 @@ const FAQ_CHIPS = [
   },
   {
     q: 'Địa chỉ tiệm hoa ở đâu?',
-    a: 'Tiệm Hoa V&V Florielle mở cửa đón khách từ 06:30 đến 21:30 tất cả các ngày trong tuần. Bạn có thể ghé mục Liên Hệ để xem vị trí Showroom trên bản đồ chỉ đường nhé!'
+    a: 'Tiệm Hoa V&V Florielle mở cửa từ 06:30 đến 21:30 tất cả các ngày trong tuần tại khu vực Quận Cầu Giấy, TP. Hà Nội. Bạn có thể bấm mục Liên Hệ để nhắn Zalo hoặc gọi Hotline nhé!'
   }
 ];
 
 const SHOWCASE_FAQ_CHIPS = [
   {
     q: 'Chất lượng hoa tại tiệm thế nào?',
-    a: 'V&V Florielle tuyển chọn hoa tươi loại 1 nhập mới mỗi sáng tại Hà Nội & hoa ngoại nhập khẩu, cùng các dòng hoa sáp thơm nghệ thuật lưu hương 3-5 năm và hoa lụa cao cấp tinh tế.'
+    a: 'V&V Florielle tuyển chọn hoa tươi loại 1 mỗi sáng tại Hà Nội, cùng các dòng hoa sáp thơm lưu hương bền lâu và hoa lụa tinh tế.'
   },
   {
     q: 'Hoa thiết kế theo yêu cầu?',
-    a: 'Tiệm nhận tư vấn và phối hoa theo tone màu, dịp tặng và ngân sách riêng. Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc nhắn Zalo để Florist tư vấn chi tiết nha! 🌸'
+    a: 'Tiệm nhận tư vấn và phối hoa theo tone màu, dịp tặng và ngân sách riêng. Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc nhắn Zalo để được tư vấn chi tiết nha! 🌸'
   },
   {
     q: 'Bộ sưu tập yêu thích dùng thế nào?',
     a: 'Bạn chỉ cần bấm nút "Bộ sưu tập" trên từng mẫu hoa để lưu lại trong Tài khoản của mình và xem lại bất cứ lúc nào.'
   },
   {
-    q: 'Địa chỉ tiệm hoa ở đâu?',
-    a: 'Tiệm Hoa V&V Florielle mở cửa đón khách từ 06:30 đến 21:30 tất cả các ngày trong tuần. Bạn có thể ghé mục Liên Hệ để xem vị trí Showroom trên bản đồ chỉ đường nhé!'
+    q: 'Khu vực hỗ trợ ở đâu?',
+    a: 'V&V Florielle hỗ trợ tư vấn mẫu hoa từ 06:30 đến 21:30 tất cả các ngày trong tuần tại khu vực Quận Cầu Giấy, Hà Nội. Bạn có thể xem thông tin tại mục Liên Hệ nhé!'
   }
 ];
 
@@ -139,7 +139,7 @@ export const MascotAssistant: React.FC = () => {
       id: 'msg-1',
       sender: 'mascot',
       text: !featureFlags.canUseCart
-        ? 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, ý nghĩa hoa hay thông tin Showroom nè?'
+        ? 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, ý nghĩa hoa hay liên hệ hỗ trợ nè?'
         : 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, thời gian giao hàng hay chính sách cọc đơn nè?',
       time: 'Vừa xong'
     }
@@ -399,7 +399,7 @@ export const MascotAssistant: React.FC = () => {
           replyText = `Hotline và Zalo tư vấn 24/7 của tiệm là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để Florist hỗ trợ thiết kế mẫu riêng nha!`;
         } else {
           replyText = isShowcaseMode
-            ? `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc liên hệ Showroom qua Hotline: ${settings.hotline} để được tư vấn thêm nha! 💕`
+            ? `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Bạn có thể lưu mẫu yêu thích vào Bộ sưu tập hoặc liên hệ qua Hotline: ${settings.hotline} để được tư vấn thêm nha! 💕`
             : `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Tiệm Hoa V&V Florielle luôn sẵn sàng hỗ trợ bạn giao hoa tươi hỏa tốc và tư vấn mẫu riêng qua Hotline: ${settings.hotline} nha! 💕`;
         }
       }

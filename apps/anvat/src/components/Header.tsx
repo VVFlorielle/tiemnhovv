@@ -125,6 +125,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
     return () => clearTimeout(timer);
   }, [isMobileSearchOpen, localSearch]);
 
+  // Trigger Mobile Search Overlay from MobileBottomDock center Search button
+  useEffect(() => {
+    const handleOpenSearchFromDock = () => {
+      setIsCategoryMenuOpen(false);
+      setIsServiceMenuOpen(false);
+      setIsNotificationHubOpen(false);
+      setIsAccountPopoverOpen(false);
+      setIsMobileSearchOpen(true);
+    };
+    window.addEventListener('vv-open-header-search', handleOpenSearchFromDock);
+    return () => window.removeEventListener('vv-open-header-search', handleOpenSearchFromDock);
+  }, []);
+
   // Auto-close Notification Hub after 5s idle
   useEffect(() => {
     if (!isNotificationHubOpen) return;
@@ -971,7 +984,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   ? 'text-orange-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                   : 'text-slate-700 hover:text-orange-700 hover:bg-white/40'
               }`}
-              title="Thông tin liên hệ & bản đồ cơ sở"
+              title={featureFlags.canUseCart ? 'Thông tin liên hệ Bummi' : 'Liên hệ tư vấn'}
             >
               <img src="/bummi/icons/icon-contact-3d.png" alt="Liên hệ" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden lg:inline">Liên Hệ</span>

@@ -64,17 +64,17 @@ export const ContactPage: React.FC = () => {
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl text-center mx-auto">
             {featureFlags.canUseCart
-              ? 'Chúng mình luôn sẵn lòng lắng nghe và tư vấn mẫu hoa phù hợp nhất cho bạn. Ghé trực tiếp cửa hàng hoặc gửi lời nhắn để florist hỗ trợ ngay nhé!'
-              : 'Chúng mình luôn sẵn lòng lắng nghe và tư vấn mẫu hoa phù hợp nhất cho bạn. Hãy liên hệ Hotline/Zalo hoặc gửi lời nhắn để florist hỗ trợ ngay nhé!'}
+              ? 'V&V Florielle luôn sẵn lòng lắng nghe và tư vấn mẫu hoa phù hợp nhất cho bạn. Liên hệ qua Hotline/Zalo hoặc gửi lời nhắn để được hỗ trợ ngay nhé!'
+              : 'V&V Florielle luôn sẵn lòng lắng nghe và tư vấn mẫu hoa phù hợp nhất cho bạn. Liên hệ qua Hotline/Zalo hoặc gửi lời nhắn bên dưới nhé!'}
           </p>
         </div>
       </div>
 
       {/* 2. THREE MAIN BLOCKS IN 2 ROWS (HÀNG 1: THÔNG TIN TIỆM + BẢN ĐỒ | HÀNG 2: GỬI LỜI NHẮN) */}
       <div className="space-y-4 sm:space-y-5">
-        {/* HÀNG 1: 2 KHỐI SONG SONG CÂN ĐỐI (THÔNG TIN CỬA HÀNG & BẢN ĐỒ CHỈ ĐƯỜNG) */}
+        {/* HÀNG 1: 2 KHỐI SONG SONG CÂN ĐỐI */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-          {/* KHỐI 1: THÔNG TIN CỬA HÀNG */}
+          {/* KHỐI 1: THÔNG TIN TIỆM HOA */}
           <div className="glass-panel p-5 sm:p-6 rounded-[28px] border border-emerald-200/70 shadow-sm flex flex-col justify-between space-y-4">
             <div>
               <div className="flex items-center gap-2 mb-3 pb-2.5 border-b border-slate-100">
@@ -83,10 +83,10 @@ export const ContactPage: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
-                    {featureFlags.canUseCart ? 'Thông Tin Cửa Hàng' : 'Thông Tin V&V Florielle'}
+                    Thông Tin V&amp;V Florielle
                   </h3>
                   <p className="text-[10.5px] text-slate-400">
-                    {featureFlags.canUseCart ? 'Trụ sở tiệm hoa tươi V&V Florielle' : 'Nghệ thuật hoa thiết kế tại Hà Nội'}
+                    {featureFlags.canUseCart ? 'Tiệm hoa tươi thủ công V&V Florielle' : 'Hoa thiết kế thủ công tại Hà Nội'}
                   </p>
                 </div>
               </div>
@@ -96,7 +96,7 @@ export const ContactPage: React.FC = () => {
                   <MapPin className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">
-                      {featureFlags.canUseCart ? 'Địa chỉ tiệm hoa:' : 'Khu vực phục vụ:'}
+                      Khu vực phục vụ:
                     </strong>
                     <span className="text-slate-600 leading-relaxed font-medium">
                       {featureFlags.canUseCart ? (settings.address || 'Quận Cầu Giấy, TP. Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
@@ -208,7 +208,7 @@ export const ContactPage: React.FC = () => {
             <div className="pt-1">
               <p className="text-[11px] text-slate-500 text-center font-medium">
                 {featureFlags.canUseCart
-                  ? '📍 Vị trí mặt đường thuận tiện xe máy và ô tô đậu đỗ lấy hoa'
+                  ? '📍 Phục vụ giao hoa khu vực Quận Cầu Giấy & nội thành Hà Nội'
                   : '📍 Phục vụ tư vấn tại khu vực Quận Cầu Giấy & Hà Nội'}
               </p>
             </div>

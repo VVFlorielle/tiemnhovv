@@ -50,8 +50,8 @@ export const StoreCommitmentSection: React.FC = () => {
               <h4 className="font-bold text-xs sm:text-sm text-slate-800">Ảnh mẫu thực tế</h4>
               <p className="text-slate-500 text-[10.5px] sm:text-[11px] leading-relaxed">
                 {isCatalogue
-                  ? 'Hình ảnh chụp thật 100% tại Showroom giúp bạn dễ dàng chọn mẫu ưng ý.'
-                  : 'Chụp ảnh hoa gửi Zalo cho bạn duyệt trước khi shipper giao.'}
+                  ? 'Hình ảnh chụp thật 100% mẫu hoa thực tế giúp bạn dễ dàng chọn mẫu ưng ý.'
+                  : 'Chụp ảnh hoa gửi Zalo cho bạn duyệt trước khi giao đi.'}
               </p>
             </div>
           </div>
@@ -66,7 +66,7 @@ export const StoreCommitmentSection: React.FC = () => {
               </h4>
               <p className="text-slate-500 text-[10.5px] sm:text-[11px] leading-relaxed">
                 {isCatalogue
-                  ? 'Lưu mẫu yêu thích vào tài khoản cá nhân và ghé Showroom hoặc liên hệ tư vấn.'
+                  ? 'Lưu mẫu yêu thích vào Bộ sưu tập cá nhân hoặc liên hệ tư vấn qua Zalo/Hotline.'
                   : 'Giao đúng giờ hẹn, lịch sự và gửi thông báo hoàn thành đơn.'}
               </p>
             </div>

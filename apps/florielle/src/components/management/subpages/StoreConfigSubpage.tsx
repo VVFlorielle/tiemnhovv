@@ -204,10 +204,10 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
             </div>
           </div>
 
-          {/* Nhóm 4: Địa chỉ Showroom & Trạng thái hoạt động */}
+          {/* Nhóm 4: Địa chỉ / Khu vực & Trạng thái hoạt động */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4">
             <div className="sm:col-span-2">
-              <label className="text-[11px] font-semibold text-slate-600 block mb-1">Địa chỉ Showroom (Trụ sở chính)</label>
+              <label className="text-[11px] font-semibold text-slate-600 block mb-1">Địa chỉ Tiệm / Khu vực hoạt động</label>
               <input
                 type="text"
                 value={editSettings.address}
