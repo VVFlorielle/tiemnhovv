@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   ScanLine,
+  LayoutTemplate,
   Settings,
   Bell,
   CheckCircle2,
@@ -120,18 +121,29 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // NÚT 2: TÙY THEO VAI TRÒ
-  // - CHỦ TIỆM: BẢNG GIÁ DỊCH VỤ & GIẢM GIÁ
-  // - SUPER ADMIN: QUẢN LÝ THÀNH VIÊN VIP & KHÁCH HÀNG
+  // NÚT 2: TÙY THEO VAI TRÒ & CHẾ ĐỘ WEB
+  // - CHẾ ĐỘ TRƯNG BÀY: ĐỒNG NHẤT THÀNH VIÊN (customers / products)
+  // - BÁN HÀNG ĐẦY ĐỦ: CHỦ TIỆM -> BẢNG GIÁ (pricing) / ADMIN -> THÀNH VIÊN (customers)
   const handleRoleAction = () => {
     setIsNotificationOpen(false);
-    if (isOwner) {
+    if (!featureFlags.canUseCart) {
       setCurrentView(targetAdminView);
-      onSelectTab?.(featureFlags.isCatalogueMode ? 'products' : 'pricing');
+      onSelectTab?.(featureFlags.canUseAccounts ? 'customers' : 'products');
+    } else if (isOwner) {
+      setCurrentView(targetAdminView);
+      onSelectTab?.('pricing');
     } else {
       setCurrentView('admin');
       onSelectTab?.(featureFlags.canUseAccounts ? 'customers' : 'products');
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // NÚT 3 (TRƯNG BÀY): QUẢN LÝ GIAO DIỆN WEB (cms)
+  const handleOpenCmsCenter = () => {
+    setIsNotificationOpen(false);
+    setCurrentView(targetAdminView);
+    onSelectTab?.('cms');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -147,14 +159,17 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // NÚT 5: TÙY THEO VAI TRÒ (THAY THẾ NÚT THÔNG BÁO BỊ TRÙNG LẶP)
-  // - CHỦ TIỆM: QUẢN LÝ ĐƠN HÀNG (KÈM SỐ ĐẾM ĐƠN CỌC CHỜ DUYỆT)
-  // - SUPER ADMIN: QUẢN LÝ GIAO DIỆN / CMS
+  // NÚT 5: TÙY THEO VAI TRÒ & CHẾ ĐỘ WEB
+  // - CHẾ ĐỘ TRƯNG BÀY: ĐỒNG NHẤT CHẾ ĐỘ WEB (compliance)
+  // - BÁN HÀNG ĐẦY ĐỦ: CHỦ TIỆM -> ĐƠN HÀNG (orders) / ADMIN -> GIAO DIỆN (cms)
   const handleSlot5Action = () => {
     setIsNotificationOpen(false);
-    if (isOwner) {
+    if (!featureFlags.canUseCart) {
       setCurrentView(targetAdminView);
-      onSelectTab?.(featureFlags.canUseCart ? 'orders' : 'compliance');
+      onSelectTab?.('compliance');
+    } else if (isOwner) {
+      setCurrentView(targetAdminView);
+      onSelectTab?.('orders');
     } else {
       setCurrentView('admin');
       onSelectTab?.('cms');
@@ -213,7 +228,8 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Trang chủ</span>
                 </button>
 
-                {/* 2. Bảng Giá */}
+                {/* 2. Bảng Giá (chỉ hiện ở Chế độ Bán hàng) */}
+                {featureFlags.canUseCart && (
                 <button
                   type="button"
                   onClick={() => {
@@ -227,6 +243,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                   <img src="/tiem-hoa/icons/icon-pricing-3d.png" alt="Bảng giá" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Bảng giá</span>
                 </button>
+                )}
 
                 {/* 3. Mẫu Hoa */}
                 <button
@@ -282,7 +299,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl hover:bg-white/80 active:scale-95 transition-all cursor-pointer shrink-0"
-                  title="Liên hệ hotline & showroom"
+                  title="Thông tin liên hệ"
                 >
                   <img src="/tiem-hoa/icons/icon-contact-3d.png" alt="Liên hệ" className="w-4 h-4 object-contain drop-shadow-xs mb-0.5 shrink-0" />
                   <span className="text-[9px] font-bold text-slate-800 leading-none">Liên hệ</span>
@@ -330,42 +347,72 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
             </span>
           </button>
 
-          {/* NÚT 2: TÙY THEO VAI TRÒ (CHỦ TIỆM: BẢNG GIÁ, ADMIN: THÀNH VIÊN) */}
+          {/* NÚT 2: THÀNH VIÊN (CHẾ ĐỘ TRƯNG BÀY) HOẶC THEO VAI TRÒ (BÁN HÀNG) */}
           <button
             type="button"
             onClick={handleRoleAction}
             className={`flex-1 md:flex-initial md:w-[84px] h-[48px] md:h-[54px] py-1 px-1 md:px-2 rounded-2xl hover:bg-white/40 active:scale-95 transition-all cursor-pointer flex flex-col items-center justify-center shrink-0 relative ${
-              (!isStorefront && activeTab === (featureFlags.isCatalogueMode ? 'products' : 'pricing') && isOwner) || (!isStorefront && activeTab === (featureFlags.canUseAccounts ? 'customers' : 'products') && !isOwner)
-                ? 'bg-white/70 backdrop-blur-md border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
-                : ''
+              !featureFlags.canUseCart
+                ? (!isStorefront && activeTab === (featureFlags.canUseAccounts ? 'customers' : 'products')
+                    ? 'bg-white/70 backdrop-blur-md border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                    : '')
+                : ((!isStorefront && activeTab === 'pricing' && isOwner) || (!isStorefront && activeTab === (featureFlags.canUseAccounts ? 'customers' : 'products') && !isOwner)
+                    ? 'bg-white/70 backdrop-blur-md border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                    : '')
             }`}
-            title={isOwner ? (featureFlags.isCatalogueMode ? 'Kho mẫu hoa trưng bày' : 'Bảng giá dịch vụ hoa tươi') : (featureFlags.canUseAccounts ? 'Quản lý thành viên & tích điểm VIP' : 'Kho mẫu hoa')}
+            title={
+              !featureFlags.canUseCart
+                ? (featureFlags.canUseAccounts ? 'Quản lý thành viên & Bộ sưu tập' : 'Kho mẫu hoa trưng bày')
+                : (isOwner ? 'Bảng giá dịch vụ hoa tươi' : (featureFlags.canUseAccounts ? 'Quản lý thành viên & tích điểm VIP' : 'Kho mẫu hoa'))
+            }
           >
             <div className="relative">
               <img
-                src={isOwner ? (featureFlags.isCatalogueMode ? '/tiem-hoa/icons/icon-catalog-3d.png' : '/tiem-hoa/icons/icon-pricing-3d.png') : (featureFlags.canUseAccounts ? '/tiem-hoa/icons/icon-user-3d.png' : '/tiem-hoa/icons/icon-catalog-3d.png')}
-                alt={isOwner ? (featureFlags.isCatalogueMode ? 'Mẫu hoa' : 'Bảng giá') : (featureFlags.canUseAccounts ? 'Thành viên' : 'Mẫu hoa')}
+                src={
+                  !featureFlags.canUseCart
+                    ? (featureFlags.canUseAccounts ? '/tiem-hoa/icons/icon-user-3d.png' : '/tiem-hoa/icons/icon-catalog-3d.png')
+                    : (isOwner ? '/tiem-hoa/icons/icon-pricing-3d.png' : (featureFlags.canUseAccounts ? '/tiem-hoa/icons/icon-user-3d.png' : '/tiem-hoa/icons/icon-catalog-3d.png'))
+                }
+                alt={
+                  !featureFlags.canUseCart
+                    ? (featureFlags.canUseAccounts ? 'Thành viên' : 'Mẫu hoa')
+                    : (isOwner ? 'Bảng giá' : (featureFlags.canUseAccounts ? 'Thành viên' : 'Mẫu hoa'))
+                }
                 className="w-6 h-6 object-contain drop-shadow-xs"
               />
             </div>
             <span className="text-[10px] md:text-[10.5px] font-bold text-slate-700 mt-0.5 leading-snug whitespace-nowrap">
-              {isOwner ? (featureFlags.isCatalogueMode ? 'Mẫu hoa' : 'Bảng giá') : (featureFlags.canUseAccounts ? 'Thành viên' : 'Mẫu hoa')}
+              {!featureFlags.canUseCart
+                ? (featureFlags.canUseAccounts ? 'Thành viên' : 'Mẫu hoa')
+                : (isOwner ? 'Bảng giá' : (featureFlags.canUseAccounts ? 'Thành viên' : 'Mẫu hoa'))}
             </span>
           </button>
 
-          {/* NÚT 3: TẠO QR / QUÉT QR (HERO BUTTON CHÍNH GIỮA — Vòng trắng mảnh 2.5px trên Mobile, 4px trên Tablet/Desktop) */}
-          <button
-            type="button"
-            onClick={() => {
-              setIsNotificationOpen(false);
-              onOpenQrScanner();
-            }}
-            className="w-12 md:w-14 h-12 md:h-14 -mt-3.5 md:-mt-4 rounded-full bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-400 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_24px_rgba(249,115,22,0.45)] md:shadow-[0_0_0_4px_rgba(255,255,255,0.95),0_8px_24px_rgba(249,115,22,0.45)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-200 cursor-pointer group shrink-0 mx-0.5 md:mx-1"
-            title="Quét mã QR đơn hàng hoặc tạo QR thanh toán"
-          >
-            <ScanLine className="w-5 h-5 md:w-6 md:h-6 group-hover:animate-pulse" />
-            <span className="sr-only">Tạo QR / Quét QR</span>
-          </button>
+          {/* NÚT 3: QUÉT QR (BÁN HÀNG) / GIAO DIỆN (TRƯNG BÀY) */}
+          {featureFlags.canUseCart ? (
+            <button
+              type="button"
+              onClick={() => {
+                setIsNotificationOpen(false);
+                onOpenQrScanner();
+              }}
+              className="w-12 md:w-14 h-12 md:h-14 -mt-3.5 md:-mt-4 rounded-full bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-400 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_24px_rgba(249,115,22,0.45)] md:shadow-[0_0_0_4px_rgba(255,255,255,0.95),0_8px_24px_rgba(249,115,22,0.45)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-200 cursor-pointer group shrink-0 mx-0.5 md:mx-1"
+              title="Quét mã QR đơn hàng hoặc tạo QR thanh toán"
+            >
+              <ScanLine className="w-5 h-5 md:w-6 md:h-6 group-hover:animate-pulse" />
+              <span className="sr-only">Tạo QR / Quét QR</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleOpenCmsCenter}
+              className="w-12 md:w-14 h-12 md:h-14 -mt-3.5 md:-mt-4 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-500 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_24px_rgba(5,150,105,0.4)] md:shadow-[0_0_0_4px_rgba(255,255,255,0.95),0_8px_24px_rgba(5,150,105,0.4)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-200 cursor-pointer group shrink-0 mx-0.5 md:mx-1"
+              title="Quản lý Giao diện Website"
+            >
+              <LayoutTemplate className="w-5 h-5 md:w-6 md:h-6 group-hover:scale-110 transition-transform" />
+              <span className="sr-only">Giao diện</span>
+            </button>
+          )}
 
           {/* NÚT 4: NÚT CHUYỂN ĐỔI THÔNG MINH (STOREFRONT -> QUẢN TRỊ, QUẢN TRỊ -> TRANG WEB) */}
           <button
@@ -388,23 +435,33 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
             </span>
           </button>
 
-          {/* NÚT 5: TÙY THEO VAI TRÒ
-              - CHỦ TIỆM: ĐƠN HÀNG (KÈM BADGE ĐƠN CHỜ DUYỆT)
-              - SUPER ADMIN: GIAO DIỆN / CMS */}
+          {/* NÚT 5: CHẾ ĐỘ WEB (TRƯNG BÀY) HOẶC ĐƠN HÀNG / GIAO DIỆN (BÁN HÀNG) */}
           <button
             type="button"
             onClick={handleSlot5Action}
             className={`flex-1 md:flex-initial md:w-[84px] h-[48px] md:h-[54px] py-1 px-1 md:px-2 rounded-2xl hover:bg-white/40 active:scale-95 transition-all cursor-pointer flex flex-col items-center justify-center shrink-0 relative ${
-              (!isStorefront && activeTab === (featureFlags.canUseCart ? 'orders' : 'compliance') && isOwner) || (!isStorefront && activeTab === 'cms' && !isOwner)
-                ? 'bg-white/70 backdrop-blur-md border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
-                : ''
+              !featureFlags.canUseCart
+                ? (!isStorefront && activeTab === 'compliance'
+                    ? 'bg-white/70 backdrop-blur-md border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                    : '')
+                : ((!isStorefront && activeTab === 'orders' && isOwner) || (!isStorefront && activeTab === 'cms' && !isOwner)
+                    ? 'bg-white/70 backdrop-blur-md border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                    : '')
             }`}
-            title={isOwner ? (featureFlags.canUseCart ? 'Quản lý đơn hàng hoa & tiến độ cắm' : 'Quản Lý Chế Độ Web') : 'Quản lý giao diện, banner & CMS'}
+            title={
+              !featureFlags.canUseCart
+                ? 'Quản Lý Chế Độ Web'
+                : (isOwner ? 'Quản lý đơn hàng hoa & tiến độ cắm' : 'Quản lý giao diện, banner & CMS')
+            }
           >
             <div className="relative">
               <img
-                src={isOwner ? (featureFlags.canUseCart ? '/tiem-hoa/icons/icon-orders-3d.png' : '/tiem-hoa/icons/icon-shield-3d.png') : '/tiem-hoa/icons/icon-cms-3d.png'}
-                alt={isOwner ? (featureFlags.canUseCart ? 'Đơn hàng' : 'Chế độ Web') : 'Giao diện'}
+                src={
+                  !featureFlags.canUseCart
+                    ? '/tiem-hoa/icons/icon-shield-3d.png'
+                    : (isOwner ? '/tiem-hoa/icons/icon-orders-3d.png' : '/tiem-hoa/icons/icon-cms-3d.png')
+                }
+                alt={!featureFlags.canUseCart ? 'Chế độ Web' : (isOwner ? 'Đơn hàng' : 'Giao diện')}
                 className="w-6 h-6 object-contain drop-shadow-xs"
               />
               {isOwner && featureFlags.canUseCart && pendingOrdersCount > 0 && (
@@ -414,7 +471,7 @@ export const ManagementBottomDock: React.FC<ManagementBottomDockProps> = ({
               )}
             </div>
             <span className="text-[10px] md:text-[10.5px] font-bold text-slate-700 mt-0.5 leading-snug whitespace-nowrap">
-              {isOwner ? (featureFlags.canUseCart ? 'Đơn hàng' : 'Chế độ Web') : 'Giao diện'}
+              {!featureFlags.canUseCart ? 'Chế độ Web' : (isOwner ? 'Đơn hàng' : 'Giao diện')}
             </span>
           </button>
         </nav>

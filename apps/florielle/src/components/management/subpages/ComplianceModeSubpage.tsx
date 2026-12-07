@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   ShieldCheck,
   ShoppingBag,
   Eye,
+  EyeOff,
   Lock,
   Unlock,
   KeyRound,
@@ -17,7 +19,8 @@ import {
   ExternalLink,
   Save,
   CheckCircle2,
-  AlertTriangle
+  AlertTriangle,
+  X
 } from 'lucide-react';
 import { useStore } from '../../../context/StoreContext';
 
@@ -121,6 +124,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
 
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [pinInput, setPinInput] = useState('');
+  const [showPinInput, setShowPinInput] = useState(false);
   const [pinError, setPinError] = useState('');
 
   const [businessOwnerInfo, setBusinessOwnerInfo] = useState(settings.businessOwnerInfo || '');
@@ -190,63 +194,101 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
           <button
             type="button"
             onClick={onBackToDashboard}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             Quay lại Bảng điều khiển
           </button>
         </div>
 
-        <div className="max-w-lg mx-auto bg-white rounded-3xl border border-slate-200 shadow-lg p-8 text-center space-y-6 mt-6">
-          <div className="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto shadow-md">
-            <Lock className="w-8 h-8 text-amber-400" />
-          </div>
-          <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-100 text-amber-800 mb-3">
-              <KeyRound className="w-3.5 h-3.5" /> Bảo Mật 2FA Cấp Độ 2
-            </span>
-            <h2 className="text-xl font-bold text-slate-900 font-serif">
-              Quản Lý Chế Độ Web
-            </h2>
-            <p className="text-sm text-slate-500 mt-2">
-              Điều chỉnh trạng thái Trưng bày giới thiệu sản phẩm hoặc Bán hàng trực tuyến cùng các tính năng trên website. Vui lòng nhập mã PIN 2FA quản trị để mở khóa.
-            </p>
-          </div>
-
-          <form onSubmit={handleUnlock} className="space-y-4 text-left">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Mã PIN 2FA Quản Trị
-              </label>
-              <input
-                type="password"
-                inputMode="numeric"
-                value={pinInput}
-                onChange={(e) => {
-                  setPinInput(e.target.value);
-                  if (pinError) setPinError('');
-                }}
-                placeholder="Nhập mã PIN cấp 2..."
-                className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 outline-none text-center tracking-[0.4em] font-bold text-lg"
-                autoFocus
-              />
-              {pinError && (
-                <p className="text-xs font-medium text-rose-600 mt-1.5 flex items-center gap-1">
-                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                  {pinError}
-                </p>
-              )}
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm"
-            >
-              <Unlock className="w-4 h-4 text-amber-400" />
-              Xác Nhận & Mở Khóa Bảng Điều Khiển
-            </button>
-          </form>
+        <div className="bg-white/60 backdrop-blur-md rounded-3xl border border-slate-200/80 p-8 text-center text-slate-400 text-xs select-none pointer-events-none">
+          Khu vực Quản Lý Chế Độ Web đang được bảo vệ bởi Mã Bảo Mật Cấp 2...
         </div>
+
+        {typeof document !== 'undefined' && createPortal(
+          <div className="glass-overlay z-[100000]" onClick={onBackToDashboard}>
+            <div
+              className="glass-modal-content max-w-sm sm:max-w-md w-full mx-4 rounded-[28px] sm:rounded-[32px] border border-white/80 bg-white/95 shadow-2xl p-6 sm:p-8 text-center animate-in fade-in zoom-in-95 duration-200 relative select-none"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={onBackToDashboard}
+                className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                title="Đóng popup và quay lại Dashboard"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/25 mb-4">
+                <Lock className="w-7 h-7" />
+              </div>
+
+              <div className="space-y-1.5 mb-5">
+                <span className="inline-block text-[10px] font-black uppercase tracking-wider text-emerald-900 bg-emerald-100 border border-emerald-300 px-3 py-0.5 rounded-full">
+                  Khu Vực An Ninh Cấp 2
+                </span>
+                <h3 className="text-lg font-black text-slate-900 tracking-tight">
+                  Quản Lý Chế Độ Web
+                </h3>
+                <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
+                  Vui lòng nhập Mã Bảo Mật Cấp 2 trên bàn phím để chuyển đổi chế độ Trưng bày hoặc Bán hàng trên V&amp;V Florielle.
+                </p>
+              </div>
+
+              <form onSubmit={handleUnlock} className="space-y-4">
+                <div className="space-y-1.5 text-left">
+                  <div className="relative">
+                    <KeyRound className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <input
+                      type={showPinInput ? 'text' : 'password'}
+                      inputMode="numeric"
+                      value={pinInput}
+                      onChange={(e) => {
+                        setPinInput(e.target.value);
+                        if (pinError) setPinError('');
+                      }}
+                      placeholder="Nhập mã bảo mật cấp 2..."
+                      className="w-full !pl-10 !pr-14 py-3 rounded-2xl bg-slate-50 border border-slate-300 text-center font-mono font-black tracking-widest text-slate-900 text-base focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
+                      autoFocus
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPinInput(!showPinInput)}
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-emerald-700 cursor-pointer p-1 rounded"
+                      title={showPinInput ? 'Ẩn mã PIN' : 'Hiện mã PIN'}
+                    >
+                      {showPinInput ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+
+                  {pinError && (
+                    <p className="text-xs text-rose-600 font-bold text-center animate-in fade-in">
+                      {pinError}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={onBackToDashboard}
+                    className="w-1/2 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Hủy Bỏ
+                  </button>
+                  <button
+                    type="submit"
+                    className="w-1/2 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs shadow-md hover:shadow-lg transition-all cursor-pointer"
+                  >
+                    Mở Khóa
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
       </div>
     );
   }
@@ -573,7 +615,7 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 Lưu Thông Tin Footer
@@ -584,18 +626,27 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
       )}
 
       {/* Modal xác nhận chuyển chế độ web */}
-      {pendingModeConfirm && (
+      {pendingModeConfirm && typeof document !== 'undefined' && createPortal(
         <div
-          className="fixed inset-0 z-[100000] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+          className="glass-overlay z-[100000]"
           onClick={() => setPendingModeConfirm(null)}
         >
           <div
-            className="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 animate-in zoom-in-95 duration-150"
+            className="glass-modal-content max-w-md w-full mx-4 rounded-[28px] sm:rounded-[32px] border border-white/80 bg-white/95 shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-200 relative select-none"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start gap-3">
+            <button
+              type="button"
+              onClick={() => setPendingModeConfirm(null)}
+              className="absolute top-4 right-4 p-1.5 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+              title="Đóng"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-start gap-3 pr-6">
               <div
-                className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
+                className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${
                   pendingModeConfirm === 'CATALOGUE'
                     ? 'bg-emerald-100 text-emerald-700'
                     : 'bg-rose-100 text-rose-700'
@@ -617,28 +668,29 @@ export const ComplianceModeSubpage: React.FC<ComplianceModeSubpageProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
               <button
                 type="button"
                 onClick={() => setPendingModeConfirm(null)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
               >
                 Hủy bỏ
               </button>
               <button
                 type="button"
                 onClick={confirmSwitchMode}
-                className={`px-4 py-2 rounded-xl text-white text-xs font-bold shadow-sm transition-colors cursor-pointer ${
+                className={`px-4 py-2.5 rounded-xl text-white text-xs font-black shadow-md transition-all cursor-pointer ${
                   pendingModeConfirm === 'CATALOGUE'
-                    ? 'bg-emerald-600 hover:bg-emerald-700'
-                    : 'bg-rose-600 hover:bg-rose-700'
+                    ? 'bg-emerald-700 hover:bg-emerald-800'
+                    : 'bg-rose-700 hover:bg-rose-800'
                 }`}
               >
                 {pendingModeConfirm === 'CATALOGUE' ? 'Xác nhận Trưng bày' : 'Xác nhận Bán hàng'}
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

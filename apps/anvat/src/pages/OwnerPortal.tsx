@@ -487,13 +487,13 @@ export const OwnerPortal: React.FC = () => {
               onClick: () => navigateToTab('customers')
             }] : []),
             {
-              id: 'reviews',
-              title: 'Đánh Giá Khách Hàng',
-              value: (reviews || []).length,
-              subtext: pendingReviewsCount > 0 ? `${pendingReviewsCount} Chờ duyệt` : 'Đã kiểm duyệt',
-              icon: <Star className="w-4 h-4 text-amber-600" />,
+              id: 'cms',
+              title: 'Giao Diện Website',
+              value: 'Tùy chỉnh',
+              subtext: 'Nội dung & bảng tin chạy chữ',
+              icon: <LayoutTemplate className="w-4 h-4 text-emerald-700" />,
               color: 'emerald',
-              onClick: () => navigateToTab('reviews')
+              onClick: () => navigateToTab('cms')
             },
             {
               id: 'compliance',
@@ -572,7 +572,7 @@ export const OwnerPortal: React.FC = () => {
                 ...g,
                 items: g.items.filter((item) => {
                   if (isCatalogue && item.id.includes('storage-manager')) return false;
-                  if (!featureFlags.canUseCart && (item.id.includes('orders') || item.id.includes('revenue') || item.id.includes('shipping') || item.id.includes('storage-manager'))) return false;
+                  if (!featureFlags.canUseCart && (item.id.includes('orders') || item.id.includes('revenue') || item.id.includes('shipping') || item.id.includes('storage-manager') || item.id.includes('reviews'))) return false;
                   if (!featureFlags.canUseFlashSale && item.id.includes('pricing')) return false;
                   if (!featureFlags.canUseVouchers && item.id.includes('voucher')) return false;
                   if (!featureFlags.canUseAccounts && item.id.includes('customers')) return false;
@@ -678,7 +678,7 @@ export const OwnerPortal: React.FC = () => {
         />
       )}
 
-      {activeTab === 'reviews' && (
+      {activeTab === 'reviews' && (!isCatalogue && featureFlags.canUseCart) && (
         <div className="space-y-4 animate-in fade-in duration-200">
           <div className="flex items-center justify-between">
             <button
