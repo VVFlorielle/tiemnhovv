@@ -4298,7 +4298,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (target.includes('@') && settings.googleDriveWebhookUrl && settings.googleDriveWebhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/bummi/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://tiemnhovv.pages.dev/bummi'}${settings.logoVerticalUrl || '/bummi/bummi-icon.svg'}`;
 
       fetch(settings.googleDriveWebhookUrl.trim(), {
         method: 'POST',
@@ -4312,7 +4312,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           storeName: settings.name || 'Bummi',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
-          storeDomain: settings.customDomain || 'https://quananvatvv.pages.dev',
+          storeDomain: settings.customDomain || 'https://tiemnhovv.pages.dev/bummi',
           storeLogo: storeLogoUrl,
           timestamp: new Date().toISOString()
         })
@@ -4474,7 +4474,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (cleanValue.includes('@') && settings.googleDriveWebhookUrl && settings.googleDriveWebhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/bummi/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://tiemnhovv.pages.dev/bummi'}${settings.logoVerticalUrl || '/bummi/bummi-icon.svg'}`;
 
       fetch(settings.googleDriveWebhookUrl.trim(), {
         method: 'POST',
@@ -4488,7 +4488,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           storeName: settings.name || 'Bummi',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
-          storeDomain: settings.customDomain || 'https://quananvatvv.pages.dev',
+          storeDomain: settings.customDomain || 'https://tiemnhovv.pages.dev/bummi',
           storeLogo: storeLogoUrl,
           timestamp: new Date().toISOString()
         })
@@ -5573,7 +5573,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (webhookUrl && webhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/bummi/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://tiemnhovv.pages.dev/bummi'}${settings.logoVerticalUrl || '/bummi/bummi-icon.svg'}`;
 
       fetch(webhookUrl.trim(), {
         method: 'POST',
@@ -5587,7 +5587,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           storeName: settings.name || 'Bummi',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
-          storeDomain: settings.customDomain || 'https://quananvatvv.pages.dev',
+          storeDomain: settings.customDomain || 'https://tiemnhovv.pages.dev/bummi',
           storeLogo: storeLogoUrl,
           timestamp: new Date().toISOString()
         })
@@ -5643,7 +5643,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (webhookUrl && webhookUrl.trim().startsWith('http')) {
       const storeLogoUrl = (settings.logoVerticalUrl && settings.logoVerticalUrl.startsWith('http'))
         ? settings.logoVerticalUrl
-        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://quananvatvv.pages.dev'}${settings.logoVerticalUrl || '/bummi/logo-vvflorielle-square.png'}`;
+        : `${(settings.customDomain && settings.customDomain.startsWith('http')) ? settings.customDomain : 'https://tiemnhovv.pages.dev/bummi'}${settings.logoVerticalUrl || '/bummi/bummi-icon.svg'}`;
 
       fetch(webhookUrl.trim(), {
         method: 'POST',
@@ -5657,7 +5657,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           storeName: settings.name || 'Bummi',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
-          storeDomain: settings.customDomain || 'https://quananvatvv.pages.dev',
+          storeDomain: settings.customDomain || 'https://tiemnhovv.pages.dev/bummi',
           storeLogo: storeLogoUrl,
           timestamp: new Date().toISOString()
         })

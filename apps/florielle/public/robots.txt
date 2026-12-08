@@ -8,4 +8,4 @@ Disallow: /hoi-vien
 Disallow: /customer
 Disallow: /gio-hang
 
-Sitemap: https://vvflorielle.pages.dev/sitemap.xml
+Sitemap: https://tiemnhovv.pages.dev/tiem-hoa/sitemap.xml

@@ -21,6 +21,7 @@ import { PromotionItem, UserVoucher } from '../../types';
 import { useFlashSaleTimer } from '../../hooks/useFlashSaleTimer';
 import { isVoucherVisibleOnStorefront } from '../../utils/voucherVisibility';
 import { isVoucherCurrentlyActive } from '../../utils/orderLifecycle';
+import { withAppBase } from '../../utils/basePath';
 
 interface PromoModalProps {
   onClose: () => void;
@@ -473,7 +474,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
 
           <div className="space-y-2 pt-1">
             <a
-              href="/VVAnVat.apk"
+              href={withAppBase('/VVAnVat.apk')}
               download="VVAnVat.apk"
               className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-700/25 transition-all cursor-pointer active:scale-95"
             >

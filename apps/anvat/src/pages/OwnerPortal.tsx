@@ -1,8 +1,9 @@
 import { stripAppBase } from '../utils/basePath';
-import React, { useState, useRef, useEffect } from 'react';
+import React, { Suspense, useState, useRef, useEffect } from 'react';
 import { useStore } from '../context/StoreContext';
 import { restoreScrollPosition, saveTabScroll, getTabScroll } from '../utils/scrollRestoration';
 import { playNewOrderChime } from '../utils/audioNotification';
+import { lazyRetry } from '../utils/lazyRetry';
 import {
   Flower2,
   AlertCircle,
@@ -49,18 +50,18 @@ import { StorageManagerModal } from '../components/management/StorageManagerModa
 import { BroadcastBannerModal } from '../components/management/BroadcastBannerModal';
 
 // Subpages
-import { OrdersSubpage } from '../components/management/subpages/OrdersSubpage';
-import { ProductsSubpage } from '../components/management/subpages/ProductsSubpage';
-import { CustomersSubpage } from '../components/management/subpages/CustomersSubpage';
-import { PromotionsSubpage } from '../components/management/subpages/PromotionsSubpage';
-import { RevenueSubpage } from '../components/management/subpages/RevenueSubpage';
-import { StoreConfigSubpage } from '../components/management/subpages/StoreConfigSubpage';
-import { BrandingSubpage } from '../components/management/subpages/BrandingSubpage';
-import { SecuritySubpage } from '../components/management/subpages/SecuritySubpage';
-import { CmsLiveviewSubpage } from '../components/management/subpages/CmsLiveviewSubpage';
-import { MarqueeSubpage } from '../components/management/subpages/MarqueeSubpage';
-import { ReviewsSubpage } from '../components/management/subpages/ReviewsSubpage';
-import { ComplianceModeSubpage } from '../components/management/subpages/ComplianceModeSubpage';
+const OrdersSubpage = lazyRetry(() => import('../components/management/subpages/OrdersSubpage').then((m) => ({ default: m.OrdersSubpage })), 'owner-orders');
+const ProductsSubpage = lazyRetry(() => import('../components/management/subpages/ProductsSubpage').then((m) => ({ default: m.ProductsSubpage })), 'owner-products');
+const CustomersSubpage = lazyRetry(() => import('../components/management/subpages/CustomersSubpage').then((m) => ({ default: m.CustomersSubpage })), 'owner-customers');
+const PromotionsSubpage = lazyRetry(() => import('../components/management/subpages/PromotionsSubpage').then((m) => ({ default: m.PromotionsSubpage })), 'owner-promotions');
+const RevenueSubpage = lazyRetry(() => import('../components/management/subpages/RevenueSubpage').then((m) => ({ default: m.RevenueSubpage })), 'owner-revenue');
+const StoreConfigSubpage = lazyRetry(() => import('../components/management/subpages/StoreConfigSubpage').then((m) => ({ default: m.StoreConfigSubpage })), 'owner-store-config');
+const BrandingSubpage = lazyRetry(() => import('../components/management/subpages/BrandingSubpage').then((m) => ({ default: m.BrandingSubpage })), 'owner-branding');
+const SecuritySubpage = lazyRetry(() => import('../components/management/subpages/SecuritySubpage').then((m) => ({ default: m.SecuritySubpage })), 'owner-security');
+const CmsLiveviewSubpage = lazyRetry(() => import('../components/management/subpages/CmsLiveviewSubpage').then((m) => ({ default: m.CmsLiveviewSubpage })), 'owner-cms');
+const MarqueeSubpage = lazyRetry(() => import('../components/management/subpages/MarqueeSubpage').then((m) => ({ default: m.MarqueeSubpage })), 'owner-marquee');
+const ReviewsSubpage = lazyRetry(() => import('../components/management/subpages/ReviewsSubpage').then((m) => ({ default: m.ReviewsSubpage })), 'owner-reviews');
+const ComplianceModeSubpage = lazyRetry(() => import('../components/management/subpages/ComplianceModeSubpage').then((m) => ({ default: m.ComplianceModeSubpage })), 'owner-compliance');
 
 export const OwnerPortal: React.FC = () => {
   const {
@@ -585,6 +586,7 @@ export const OwnerPortal: React.FC = () => {
         </div>
       )}
 
+      <Suspense fallback={<div className="py-16 text-center text-xs font-semibold text-slate-400">Đang tải khu vực quản trị...</div>}>
       {activeTab === 'compliance' && (
         <ComplianceModeSubpage onBackToDashboard={handleBackToDashboard} />
       )}
@@ -782,6 +784,8 @@ export const OwnerPortal: React.FC = () => {
           showToast={showToast}
         />
       )}
+
+      </Suspense>
 
       {/* 3. MODALS & POPUPS */}
       <SecurityModal
