@@ -48,7 +48,7 @@ export function getStoreGatewayConfigs(): StoreGatewayConfig[] {
       brandName: 'V&V Florielle',
       subtitle: 'Hoa Tươi • Hoa Sáp • Hoa Lụa',
       badge: 'HOA NGHỆ THUẬT',
-      ctaLabel: 'Vào Tiệm Hoa',
+      ctaLabel: 'Xem V&V Florielle',
       displayUrl: `${displayHost}/tiem-hoa`,
       targetUrl: floralUrl,
       accent: 'emerald',
